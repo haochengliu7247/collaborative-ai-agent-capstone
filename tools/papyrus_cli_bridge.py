@@ -18,7 +18,8 @@ from pathlib import Path
 
 
 BRIDGE_ROOT = Path(__file__).resolve().parent
-JAVA = BRIDGE_ROOT / "portable" / "jdk17" / "bin" / "java.exe"
+BUNDLED_JAVA = BRIDGE_ROOT / "portable" / "jdk17" / "bin" / "java.exe"
+JAVA = BUNDLED_JAVA if BUNDLED_JAVA.is_file() else Path(shutil.which("java") or "java")
 PLANTUML = BRIDGE_ROOT / "portable" / "plantuml.jar"
 
 
@@ -42,7 +43,7 @@ def validate_uml(path: Path) -> int:
 
 def render_plantuml(source: Path, output: Path) -> None:
     if not JAVA.is_file():
-        fail(f"Bundled Java runtime is missing: {JAVA}")
+        fail("Java runtime is missing. Install Java 17 or add java to PATH.")
     if not PLANTUML.is_file():
         fail(f"Bundled PlantUML jar is missing: {PLANTUML}")
     generated = source.with_suffix(".png")
@@ -76,7 +77,7 @@ def main() -> None:
                 "plantuml_source": str(puml_path),
                 "output_png": str(output_path),
                 "uml_packaged_element_count": element_count,
-                "renderer": "PlantUML 1.2026.8 with bundled Java 17",
+                "renderer": "PlantUML 1.2026.8",
                 "status": "validated_and_rendered",
             },
             indent=2,

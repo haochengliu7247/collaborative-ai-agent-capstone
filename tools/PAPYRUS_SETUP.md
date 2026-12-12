@@ -4,6 +4,8 @@ Eclipse Papyrus Desktop 2025-06 (7.1.0) is installed for the current Windows use
 
 ## Installation
 
+Install Java 17 and put `java` on PATH for the command-line preview bridges, or use a Java 17 runtime at `tools/portable/jdk17`. Install Graphviz and put `dot` on PATH. The checked-in `tools/portable/plantuml.jar` is the renderer used for these previews. It is the upstream [PlantUML 1.2026.8 GPL release](https://github.com/plantuml/plantuml/releases/tag/v1.2026.8), with [corresponding source](https://github.com/plantuml/plantuml/tree/v1.2026.8) and SHA-256 `5e1ecfa8ecd32c90b03bbf3b1eb6f020943f98ab0fcf4032be31a0002ee2c462`. Papyrus Desktop uses its separate bundled Java runtime for its native export.
+
 - Official Eclipse download: <https://download.eclipse.org/modeling/mdt/papyrus/papyrus-desktop/rcp/2025-06/7.1.0/papyrus-desktop-2025-06-7.1.0-win32.win32.x86_64.zip>
 - Downloaded archive: `%LOCALAPPDATA%\EclipseDownloads\papyrus-desktop-2025-06-7.1.0-win32-x64.zip`
 - SHA-256: `680159A38FD5CA06A38177A90378C25E87DCEC1BA52C357EA08EAD11C4181305`

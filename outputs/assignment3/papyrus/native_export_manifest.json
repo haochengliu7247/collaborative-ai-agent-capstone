@@ -1,0 +1,11 @@
+{
+    "application":  "Eclipse Papyrus Desktop 2025-06 (7.1.0)",
+    "exporter":  "org.eclipse.papyrus.infra.gmfdiag.export.engine.ExportAllDiagramsEngine",
+    "class_model":  "outputs\\assignment3\\papyrus\\class_diagram.di",
+    "class_native_export":  "outputs\\assignment3\\papyrus\\native_exports\\7f734edc7dea479a83a96bc95bf305b5\\class\\Traceability_Class_Diagram.PNG",
+    "class_report_figure":  "outputs\\assignment3\\diagrams\\class_diagram_papyrus.png",
+    "use_case_model":  "outputs\\assignment3\\papyrus\\use_case_diagram.di",
+    "use_case_native_export":  "outputs\\assignment3\\papyrus\\native_exports\\7f734edc7dea479a83a96bc95bf305b5\\use_case\\Traceability_System_Use_Case_Diagram.PNG",
+    "use_case_report_figure":  "outputs\\assignment3\\diagrams\\use_case_diagram_papyrus.png",
+    "status":  "exported"
+}

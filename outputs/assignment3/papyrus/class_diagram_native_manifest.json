@@ -1,0 +1,13 @@
+{
+  "application": "Eclipse Papyrus Desktop 2025-06 (7.1.0)",
+  "semantic_model": "class_diagram.uml",
+  "native_diagram_resource": "class_diagram.notation",
+  "papyrus_di_resource": "class_diagram.di",
+  "diagram_id": "_codex000000000000000000000074",
+  "diagram_kind": "PapyrusUMLClassDiagram",
+  "diagram_image_renderer": "Eclipse Papyrus Desktop ExportAllDiagramsEngine via GMF CopyToImageUtil",
+  "quick_review_image_renderer": "PlantUML preview; not used to create the native notation resource",
+  "quick_review_preview": "../diagrams/class_diagram.png",
+  "papyrus_png_export": "../diagrams/class_diagram_papyrus.png",
+  "editable_in_papyrus": true
+}

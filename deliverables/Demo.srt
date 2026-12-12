@@ -1,0 +1,595 @@
+1
+00:00:00,120 --> 00:00:04,443
+Welcome to the capstone presentation for Group Number Three. Our project
+
+2
+00:00:04,443 --> 00:00:08,766
+is Collaborative AI Agent for Software Development, Coding and Testing. The
+
+3
+00:00:08,766 --> 00:00:13,089
+authors are Liu Haocheng and Lu Yingjie, from Wenzhou Kean University.
+
+4
+00:00:13,089 --> 00:00:17,412
+Our advisor is Doctor Nasser Mustafa. This presentation follows the generation
+
+5
+00:00:17,412 --> 00:00:19,770
+process behind our Trace Lab application.
+
+6
+00:00:20,120 --> 00:00:24,531
+We ask how an AI agent takes engineering inputs and generates
+
+7
+00:00:24,531 --> 00:00:28,942
+artifacts that another role can use. We follow the requirements, modelling
+
+8
+00:00:28,942 --> 00:00:33,354
+and design stages into the Coding Agent. This lets us see
+
+9
+00:00:33,354 --> 00:00:37,765
+which parts of the implementation come from model output and where
+
+10
+00:00:37,765 --> 00:00:39,770
+engineers need to make decisions.
+
+11
+00:00:40,120 --> 00:00:45,032
+Trace Lab is the case study. The application stores engineering artifacts
+
+12
+00:00:45,032 --> 00:00:49,945
+and records their relationships, versions and evidence. We will follow one
+
+13
+00:00:49,945 --> 00:00:54,857
+link validation requirement through generation and source code, then show how
+
+14
+00:00:54,857 --> 00:00:59,770
+the browser responds to an allowed link and a self link.
+
+15
+00:01:00,120 --> 00:01:04,623
+We start with the generation process and inspect the actual prompts
+
+16
+00:01:04,623 --> 00:01:09,126
+and saved outputs. Then we explain our reliance on AI and
+
+17
+00:01:09,126 --> 00:01:13,629
+the obstacles it introduced. The final example follows a trace link
+
+18
+00:01:13,629 --> 00:01:18,132
+rule into Python and a live browser check, before we summarize
+
+19
+00:01:18,132 --> 00:01:19,770
+what the workflow achieved.
+
+20
+00:01:20,120 --> 00:01:24,719
+This diagram follows the project files across four stages. The requirements
+
+21
+00:01:24,719 --> 00:01:29,318
+stage starts with the instructor's model and SQL specification. Modelling and
+
+22
+00:01:29,318 --> 00:01:33,917
+design organize that material for implementation. Our focus is the middle
+
+23
+00:01:33,917 --> 00:01:38,516
+column, where each role produces a new artifact using a specific
+
+24
+00:01:38,516 --> 00:01:39,770
+task or tool.
+
+25
+00:01:40,120 --> 00:01:44,719
+The initial input is an engineering specification containing a UML model
+
+26
+00:01:44,719 --> 00:01:49,318
+and database schema. It already describes a rule that validates links.
+
+27
+00:01:49,318 --> 00:01:53,917
+The Requirements Agent uses the model operation and the rule tables
+
+28
+00:01:53,917 --> 00:01:58,516
+as source evidence, then expresses that behavior as a requirement a
+
+29
+00:01:58,516 --> 00:01:59,770
+reviewer can check.
+
+30
+00:02:00,120 --> 00:02:04,531
+The requirements script reads the instructor source and appends it to
+
+31
+00:02:04,531 --> 00:02:08,942
+the task instructions. Crew AI gives the local model the Requirements
+
+32
+00:02:08,942 --> 00:02:13,354
+Engineer role. The task requests identified, source backed requirements. The optimization
+
+33
+00:02:13,354 --> 00:02:17,765
+pass also includes previous requirements so the model can revise the
+
+34
+00:02:17,765 --> 00:02:19,770
+specification against the same evidence.
+
+35
+00:02:20,120 --> 00:02:24,531
+Here is F R zero four from the saved first draft.
+
+36
+00:02:24,531 --> 00:02:28,942
+The agent extracts the operation that determines whether a link is
+
+37
+00:02:28,942 --> 00:02:33,354
+valid and relates it to allowed link kinds and artifact types.
+
+38
+00:02:33,354 --> 00:02:37,765
+It gives the behavior an identifier and records the UML and
+
+39
+00:02:37,765 --> 00:02:39,770
+junction table it came from.
+
+40
+00:02:40,120 --> 00:02:44,531
+The initial agent draft contains twenty two requirement identifiers. The human
+
+41
+00:02:44,531 --> 00:02:48,942
+reviewed set contains twenty five. The optimized baseline used by modelling
+
+42
+00:02:48,942 --> 00:02:53,354
+and design contains twenty seven. These are successive versions of the
+
+43
+00:02:53,354 --> 00:02:57,765
+specification. The increase reflects review and refinement, so we retain the
+
+44
+00:02:57,765 --> 00:02:59,770
+version used at each handoff.
+
+45
+00:03:00,120 --> 00:03:04,531
+The optimized version makes the example easier to implement. It identifies
+
+46
+00:03:04,531 --> 00:03:08,942
+a proposed source and target, the rule class, and the Boolean
+
+47
+00:03:08,942 --> 00:03:13,354
+result. The same F R identifier ties the more precise statement
+
+48
+00:03:13,354 --> 00:03:17,765
+to its earlier draft. That identifier will appear again in design,
+
+49
+00:03:17,765 --> 00:03:19,770
+the coding prompt and verification.
+
+50
+00:03:20,120 --> 00:03:24,443
+The Modelling Agent receives a structured package through the project channel.
+
+51
+00:03:24,443 --> 00:03:28,766
+It uses the supplied classes, associations and table definitions to create
+
+52
+00:03:28,766 --> 00:03:33,089
+model artifacts. The use case and class views are generated through
+
+53
+00:03:33,089 --> 00:03:37,412
+Papyrus tooling. The design stage can then use the model files
+
+54
+00:03:37,412 --> 00:03:39,770
+as inputs together with the requirements.
+
+55
+00:03:40,120 --> 00:03:44,531
+The Design Agent reads the upstream requirements and model artifacts. Its
+
+56
+00:03:44,531 --> 00:03:48,942
+saved output describes use case eight for link validation, specifies source
+
+57
+00:03:48,942 --> 00:03:53,354
+and target inputs, and includes a Boolean output. This brings the
+
+58
+00:03:53,354 --> 00:03:57,765
+requirement closer to an implementation contract and carries the original F
+
+59
+00:03:57,765 --> 00:03:59,770
+R identifier into the design.
+
+60
+00:04:00,120 --> 00:04:04,443
+Now we enter the most important generation stage for our group.
+
+61
+00:04:04,443 --> 00:04:08,766
+This function reads the reviewed requirements and design files. It extracts
+
+62
+00:04:08,766 --> 00:04:13,089
+the requirement IDs, adds use case, class and table IDs, and
+
+63
+00:04:13,089 --> 00:04:17,412
+attaches a selected portion of the design text. The saved message
+
+64
+00:04:17,412 --> 00:04:19,770
+becomes the Coding Agent's task input.
+
+65
+00:04:20,120 --> 00:04:24,623
+The saved message asks for a modular Python service with one
+
+66
+00:04:24,623 --> 00:04:29,126
+public function for each functional requirement, and a SQL Server schema
+
+67
+00:04:29,126 --> 00:04:33,629
+with nineteen tables. The task description also asks for a manifest
+
+68
+00:04:33,629 --> 00:04:38,132
+with a module plan, use case mappings, database operations, exception guidance
+
+69
+00:04:38,132 --> 00:04:39,770
+and a test plan.
+
+70
+00:04:40,120 --> 00:04:44,623
+The Coding Agent calls the local Qwen coder model through Ollama.
+
+71
+00:04:44,623 --> 00:04:49,126
+Crew AI runs the coding task first. The SQL Server task
+
+72
+00:04:49,126 --> 00:04:53,629
+receives that output as context, so it can respond to the
+
+73
+00:04:53,629 --> 00:04:58,132
+request that the first task produced. The script saves both of
+
+74
+00:04:58,132 --> 00:04:59,770
+the model responses separately.
+
+75
+00:05:00,120 --> 00:05:04,623
+This is the saved manifest for the coding task. For F
+
+76
+00:05:04,623 --> 00:05:09,126
+R zero four it proposes the validate trace link function and
+
+77
+00:05:09,126 --> 00:05:13,629
+describes the behavior it should perform. We use this output as
+
+78
+00:05:13,629 --> 00:05:18,132
+a draft mapping that can be checked against the source requirement
+
+79
+00:05:18,132 --> 00:05:19,770
+and the final implementation.
+
+80
+00:05:20,120 --> 00:05:24,623
+The same manifest proposes checks for domain behavior and database operations.
+
+81
+00:05:24,623 --> 00:05:29,126
+This is where AI helps plan testing. Engineers still need to
+
+82
+00:05:29,126 --> 00:05:33,629
+run a check with actual inputs and look at its result.
+
+83
+00:05:33,629 --> 00:05:38,132
+Later in the video we use two concrete link inputs to
+
+84
+00:05:38,132 --> 00:05:39,770
+exercise one implemented rule.
+
+85
+00:05:40,120 --> 00:05:44,623
+The second agent reports that connection configuration is pending. The supplied
+
+86
+00:05:44,623 --> 00:05:49,126
+coding handoff leaves out the connection values, so its response correctly
+
+87
+00:05:49,126 --> 00:05:53,629
+records the information that would be needed. This status describes the
+
+88
+00:05:53,629 --> 00:05:58,132
+generation run. A different saved record shows the result of the
+
+89
+00:05:58,132 --> 00:05:59,770
+later database provisioning step.
+
+90
+00:06:00,120 --> 00:06:04,531
+After generation, the host program writes both responses to disk and
+
+91
+00:06:04,531 --> 00:06:08,942
+calls its source builder. The builder creates the initial Python and
+
+92
+00:06:08,942 --> 00:06:13,354
+SQL files from defined mappings and templates. Engineers then revise the
+
+93
+00:06:13,354 --> 00:06:17,765
+code to align responsibilities with the class model and connect the
+
+94
+00:06:17,765 --> 00:06:19,770
+code to the browser application.
+
+95
+00:06:20,120 --> 00:06:24,819
+Our reliance on AI is concentrated in drafting specifications, design and
+
+96
+00:06:24,819 --> 00:06:29,518
+coding plans. The script writes files, and engineers resolve disagreements in
+
+97
+00:06:29,518 --> 00:06:34,217
+the draft and test the resulting behavior. We describe those contributions
+
+98
+00:06:34,217 --> 00:06:38,916
+by stage, since each output carries a different kind of responsibility
+
+99
+00:06:38,916 --> 00:06:39,770
+and evidence.
+
+100
+00:06:40,120 --> 00:06:44,443
+The requirements runner logged a truncation warning. Its configuration allowed eight
+
+101
+00:06:44,443 --> 00:06:48,766
+thousand one hundred ninety two tokens, and the timing record lists
+
+102
+00:06:48,766 --> 00:06:53,089
+eight thousand three hundred six processed tokens. The coding script uses
+
+103
+00:06:53,089 --> 00:06:57,412
+a separate limit by taking only the first thirty thousand design
+
+104
+00:06:57,412 --> 00:06:59,770
+characters, so section completeness needs checking.
+
+105
+00:07:00,120 --> 00:07:04,623
+The coding manifest lists F R zero six as create version.
+
+106
+00:07:04,623 --> 00:07:09,126
+The optimized requirements use that same identifier for assigning a stakeholder
+
+107
+00:07:09,126 --> 00:07:13,629
+to a requirement. We compare the draft with that source and
+
+108
+00:07:13,629 --> 00:07:18,132
+preserve stakeholder assignment in the implementation mapping. The identifier alone would
+
+109
+00:07:18,132 --> 00:07:19,770
+have missed this disagreement.
+
+110
+00:07:20,120 --> 00:07:24,531
+The SQL acknowledgement was pending when the model task finished. Configuring
+
+111
+00:07:24,531 --> 00:07:28,942
+the database and executing the schema required a separate step. The
+
+112
+00:07:28,942 --> 00:07:33,354
+saved provisioning record reports a pass and nineteen verified tables. This
+
+113
+00:07:33,354 --> 00:07:37,765
+shows the difference between an agent's generation output and a result
+
+114
+00:07:37,765 --> 00:07:39,770
+obtained from running the software.
+
+115
+00:07:40,120 --> 00:07:44,623
+Returning to F R zero four, the running code uses the
+
+116
+00:07:44,623 --> 00:07:49,126
+Traceability Link class. Its validate method delegates to Traceability Rule, then
+
+117
+00:07:49,126 --> 00:07:53,629
+assigns the resulting status. The implementation makes the design's responsibility explicit.
+
+118
+00:07:53,629 --> 00:07:58,132
+The next steps check how that code behaves when the browser
+
+119
+00:07:58,132 --> 00:07:59,770
+sends two different pairs.
+
+120
+00:08:00,120 --> 00:08:04,443
+We start Trace Lab from the project root using its PowerShell
+
+121
+00:08:04,443 --> 00:08:08,766
+launcher and open the loopback address. The saved health response shows
+
+122
+00:08:08,766 --> 00:08:13,089
+the local web process is running. The interface uses the existing
+
+123
+00:08:13,089 --> 00:08:17,412
+SQL Server schema. We now follow the same use case that
+
+124
+00:08:17,412 --> 00:08:19,770
+the agents helped specify and plan.
+
+125
+00:08:20,120 --> 00:08:24,531
+In Trace Links, choose Check Proposed Pair. Select the demonstration rule
+
+126
+00:08:24,531 --> 00:08:28,942
+and the Implements kind. Use the code artifact as the source
+
+127
+00:08:28,942 --> 00:08:33,354
+and the safety requirement as the target. These are different artifacts
+
+128
+00:08:33,354 --> 00:08:37,765
+of permitted types, so the requirement and Python rule lead us
+
+129
+00:08:37,765 --> 00:08:39,770
+to expect a valid result.
+
+130
+00:08:40,120 --> 00:08:44,623
+The browser shows Validation Passed. The app identifies both methods used
+
+131
+00:08:44,623 --> 00:08:49,126
+to reach the decision, and it says the selected kind and
+
+132
+00:08:49,126 --> 00:08:53,629
+both endpoint types are allowed. This gives us a concrete trace
+
+133
+00:08:53,629 --> 00:08:58,132
+from the generated requirement and design to an observed application result
+
+134
+00:08:58,132 --> 00:08:59,770
+for the chosen inputs.
+
+135
+00:09:00,120 --> 00:09:04,623
+For the second check we keep the same rule and link
+
+136
+00:09:04,623 --> 00:09:09,126
+kind but choose the code artifact as both endpoints. The browser
+
+137
+00:09:09,126 --> 00:09:13,629
+rejects the self link. These two checks exercise different branches of
+
+138
+00:09:13,629 --> 00:09:18,132
+the same rule. The result shows what the implemented application does
+
+139
+00:09:18,132 --> 00:09:19,770
+for the selected cases.
+
+140
+00:09:20,120 --> 00:09:24,623
+The report shows stored source and target artifacts, link kind and
+
+141
+00:09:24,623 --> 00:09:29,126
+status, plus evidence and rationale where available. The browser also exports
+
+142
+00:09:29,126 --> 00:09:33,629
+those fields as a C S V file. This gives an
+
+143
+00:09:33,629 --> 00:09:38,132
+engineer an output that can be compared with the trace links
+
+144
+00:09:38,132 --> 00:09:39,770
+viewed during the demo.
+
+145
+00:09:40,120 --> 00:09:44,443
+The agent workflow gives each stage a draft that the next
+
+146
+00:09:44,443 --> 00:09:48,766
+role can inspect. Source comparison was necessary when the draft drifted,
+
+147
+00:09:48,766 --> 00:09:53,089
+and running the code connected the plan to observed behavior. The
+
+148
+00:09:53,089 --> 00:09:57,412
+most useful pattern was a clear input, a specific generation task
+
+149
+00:09:57,412 --> 00:09:59,770
+and an output we could verify.

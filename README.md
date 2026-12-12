@@ -16,10 +16,14 @@ This project studies how AI agents hand off requirements, models and design to a
 | --- | --- |
 | Thesis | [PDF](deliverables/Thesis.pdf) · [LaTeX source](thesis/main.tex) |
 | A1 poster | [PDF](deliverables/Poster_A1.pdf) · [Editable PowerPoint](deliverables/Poster_A1.pptx) |
-| Six-slide presentation | [PowerPoint](deliverables/Presentation.pptx) |
-| 10-minute demonstration | [MP4 download](deliverables/Demo.mp4?raw=true) · [Time-coded English narration](deliverables/Demo_Narration.txt) |
+| Six-slide presentation | [PowerPoint](deliverables/Presentation.pptx) · [PDF](deliverables/Presentation.pdf) |
+| 10-minute demonstration | [MP4 download](deliverables/Demo.mp4?raw=true) · [Time-coded English narration](deliverables/Demo_Narration.txt) · [Subtitles](deliverables/Demo.srt) |
 
 The video opens with the title, authors, advisor and group for one minute. After the outline, it shows the saved prompts, agent outputs, corrections and the TraceLab example.
+
+The [reproduction guide](reproduction/README.md) links the editable sources, saved browser frames, narration script and local video build.
+
+The editable [coursework reports](deliverables/stage-reports) cover requirements, modelling, design and coding. The [browser acceptance record](outputs/assignment5_coding/WEB_UI_ACCEPTANCE.md) documents the checks performed on the running application.
 
 ## AI agent generation process
 
@@ -43,7 +47,7 @@ The project snapshot has **27 requirements, 13 use cases, 13 domain classes and 
 
 The browser app uses Python, Flask, Waitress and SQL Server. Install Python 3.11, SQL Server or SQL Server Express, and a Microsoft ODBC driver for SQL Server. The checked-in launcher targets Windows. Ollama is needed only to reproduce agent generation.
 
-1. In SQL Server Management Studio, create an empty database named `TraceabilityManagement`. Select it and execute [schema.sql](outputs/assignment5_coding/generated_application/schema.sql) once.
+1. In SQL Server Management Studio, create an empty database named `TraceabilityManagement`. Select it and execute [schema.sql](outputs/assignment5_coding/generated_application/schema.sql) once. To load the same records shown in the video, run [demo_seed.sql](evidence/demo_seed.sql) immediately after the schema and before starting TraceLab.
 2. From the repository root in PowerShell, create the web environment and copy the local configuration template:
 
    ```powershell
@@ -60,7 +64,7 @@ The browser app uses Python, Flask, Waitress and SQL Server. Install Python 3.11
    Invoke-RestMethod http://127.0.0.1:5055/health
    ```
 
-5. Create a local operator account on first visit. With a fresh database, create artifacts, define a rule, and open **Trace Links → Check proposed pair**. The demo recording and CSV show the original demonstration data.
+5. Create a local operator account on first visit. With the seeded database, use **Trace Links → Check proposed pair**. Choose `UI-DEMO-RULE` and `IMPLEMENTS`, then check `UI-DEMO-CODE` against `UI-DEMO-REQ` and against itself.
 
 ### Run the Python test suite
 
@@ -74,6 +78,8 @@ SQL integration tests opt in separately and require a configured test database.
 
 Use a separate working clone for generation experiments. The historical Coding Agent script writes under `outputs/assignment5_coding/generated_application` and can replace parts of the later reviewed implementation.
 
+See [Model and inference configuration](docs/MODEL_CONFIGURATION.md) for the exact model IDs, temperature, context and output limits, preflight settings, and model setup. The [Design Agent Modelfile](tools/design_agent.Modelfile) is versioned here. Pretrained Ollama weights are installed separately. Neither the application nor the submission files require model weights for review.
+
 | Stage | Local entry point |
 | --- | --- |
 | Requirements | `.\.venv\Scripts\python.exe .\src\requirements_agent.py` |
@@ -81,6 +87,6 @@ Use a separate working clone for generation experiments. The historical Coding A
 | Design | `.\tools\run_assignment4_design.ps1` |
 | Coding | `.\.venv\Scripts\python.exe .\src\assignment5_coding_agent.py` |
 
-Use Python 3.11 and the pinned agent dependencies in [requirements.txt](requirements.txt). The source scripts define the Ollama profiles and runtime settings. [Papyrus setup](tools/PAPYRUS_SETUP.md) documents the modelling tools. The saved intermediate outputs can be reviewed independently of the model runtime.
+Use Python 3.11 and the pinned agent dependencies in [requirements.txt](requirements.txt). From the repository root, run `py -3.11 -m venv .venv` and `.\.venv\Scripts\python.exe -m pip install -r .\requirements.txt`. The source scripts define the Ollama profiles and runtime settings. [Papyrus setup](tools/PAPYRUS_SETUP.md) documents the modelling tools. The saved intermediate outputs can be reviewed independently of the model runtime.
 
 To compile the thesis, run `tectonic main.tex` from the `thesis` directory.

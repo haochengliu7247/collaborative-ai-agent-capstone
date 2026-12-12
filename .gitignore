@@ -1,5 +1,6 @@
 .venv/
 .venv_web/
+.venv_video/
 .runtime/
 __pycache__/
 *.py[cod]
@@ -17,3 +18,8 @@ __pycache__/
 *.out
 *.xdv
 thesis/main.pdf
+node_modules/
+reproduction/video/build/
+reproduction/authoring/*draft.pptx*
+reproduction/authoring/*validation*.json
+tools/portable/jdk17/

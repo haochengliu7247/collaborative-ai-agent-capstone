@@ -17,7 +17,8 @@ from pathlib import Path
 
 
 BRIDGE_ROOT = Path(__file__).resolve().parent
-JAVA = BRIDGE_ROOT / "portable" / "jdk17" / "bin" / "java.exe"
+BUNDLED_JAVA = BRIDGE_ROOT / "portable" / "jdk17" / "bin" / "java.exe"
+JAVA = BUNDLED_JAVA if BUNDLED_JAVA.is_file() else Path(shutil.which("java") or "java")
 PLANTUML = BRIDGE_ROOT / "portable" / "plantuml.jar"
 
 
@@ -57,7 +58,7 @@ def main() -> None:
     if table_count == 0:
         fail("SQL schema contains no CREATE TABLE statements")
     if not JAVA.is_file() or not PLANTUML.is_file():
-        fail("Bundled Java or PlantUML runtime is missing")
+        fail("Java or PlantUML is missing. Install Java 17 and add java to PATH.")
     render(puml_path, output_path)
     manifest = sql_path.with_name(sql_path.stem + "_bridge_result.json")
     manifest.write_text(
@@ -68,7 +69,7 @@ def main() -> None:
                 "plantuml_source": str(puml_path),
                 "output_png": str(output_path),
                 "create_table_count": table_count,
-                "renderer": "PlantUML entity renderer 1.2026.8 with bundled Java 17",
+                "renderer": "PlantUML entity renderer 1.2026.8",
                 "status": "validated_and_rendered",
             },
             indent=2,

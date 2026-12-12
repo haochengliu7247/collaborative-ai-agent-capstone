@@ -1,0 +1,27 @@
+Date/time: 2026-09-21T18:13:16+08:00
+Python version: 3.11.15
+CrewAI version: 1.15.21
+Ollama version: 0.34.0
+Model: qwen3:32b-q4_K_M
+Model digest: 030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840
+Context: 8192
+Temperature: 0
+Execution: one agent, one task, Process.sequential
+Parallel agents/requests: disabled (Ollama OLLAMA_NUM_PARALLEL=1)
+Configured base URL: http://localhost:11434/v1
+API key: dummy literal 'ollama'; no real provider key
+Cloud credentials in process: none
+CrewAI tracing/telemetry: disabled
+Ollama cloud capability: disabled at server start with OLLAMA_NO_CLOUD=1
+GPU before: NVIDIA RTX A5000, 24564, 22073, 2178, 596.71, 41
+GPU after: NVIDIA RTX A5000, 24564, 21972, 2279, 596.71, 4
+Loaded model size bytes: 22108606299
+Loaded model VRAM bytes: 22108606299
+Model was 100% GPU: Yes
+Input source file: inputs\instructor_source.md
+Output file: outputs\02_requirements_optimized_local.md
+Verbose console log: diagnostics\requirements_run_002_optimize_console.txt
+Execution status: SUCCESS
+Approximate execution time: 153.421 seconds
+Warnings: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release. | DeprecationWarning: deprecated | DeprecationWarning: deprecated | DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release. | DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release. | DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release. | DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release. | DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release. | DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release. | DeprecationWarning: deprecated | DeprecationWarning: deprecated | DeprecationWarning: deprecated | DeprecationWarning: deprecated
+Errors: None

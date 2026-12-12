@@ -1,0 +1,158 @@
+[
+  {
+    "name": "fig_pipeline",
+    "source": [
+      "src/requirements_agent.py",
+      "src/assignment3_multi_agent.py",
+      "src/assignment4_design_agent.py",
+      "src/assignment5_coding_agent.py"
+    ],
+    "question": "What directly enters and leaves each stage?",
+    "note": "Role/process schematic derived from source; not an inference timing plot. No Testing Agent stage.",
+    "final_width_inches": 6,
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "dpi": 300
+  },
+  {
+    "name": "fig_requirement_versions",
+    "source": [
+      "outputs\\01_requirements_raw.md",
+      "human_review\\requirements_review_completed.md",
+      "outputs\\02_requirements_optimized.md"
+    ],
+    "question": "How does the documented inventory change between versions?",
+    "note": "Three artifact snapshots, not three independent runs. No uncertainty interval or significance test applies.",
+    "final_width_inches": 6,
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "dpi": 300
+  },
+  {
+    "name": "fig_fr_design_code",
+    "source": "outputs/assignment5_coding/fr_function_traceability.csv",
+    "question": "Do all 13 original FR contracts resolve to a design use case and code entry point?",
+    "note": "All 13 CSV rows shown; structural traceability is not a behavioral completion score.",
+    "final_width_inches": 6,
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "dpi": 300
+  },
+  {
+    "name": "fig_crosscutting_trace",
+    "source": [
+      "outputs/02_requirements_optimized.md",
+      "outputs/assignment5_coding/generated_application/schema.sql",
+      "outputs/assignment5_coding/generated_application/sqlserver_database.py"
+    ],
+    "question": "Where are the remaining 14 non-FR contracts represented?",
+    "note": "Author source-based mapping, not an additional agent output. NFR-03 remains unmeasured.",
+    "final_width_inches": 6,
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "dpi": 300
+  },
+  {
+    "name": "fig_class_code_ownership",
+    "source": [
+      "outputs/assignment5_coding/class_code_traceability.csv",
+      "generated_application/domain/*.py"
+    ],
+    "question": "Which file owns each of the 13 modeled classes?",
+    "note": "All class rows shown. Inheritance verified from Python AST; TestArtifact is domain data, not a testing phase.",
+    "final_width_inches": 6,
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "dpi": 300
+  },
+  {
+    "name": "fig_actual_validation_calls",
+    "source": [
+      "generated_application/application/services.py",
+      "generated_application/webapp/repository.py",
+      "generated_application/domain/traceability_link.py",
+      "generated_application/domain/traceability_rule.py"
+    ],
+    "question": "Does the current browser path actually invoke the modeled validation owners?",
+    "note": "Static source call reconstruction, not a runtime trace. Repository instance determines the execution branch.",
+    "final_width_inches": 6,
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "dpi": 300
+  },
+  {
+    "name": "fig_agent_handoff",
+    "source": [
+      "outputs/assignment5_coding/coding_agent_communication_log.json",
+      "outputs/assignment5_coding/sqlserver_execution_evidence.json"
+    ],
+    "question": "What does each communication and execution record actually establish?",
+    "note": "Four ordinal log events share one timestamp. No latency, cost or speedup is derived.",
+    "final_width_inches": 6,
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "dpi": 300
+  },
+  {
+    "name": "fig_er_core",
+    "source": "generated_application/schema.sql",
+    "question": "How do the actual SQL foreign keys connect the tables?",
+    "note": "11 foreign keys in this view. Duplicate reference nodes retained across views for readability.",
+    "final_width_inches": 6,
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "dpi": 300
+  },
+  {
+    "name": "fig_er_subtypes",
+    "source": "generated_application/schema.sql",
+    "question": "How do the actual SQL foreign keys connect the tables?",
+    "note": "6 foreign keys in this view. Duplicate reference nodes retained across views for readability.",
+    "final_width_inches": 6,
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "dpi": 300
+  },
+  {
+    "name": "fig_er_junctions",
+    "source": "generated_application/schema.sql",
+    "question": "How do the actual SQL foreign keys connect the tables?",
+    "note": "6 foreign keys in this view. Duplicate reference nodes retained across views for readability.",
+    "final_width_inches": 6,
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "dpi": 300
+  },
+  {
+    "name": "fig_demo_relationships",
+    "source": "outputs/assignment5_coding/ui_evidence/browser-export.csv",
+    "question": "What relationships are present in the saved application export?",
+    "note": "All CSV rows retained, with no fabricated nodes, links or measurements.",
+    "final_width_inches": 6,
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "dpi": 300
+  }
+]

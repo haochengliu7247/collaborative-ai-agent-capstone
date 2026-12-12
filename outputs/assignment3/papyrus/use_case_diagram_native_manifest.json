@@ -1,0 +1,13 @@
+{
+  "application": "Eclipse Papyrus Desktop 2025-06 (7.1.0)",
+  "semantic_model": "use_case_diagram.uml",
+  "native_diagram_resource": "use_case_diagram.notation",
+  "papyrus_di_resource": "use_case_diagram.di",
+  "diagram_id": "_codex000000000000000000001177",
+  "diagram_kind": "UseCase",
+  "diagram_image_renderer": "Eclipse Papyrus Desktop ExportAllDiagramsEngine via GMF CopyToImageUtil",
+  "quick_review_image_renderer": "PlantUML preview; not used to create the native notation resource",
+  "quick_review_preview": "../diagrams/use_case_diagram.png",
+  "papyrus_png_export": "../diagrams/use_case_diagram_papyrus.png",
+  "editable_in_papyrus": true
+}

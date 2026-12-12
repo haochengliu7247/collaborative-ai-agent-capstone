@@ -1,0 +1,1842 @@
+{
+  "review_date": "2026-11-18",
+  "new_model_inference": false,
+  "application_mutations": false,
+  "versions": [
+    {
+      "label": "Raw agent output",
+      "source": "outputs\\01_requirements_raw.md",
+      "ids": [
+        "DIR-01",
+        "DIR-02",
+        "DIR-03",
+        "DIR-04",
+        "DIR-05",
+        "DIR-06",
+        "DIR-07",
+        "DIR-08",
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-07",
+        "FR-08",
+        "FR-09",
+        "FR-10",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-04"
+      ],
+      "counts": {
+        "DIR": 8,
+        "FR": 10,
+        "NFR": 4
+      }
+    },
+    {
+      "label": "Human reviewed",
+      "source": "human_review\\requirements_review_completed.md",
+      "ids": [
+        "DIR-01",
+        "DIR-02",
+        "DIR-03",
+        "DIR-04",
+        "DIR-05",
+        "DIR-06",
+        "DIR-07",
+        "DIR-08",
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-07",
+        "FR-08",
+        "FR-09",
+        "FR-10",
+        "FR-11",
+        "FR-12",
+        "FR-13",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-04"
+      ],
+      "counts": {
+        "DIR": 8,
+        "FR": 13,
+        "NFR": 4
+      }
+    },
+    {
+      "label": "Optimized handoff",
+      "source": "outputs\\02_requirements_optimized.md",
+      "ids": [
+        "DIR-01",
+        "DIR-02",
+        "DIR-03",
+        "DIR-04",
+        "DIR-05",
+        "DIR-06",
+        "DIR-07",
+        "DIR-08",
+        "DIR-09",
+        "DIR-10",
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-07",
+        "FR-08",
+        "FR-09",
+        "FR-10",
+        "FR-11",
+        "FR-12",
+        "FR-13",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-04"
+      ],
+      "counts": {
+        "DIR": 10,
+        "FR": 13,
+        "NFR": 4
+      }
+    }
+  ],
+  "design": {
+    "requirements_ids": [
+      "FR-01",
+      "FR-02",
+      "FR-03",
+      "FR-04",
+      "FR-05",
+      "FR-06",
+      "FR-07",
+      "FR-08",
+      "FR-09",
+      "FR-10",
+      "FR-11",
+      "FR-12",
+      "FR-13",
+      "DIR-01",
+      "DIR-02",
+      "DIR-03",
+      "DIR-04",
+      "DIR-05",
+      "DIR-06",
+      "DIR-07",
+      "DIR-08",
+      "DIR-09",
+      "DIR-10",
+      "NFR-01",
+      "NFR-02",
+      "NFR-03",
+      "NFR-04"
+    ],
+    "use_cases": [
+      {
+        "source_xmi_id": "uc_manage_artifacts",
+        "name": "Manage artifacts",
+        "id": "UC-001",
+        "short_description": "Execute the modelled Manage artifacts capability."
+      },
+      {
+        "source_xmi_id": "uc_manage_stakeholders",
+        "name": "Manage stakeholders",
+        "id": "UC-002",
+        "short_description": "Execute the modelled Manage stakeholders capability."
+      },
+      {
+        "source_xmi_id": "uc_rules",
+        "name": "Maintain traceability rules",
+        "id": "UC-003",
+        "short_description": "Execute the modelled Maintain traceability rules capability."
+      },
+      {
+        "source_xmi_id": "uc_record_version",
+        "name": "Record artifact version",
+        "id": "UC-004",
+        "short_description": "Execute the modelled Record artifact version capability."
+      },
+      {
+        "source_xmi_id": "uc_check_timestamp",
+        "name": "Check timestamp",
+        "id": "UC-005",
+        "short_description": "Execute the modelled Check timestamp capability."
+      },
+      {
+        "source_xmi_id": "uc_record_evidence",
+        "name": "Record trace evidence",
+        "id": "UC-006",
+        "short_description": "Execute the modelled Record trace evidence capability."
+      },
+      {
+        "source_xmi_id": "uc_create_link",
+        "name": "Create trace link",
+        "id": "UC-007",
+        "short_description": "Execute the modelled Create trace link capability."
+      },
+      {
+        "source_xmi_id": "uc_validate_links",
+        "name": "Validate trace link",
+        "id": "UC-008",
+        "short_description": "Execute the modelled Validate trace link capability."
+      },
+      {
+        "source_xmi_id": "uc_check_rules",
+        "name": "Check rule eligibility",
+        "id": "UC-009",
+        "short_description": "Execute the modelled Check rule eligibility capability."
+      },
+      {
+        "source_xmi_id": "uc_review_history",
+        "name": "Review trace history",
+        "id": "UC-010",
+        "short_description": "Execute the modelled Review trace history capability."
+      },
+      {
+        "source_xmi_id": "uc_visualization",
+        "name": "View graphical trace",
+        "id": "UC-011",
+        "short_description": "Execute the modelled View graphical trace capability."
+      },
+      {
+        "source_xmi_id": "uc_retrieve_trace",
+        "name": "Retrieve trace data",
+        "id": "UC-012",
+        "short_description": "Execute the modelled Retrieve trace data capability."
+      },
+      {
+        "source_xmi_id": "uc_reports",
+        "name": "Generate traceability report",
+        "id": "UC-013",
+        "short_description": "Execute the modelled Generate traceability report capability."
+      }
+    ],
+    "classes": [
+      {
+        "source_xmi_id": "class_structuredtimestamp",
+        "name": "StructuredTimestamp",
+        "attributes": [
+          "year",
+          "month",
+          "day",
+          "hour",
+          "minute"
+        ],
+        "methods": [
+          "isValid"
+        ],
+        "id": "CL-001"
+      },
+      {
+        "source_xmi_id": "class_stakeholder",
+        "name": "Stakeholder",
+        "attributes": [
+          "stakeholderId",
+          "name",
+          "title",
+          "role",
+          "affiliation",
+          "contactId"
+        ],
+        "methods": [
+          "assignToRequirement"
+        ],
+        "id": "CL-002"
+      },
+      {
+        "source_xmi_id": "class_artifact",
+        "name": "Artifact",
+        "attributes": [
+          "artifactId",
+          "name",
+          "locationURI",
+          "description"
+        ],
+        "methods": [
+          "updateDescription",
+          "addVersion"
+        ],
+        "id": "CL-003"
+      },
+      {
+        "source_xmi_id": "class_version",
+        "name": "Version",
+        "attributes": [
+          "versionId",
+          "changeComment"
+        ],
+        "methods": [
+          "recordChange"
+        ],
+        "id": "CL-004"
+      },
+      {
+        "source_xmi_id": "class_traceabilitylink",
+        "name": "TraceabilityLink",
+        "attributes": [
+          "linkId",
+          "kind",
+          "status"
+        ],
+        "methods": [
+          "validate",
+          "updateStatus"
+        ],
+        "id": "CL-005"
+      },
+      {
+        "source_xmi_id": "class_traceevidence",
+        "name": "TraceEvidence",
+        "attributes": [
+          "evidenceId",
+          "rationale",
+          "notes"
+        ],
+        "methods": [
+          "capture"
+        ],
+        "id": "CL-006"
+      },
+      {
+        "source_xmi_id": "class_traceabilityrule",
+        "name": "TraceabilityRule",
+        "attributes": [
+          "ruleId",
+          "permittedLinkKinds"
+        ],
+        "methods": [
+          "isLinkValid",
+          "allowsLinkKind",
+          "allowsArtifactType"
+        ],
+        "id": "CL-007"
+      },
+      {
+        "source_xmi_id": "class_requirementartifact",
+        "name": "RequirementArtifact",
+        "attributes": [
+          "priority"
+        ],
+        "methods": [],
+        "id": "CL-008"
+      },
+      {
+        "source_xmi_id": "class_modelartifact",
+        "name": "ModelArtifact",
+        "attributes": [
+          "modelingTool"
+        ],
+        "methods": [],
+        "id": "CL-009"
+      },
+      {
+        "source_xmi_id": "class_codeartifact",
+        "name": "CodeArtifact",
+        "attributes": [
+          "language"
+        ],
+        "methods": [],
+        "id": "CL-010"
+      },
+      {
+        "source_xmi_id": "class_testartifact",
+        "name": "TestArtifact",
+        "attributes": [
+          "testType"
+        ],
+        "methods": [],
+        "id": "CL-011"
+      },
+      {
+        "source_xmi_id": "class_hardwareartifact",
+        "name": "HardwareArtifact",
+        "attributes": [
+          "name",
+          "partNumber"
+        ],
+        "methods": [],
+        "id": "CL-012"
+      },
+      {
+        "source_xmi_id": "class_documentartifact",
+        "name": "DocumentArtifact",
+        "attributes": [
+          "fileFormat"
+        ],
+        "methods": [],
+        "id": "CL-013"
+      }
+    ],
+    "tables": [
+      {
+        "id": "TB-001",
+        "name": "artifact_type",
+        "columns": [
+          {
+            "name": "artifact_type_id",
+            "type": "INT",
+            "constraints": "PRIMARY KEY, AUTO_INCREMENT",
+            "description": "Surrogate unique identifier"
+          },
+          {
+            "name": "type_name",
+            "type": "VARCHAR(50)",
+            "constraints": "NOT NULL, UNIQUE",
+            "description": "REQUIREMENT_SPEC, ARCHITECTURE_MODEL, SOURCE_CODE, TEST_CASE, HARDWARE_SPEC, SIMULATION_OUTPUT, DOCUMENT, INTERFACE_DEFINITION"
+          }
+        ]
+      },
+      {
+        "id": "TB-002",
+        "name": "trace_link_kind",
+        "columns": [
+          {
+            "name": "link_kind_id",
+            "type": "INT",
+            "constraints": "PRIMARY KEY, AUTO_INCREMENT",
+            "description": "Surrogate unique identifier"
+          },
+          {
+            "name": "kind_name",
+            "type": "VARCHAR(30)",
+            "constraints": "NOT NULL, UNIQUE",
+            "description": "SATISFIES, IMPLEMENTS, VERIFIES, DERIVES_FROM, REFINES, CONFLICTS_WITH, DEPENDS_ON"
+          }
+        ]
+      },
+      {
+        "id": "TB-003",
+        "name": "trace_status",
+        "columns": [
+          {
+            "name": "trace_status_id",
+            "type": "INT",
+            "constraints": "PRIMARY KEY, AUTO_INCREMENT",
+            "description": "Surrogate unique identifier"
+          },
+          {
+            "name": "status_name",
+            "type": "VARCHAR(20)",
+            "constraints": "NOT NULL, UNIQUE",
+            "description": "PROPOSED, VALID, BROKEN, OBSOLETE"
+          }
+        ]
+      },
+      {
+        "id": "TB-004",
+        "name": "stakeholder",
+        "columns": [
+          {
+            "name": "stakeholder_id",
+            "type": "VARCHAR(64)",
+            "constraints": "PRIMARY KEY",
+            "description": "Maps UML stakeholderId"
+          },
+          {
+            "name": "name",
+            "type": "VARCHAR(100)",
+            "constraints": "NOT NULL",
+            "description": "Person full name"
+          },
+          {
+            "name": "title",
+            "type": "VARCHAR(100)",
+            "constraints": "NULLABLE",
+            "description": "Job title"
+          },
+          {
+            "name": "role",
+            "type": "VARCHAR(80)",
+            "constraints": "NULLABLE",
+            "description": "Project role, e.g. Requirements Engineer, Tester"
+          },
+          {
+            "name": "affiliation",
+            "type": "VARCHAR(120)",
+            "constraints": "NULLABLE",
+            "description": "Company or department"
+          },
+          {
+            "name": "contact_id",
+            "type": "VARCHAR(100)",
+            "constraints": "UNIQUE, NULLABLE",
+            "description": "Email or user account identifier"
+          }
+        ]
+      },
+      {
+        "id": "TB-005",
+        "name": "structured_timestamp",
+        "columns": [
+          {
+            "name": "ts_id",
+            "type": "INT",
+            "constraints": "PRIMARY KEY, AUTO_INCREMENT",
+            "description": "Unique timestamp record ID"
+          },
+          {
+            "name": "Year",
+            "type": "INT",
+            "constraints": "NOT NULL",
+            "description": "Four-digit calendar year"
+          },
+          {
+            "name": "Month",
+            "type": "INT",
+            "constraints": "NOT NULL",
+            "description": "Range 1-12"
+          },
+          {
+            "name": "Day",
+            "type": "INT",
+            "constraints": "NOT NULL",
+            "description": "Range 1-31"
+          },
+          {
+            "name": "Hour",
+            "type": "INT",
+            "constraints": "NOT NULL",
+            "description": "24-hour format 0-23"
+          },
+          {
+            "name": "Minute",
+            "type": "INT",
+            "constraints": "NOT NULL",
+            "description": "Range 0-59"
+          }
+        ]
+      },
+      {
+        "id": "TB-006",
+        "name": "artifact",
+        "columns": [
+          {
+            "name": "artifact_id",
+            "type": "VARCHAR(64)",
+            "constraints": "PRIMARY KEY",
+            "description": "Maps UML artifactId"
+          },
+          {
+            "name": "Name",
+            "type": "VARCHAR(120)",
+            "constraints": "NOT NULL",
+            "description": "Artifact display name"
+          },
+          {
+            "name": "location_uri",
+            "type": "VARCHAR(255)",
+            "constraints": "NOT NULL",
+            "description": "External resource URI for files or tool resources"
+          },
+          {
+            "name": "description",
+            "type": "TEXT",
+            "constraints": "NULLABLE",
+            "description": "Free text description"
+          },
+          {
+            "name": "artifact_type_id",
+            "type": "INT",
+            "constraints": "FOREIGN KEY REFERENCES artifact_type(artifact_type_id), NOT NULL",
+            "description": "Foreign key to artifact classification"
+          }
+        ]
+      },
+      {
+        "id": "TB-007",
+        "name": "artifact_requirement",
+        "columns": [
+          {
+            "name": "artifact_id",
+            "type": "VARCHAR(64)",
+            "constraints": "PRIMARY KEY, FOREIGN KEY REFERENCES artifact(artifact_id)",
+            "description": "Links to base artifact record"
+          },
+          {
+            "name": "priority",
+            "type": "VARCHAR(20)",
+            "constraints": "NULLABLE",
+            "description": "Priority level, e.g. High, Medium, Low"
+          }
+        ]
+      },
+      {
+        "id": "TB-008",
+        "name": "artifact_model",
+        "columns": [
+          {
+            "name": "artifact_id",
+            "type": "VARCHAR(64)",
+            "constraints": "PRIMARY KEY, FOREIGN KEY REFERENCES artifact(artifact_id)",
+            "description": "Links to base artifact record"
+          },
+          {
+            "name": "modeling_tool",
+            "type": "VARCHAR(80)",
+            "constraints": "NULLABLE",
+            "description": "Name of modelling tool"
+          }
+        ]
+      },
+      {
+        "id": "TB-009",
+        "name": "artifact_code",
+        "columns": [
+          {
+            "name": "artifact_id",
+            "type": "VARCHAR(64)",
+            "constraints": "PRIMARY KEY, FOREIGN KEY REFERENCES artifact(artifact_id)",
+            "description": "Links to base artifact record"
+          },
+          {
+            "name": "language",
+            "type": "VARCHAR(50)",
+            "constraints": "NULLABLE",
+            "description": "Programming language name"
+          }
+        ]
+      },
+      {
+        "id": "TB-010",
+        "name": "artifact_test",
+        "columns": [
+          {
+            "name": "artifact_id",
+            "type": "VARCHAR(64)",
+            "constraints": "PRIMARY KEY, FOREIGN KEY REFERENCES artifact(artifact_id)",
+            "description": "Links to base artifact record"
+          },
+          {
+            "name": "test_type",
+            "type": "VARCHAR(50)",
+            "constraints": "NULLABLE",
+            "description": "Test category, e.g. unit, integration, system"
+          }
+        ]
+      },
+      {
+        "id": "TB-011",
+        "name": "artifact_hardware",
+        "columns": [
+          {
+            "name": "artifact_id",
+            "type": "VARCHAR(64)",
+            "constraints": "PRIMARY KEY, FOREIGN KEY REFERENCES artifact(artifact_id)",
+            "description": "Links to base artifact record"
+          },
+          {
+            "name": "name",
+            "type": "VARCHAR(120)",
+            "constraints": "NOT NULL",
+            "description": "Hardware-specific name attribute"
+          },
+          {
+            "name": "part_number",
+            "type": "VARCHAR(80)",
+            "constraints": "NULLABLE",
+            "description": "Hardware component part number"
+          }
+        ]
+      },
+      {
+        "id": "TB-012",
+        "name": "artifact_document",
+        "columns": [
+          {
+            "name": "artifact_id",
+            "type": "VARCHAR(64)",
+            "constraints": "PRIMARY KEY, FOREIGN KEY REFERENCES artifact(artifact_id)",
+            "description": "Links to base artifact record"
+          },
+          {
+            "name": "file_format",
+            "type": "VARCHAR(30)",
+            "constraints": "NULLABLE",
+            "description": "File format, e.g. PDF, DOCX, MD"
+          }
+        ]
+      },
+      {
+        "id": "TB-013",
+        "name": "artifact_version",
+        "columns": [
+          {
+            "name": "version_id",
+            "type": "VARCHAR(64)",
+            "constraints": "PRIMARY KEY",
+            "description": "Maps UML versionId"
+          },
+          {
+            "name": "artifact_id",
+            "type": "VARCHAR(64)",
+            "constraints": "FOREIGN KEY REFERENCES artifact(artifact_id), NOT NULL",
+            "description": "Parent artifact reference"
+          },
+          {
+            "name": "change_comment",
+            "type": "TEXT",
+            "constraints": "NULLABLE",
+            "description": "Notes describing changes in this revision"
+          },
+          {
+            "name": "ts_created_at",
+            "type": "INT",
+            "constraints": "FOREIGN KEY REFERENCES structured_timestamp(ts_id), NOT NULL",
+            "description": "Reference to creation timestamp"
+          },
+          {
+            "name": "created_by_stakeholder_id",
+            "type": "VARCHAR(64)",
+            "constraints": "FOREIGN KEY REFERENCES stakeholder(stakeholder_id), NOT NULL",
+            "description": "Stakeholder who created this version"
+          }
+        ]
+      },
+      {
+        "id": "TB-014",
+        "name": "traceability_link",
+        "columns": [
+          {
+            "name": "link_id",
+            "type": "VARCHAR(64)",
+            "constraints": "PRIMARY KEY",
+            "description": "Maps UML linkId"
+          },
+          {
+            "name": "source_artifact_id",
+            "type": "VARCHAR(64)",
+            "constraints": "FOREIGN KEY REFERENCES artifact(artifact_id), NOT NULL",
+            "description": "Source artifact of trace relation"
+          },
+          {
+            "name": "target_artifact_id",
+            "type": "VARCHAR(64)",
+            "constraints": "FOREIGN KEY REFERENCES artifact(artifact_id), NOT NULL",
+            "description": "Target artifact of trace relation"
+          },
+          {
+            "name": "link_kind_id",
+            "type": "INT",
+            "constraints": "FOREIGN KEY REFERENCES trace_link_kind(link_kind_id), NOT NULL",
+            "description": "Semantic relationship type"
+          },
+          {
+            "name": "trace_status_id",
+            "type": "INT",
+            "constraints": "FOREIGN KEY REFERENCES trace_status(trace_status_id), NOT NULL",
+            "description": "Trace validity status"
+          }
+        ]
+      },
+      {
+        "id": "TB-015",
+        "name": "trace_evidence",
+        "columns": [
+          {
+            "name": "evidence_id",
+            "type": "VARCHAR(64)",
+            "constraints": "PRIMARY KEY",
+            "description": "Maps UML evidenceId"
+          },
+          {
+            "name": "trace_link_id",
+            "type": "VARCHAR(64)",
+            "constraints": "FOREIGN KEY REFERENCES traceability_link(link_id), NOT NULL",
+            "description": "Parent trace link reference"
+          },
+          {
+            "name": "rationale",
+            "type": "TEXT",
+            "constraints": "NULLABLE",
+            "description": "Justification for creating this trace"
+          },
+          {
+            "name": "notes",
+            "type": "TEXT",
+            "constraints": "NULLABLE",
+            "description": "Supplementary free-form notes"
+          },
+          {
+            "name": "ts_recorded_at",
+            "type": "INT",
+            "constraints": "FOREIGN KEY REFERENCES structured_timestamp(ts_id), NOT NULL",
+            "description": "Time when evidence was captured"
+          },
+          {
+            "name": "created_by_stakeholder_id",
+            "type": "VARCHAR(64)",
+            "constraints": "FOREIGN KEY REFERENCES stakeholder(stakeholder_id), NOT NULL",
+            "description": "Author of this evidence record"
+          }
+        ]
+      },
+      {
+        "id": "TB-016",
+        "name": "traceability_rule",
+        "columns": [
+          {
+            "name": "rule_id",
+            "type": "VARCHAR(64)",
+            "constraints": "PRIMARY KEY",
+            "description": "Maps UML ruleId"
+          },
+          {
+            "name": "rule_description",
+            "type": "TEXT",
+            "constraints": "NULLABLE",
+            "description": "Human-readable explanation of rule logic"
+          }
+        ]
+      },
+      {
+        "id": "TB-017",
+        "name": "rule_allowed_link_kind_junction",
+        "columns": [
+          {
+            "name": "rule_id",
+            "type": "VARCHAR(64)",
+            "constraints": "FOREIGN KEY REFERENCES traceability_rule(rule_id), COMPOSITE PRIMARY KEY"
+          },
+          {
+            "name": "link_kind_id",
+            "type": "INT",
+            "constraints": "FOREIGN KEY REFERENCES trace_link_kind(link_kind_id), COMPOSITE PRIMARY KEY"
+          }
+        ]
+      },
+      {
+        "id": "TB-018",
+        "name": "trace_rule_artifacttype_junction",
+        "columns": [
+          {
+            "name": "rule_id",
+            "type": "VARCHAR(64)",
+            "constraints": "FOREIGN KEY REFERENCES traceability_rule(rule_id), COMPOSITE PRIMARY KEY"
+          },
+          {
+            "name": "artifact_type_id",
+            "type": "INT",
+            "constraints": "FOREIGN KEY REFERENCES artifact_type(artifact_type_id), COMPOSITE PRIMARY KEY"
+          }
+        ]
+      },
+      {
+        "id": "TB-019",
+        "name": "req_stakeholder_junction",
+        "columns": [
+          {
+            "name": "req_artifact_id",
+            "type": "VARCHAR(64)",
+            "constraints": "FOREIGN KEY REFERENCES artifact_requirement(artifact_id), COMPOSITE PRIMARY KEY"
+          },
+          {
+            "name": "stakeholder_id",
+            "type": "VARCHAR(64)",
+            "constraints": "FOREIGN KEY REFERENCES stakeholder(stakeholder_id), COMPOSITE PRIMARY KEY"
+          }
+        ]
+      }
+    ]
+  },
+  "requirements_matrix": [
+    [
+      "FR-01",
+      "Store base artifact metadata",
+      "Artifact",
+      "artifact",
+      "ACTIVE"
+    ],
+    [
+      "FR-02",
+      "Store artifact version with timestamp and creator",
+      "Version`, `StructuredTimestamp`, `Stakeholder",
+      "artifact_version`, `structured_timestamp`, `stakeholder",
+      "ACTIVE"
+    ],
+    [
+      "FR-03",
+      "Store source-to-target trace link",
+      "TraceabilityLink",
+      "traceability_link",
+      "ACTIVE"
+    ],
+    [
+      "FR-04",
+      "Return Boolean validation for proposed link",
+      "TraceabilityRule.isLinkValid",
+      "rule junction tables",
+      "ACTIVE"
+    ],
+    [
+      "FR-05",
+      "Store trace evidence",
+      "TraceEvidence`, `StructuredTimestamp`, `Stakeholder",
+      "trace_evidence",
+      "ACTIVE"
+    ],
+    [
+      "FR-06",
+      "Associate requirement and stakeholder",
+      "RequirementArtifact\u2013Stakeholder association",
+      "req_stakeholder_junction",
+      "ACTIVE"
+    ],
+    [
+      "FR-07",
+      "Store traceability rule relationships",
+      "TraceabilityRule",
+      "traceability_rule` and rule junctions",
+      "ACTIVE"
+    ],
+    [
+      "FR-08",
+      "Filter artifacts by type",
+      "Artifact\u2013ArtifactType association",
+      "artifact`, `artifact_type",
+      "ACTIVE"
+    ],
+    [
+      "FR-09",
+      "Update artifact description",
+      "Artifact.description",
+      "artifact",
+      "ACTIVE"
+    ],
+    [
+      "FR-10",
+      "Generate traceability reports",
+      "Reporting System",
+      "artifact/link/evidence tables",
+      "REQUIRES STAKEHOLDER VALIDATION"
+    ],
+    [
+      "FR-11",
+      "Visualize artifacts and links",
+      "Graphic Visualization",
+      "N/A",
+      "REQUIRES STAKEHOLDER VALIDATION"
+    ],
+    [
+      "FR-12",
+      "Store stakeholder profile",
+      "Stakeholder",
+      "stakeholder",
+      "ACTIVE"
+    ],
+    [
+      "FR-13",
+      "Store six artifact subtype groups",
+      "Six subtype classes",
+      "Six subtype tables",
+      "ACTIVE"
+    ],
+    [
+      "DIR-01",
+      "Unique artifact IDs",
+      "Artifact",
+      "artifact` primary key",
+      "ACTIVE"
+    ],
+    [
+      "DIR-02",
+      "Unique stakeholder IDs",
+      "Stakeholder",
+      "stakeholder` primary key",
+      "ACTIVE"
+    ],
+    [
+      "DIR-03",
+      "Unique trace-link IDs",
+      "TraceabilityLink",
+      "traceability_link` primary key",
+      "ACTIVE"
+    ],
+    [
+      "DIR-04",
+      "Unique artifact types",
+      "ArtifactType",
+      "artifact_type` unique/not-null",
+      "ACTIVE"
+    ],
+    [
+      "DIR-05",
+      "Unique link kinds",
+      "TraceLinkKind",
+      "trace_link_kind` unique/not-null",
+      "ACTIVE"
+    ],
+    [
+      "DIR-06",
+      "Valid version references",
+      "Version associations",
+      "artifact_version` foreign keys",
+      "ACTIVE"
+    ],
+    [
+      "DIR-07",
+      "Valid evidence references",
+      "TraceEvidence associations",
+      "trace_evidence` foreign keys",
+      "ACTIVE"
+    ],
+    [
+      "DIR-08",
+      "Valid rule junction references",
+      "TraceabilityRule",
+      "rule junction keys/foreign keys",
+      "ACTIVE"
+    ],
+    [
+      "DIR-09",
+      "Valid subtype table keys",
+      "Six subtype classes",
+      "six subtype tables",
+      "ACTIVE"
+    ],
+    [
+      "DIR-10",
+      "Structured timestamp fields and ranges",
+      "StructuredTimestamp",
+      "structured_timestamp",
+      "ACTIVE"
+    ],
+    [
+      "NFR-01",
+      "Preserve schema integrity",
+      "Database model",
+      "All declared constraints",
+      "ACTIVE"
+    ],
+    [
+      "NFR-02",
+      "Atomic version creation",
+      "Version associations",
+      "artifact_version",
+      "REQUIRES STAKEHOLDER VALIDATION"
+    ],
+    [
+      "NFR-03",
+      "Preserve consistency during concurrent operations",
+      "Derived from database consistency needs",
+      "Database transaction behavior",
+      "REQUIRES STAKEHOLDER VALIDATION"
+    ],
+    [
+      "NFR-04",
+      "Preserve version and evidence audit information",
+      "Version and TraceEvidence",
+      "artifact_version`, `trace_evidence",
+      "ACTIVE"
+    ]
+  ],
+  "functional_links": [
+    {
+      "requirement_id": "FR-01",
+      "function_name": "store_artifact",
+      "use_case_ids": "UC-001",
+      "tables": "TB-001, TB-006",
+      "purpose": "store base artifact metadata"
+    },
+    {
+      "requirement_id": "FR-02",
+      "function_name": "record_artifact_version",
+      "use_case_ids": "UC-004, UC-010",
+      "tables": "TB-004, TB-005, TB-006, TB-013",
+      "purpose": "store a version atomically"
+    },
+    {
+      "requirement_id": "FR-03",
+      "function_name": "create_trace_link",
+      "use_case_ids": "UC-007",
+      "tables": "TB-002, TB-003, TB-006, TB-014",
+      "purpose": "store a directed trace link"
+    },
+    {
+      "requirement_id": "FR-04",
+      "function_name": "validate_trace_link",
+      "use_case_ids": "UC-008",
+      "tables": "TB-006, TB-016, TB-017, TB-018",
+      "purpose": "evaluate trace rule eligibility"
+    },
+    {
+      "requirement_id": "FR-05",
+      "function_name": "store_trace_evidence",
+      "use_case_ids": "UC-006",
+      "tables": "TB-004, TB-005, TB-014, TB-015",
+      "purpose": "store trace evidence"
+    },
+    {
+      "requirement_id": "FR-06",
+      "function_name": "assign_stakeholder_to_requirement",
+      "use_case_ids": "UC-002",
+      "tables": "TB-004, TB-007, TB-019",
+      "purpose": "associate a requirement and stakeholder"
+    },
+    {
+      "requirement_id": "FR-07",
+      "function_name": "maintain_traceability_rule",
+      "use_case_ids": "UC-003, UC-009",
+      "tables": "TB-016, TB-017, TB-018",
+      "purpose": "maintain a rule and permitted relations"
+    },
+    {
+      "requirement_id": "FR-08",
+      "function_name": "get_artifacts_by_type",
+      "use_case_ids": "UC-012",
+      "tables": "TB-001, TB-006",
+      "purpose": "retrieve artifacts by type"
+    },
+    {
+      "requirement_id": "FR-09",
+      "function_name": "update_artifact_description",
+      "use_case_ids": "UC-001",
+      "tables": "TB-006",
+      "purpose": "update one artifact description"
+    },
+    {
+      "requirement_id": "FR-10",
+      "function_name": "generate_traceability_report",
+      "use_case_ids": "UC-013",
+      "tables": "TB-006, TB-014, TB-015",
+      "purpose": "aggregate traceability records"
+    },
+    {
+      "requirement_id": "FR-11",
+      "function_name": "build_graphical_trace",
+      "use_case_ids": "UC-011",
+      "tables": "TB-006, TB-014",
+      "purpose": "return graph nodes and edges"
+    },
+    {
+      "requirement_id": "FR-12",
+      "function_name": "store_stakeholder",
+      "use_case_ids": "UC-002",
+      "tables": "TB-004",
+      "purpose": "store stakeholder profile data"
+    },
+    {
+      "requirement_id": "FR-13",
+      "function_name": "store_artifact_subtype",
+      "use_case_ids": "UC-001",
+      "tables": "TB-007 through TB-012",
+      "purpose": "store subtype-specific attributes"
+    }
+  ],
+  "classes": [
+    {
+      "class_id": "CL-001",
+      "class_name": "StructuredTimestamp",
+      "python_file": "generated_application/domain/structured_timestamp.py",
+      "uml_methods": "isValid",
+      "application_services": "TimestampService; VersionService; TraceEvidenceService",
+      "use_cases": "UC-004; UC-005; UC-006",
+      "actual_bases": [],
+      "actual_methods": [
+        "isValid",
+        "validate",
+        "to_record",
+        "from_payload"
+      ],
+      "source_lines": 39
+    },
+    {
+      "class_id": "CL-002",
+      "class_name": "Stakeholder",
+      "python_file": "generated_application/domain/stakeholder.py",
+      "uml_methods": "assignToRequirement",
+      "application_services": "StakeholderService",
+      "use_cases": "UC-002",
+      "actual_bases": [],
+      "actual_methods": [
+        "__post_init__",
+        "assignToRequirement",
+        "to_record"
+      ],
+      "source_lines": 31
+    },
+    {
+      "class_id": "CL-003",
+      "class_name": "Artifact",
+      "python_file": "generated_application/domain/artifact.py",
+      "uml_methods": "updateDescription; addVersion",
+      "application_services": "ArtifactService; VersionService; TraceLinkService; TraceQueryService; ReportService",
+      "use_cases": "UC-001; UC-004; UC-007; UC-008; UC-010; UC-011; UC-012; UC-013",
+      "actual_bases": [],
+      "actual_methods": [
+        "__post_init__",
+        "updateDescription",
+        "addVersion",
+        "to_record"
+      ],
+      "source_lines": 47
+    },
+    {
+      "class_id": "CL-004",
+      "class_name": "Version",
+      "python_file": "generated_application/domain/version.py",
+      "uml_methods": "recordChange",
+      "application_services": "VersionService; HistoryQueryService",
+      "use_cases": "UC-004; UC-010",
+      "actual_bases": [],
+      "actual_methods": [
+        "__post_init__",
+        "recordChange",
+        "to_record"
+      ],
+      "source_lines": 36
+    },
+    {
+      "class_id": "CL-005",
+      "class_name": "TraceabilityLink",
+      "python_file": "generated_application/domain/traceability_link.py",
+      "uml_methods": "validate; updateStatus",
+      "application_services": "TraceLinkService; TraceQueryService; ReportService",
+      "use_cases": "UC-007; UC-008; UC-011; UC-013",
+      "actual_bases": [],
+      "actual_methods": [
+        "__post_init__",
+        "validate",
+        "updateStatus",
+        "to_record"
+      ],
+      "source_lines": 48
+    },
+    {
+      "class_id": "CL-006",
+      "class_name": "TraceEvidence",
+      "python_file": "generated_application/domain/trace_evidence.py",
+      "uml_methods": "capture",
+      "application_services": "TraceEvidenceService; HistoryQueryService; ReportService",
+      "use_cases": "UC-006; UC-010; UC-013",
+      "actual_bases": [],
+      "actual_methods": [
+        "__post_init__",
+        "capture",
+        "to_record"
+      ],
+      "source_lines": 42
+    },
+    {
+      "class_id": "CL-007",
+      "class_name": "TraceabilityRule",
+      "python_file": "generated_application/domain/traceability_rule.py",
+      "uml_methods": "isLinkValid; allowsLinkKind; allowsArtifactType",
+      "application_services": "TraceabilityRuleService; TraceLinkService",
+      "use_cases": "UC-003; UC-008; UC-009",
+      "actual_bases": [],
+      "actual_methods": [
+        "__post_init__",
+        "allowsLinkKind",
+        "allowsArtifactType",
+        "isLinkValid"
+      ],
+      "source_lines": 34
+    },
+    {
+      "class_id": "CL-008",
+      "class_name": "RequirementArtifact",
+      "python_file": "generated_application/domain/requirement_artifact.py",
+      "uml_methods": "inherits Artifact operations",
+      "application_services": "ArtifactService; StakeholderService",
+      "use_cases": "UC-001; UC-002",
+      "actual_bases": [
+        "Artifact"
+      ],
+      "actual_methods": [
+        "__post_init__",
+        "subtype_record"
+      ],
+      "source_lines": 18
+    },
+    {
+      "class_id": "CL-009",
+      "class_name": "ModelArtifact",
+      "python_file": "generated_application/domain/model_artifact.py",
+      "uml_methods": "inherits Artifact operations",
+      "application_services": "ArtifactService",
+      "use_cases": "UC-001",
+      "actual_bases": [
+        "Artifact"
+      ],
+      "actual_methods": [
+        "__post_init__",
+        "subtype_record"
+      ],
+      "source_lines": 18
+    },
+    {
+      "class_id": "CL-010",
+      "class_name": "CodeArtifact",
+      "python_file": "generated_application/domain/code_artifact.py",
+      "uml_methods": "inherits Artifact operations",
+      "application_services": "ArtifactService",
+      "use_cases": "UC-001",
+      "actual_bases": [
+        "Artifact"
+      ],
+      "actual_methods": [
+        "__post_init__",
+        "subtype_record"
+      ],
+      "source_lines": 18
+    },
+    {
+      "class_id": "CL-011",
+      "class_name": "TestArtifact",
+      "python_file": "generated_application/domain/test_artifact.py",
+      "uml_methods": "inherits Artifact operations",
+      "application_services": "ArtifactService",
+      "use_cases": "UC-001",
+      "actual_bases": [
+        "Artifact"
+      ],
+      "actual_methods": [
+        "__post_init__",
+        "subtype_record"
+      ],
+      "source_lines": 18
+    },
+    {
+      "class_id": "CL-012",
+      "class_name": "HardwareArtifact",
+      "python_file": "generated_application/domain/hardware_artifact.py",
+      "uml_methods": "inherits Artifact operations",
+      "application_services": "ArtifactService",
+      "use_cases": "UC-001",
+      "actual_bases": [
+        "Artifact"
+      ],
+      "actual_methods": [
+        "__post_init__",
+        "subtype_record"
+      ],
+      "source_lines": 22
+    },
+    {
+      "class_id": "CL-013",
+      "class_name": "DocumentArtifact",
+      "python_file": "generated_application/domain/document_artifact.py",
+      "uml_methods": "inherits Artifact operations",
+      "application_services": "ArtifactService",
+      "use_cases": "UC-001",
+      "actual_bases": [
+        "Artifact"
+      ],
+      "actual_methods": [
+        "__post_init__",
+        "subtype_record"
+      ],
+      "source_lines": 18
+    }
+  ],
+  "services": [
+    {
+      "name": "Repository",
+      "methods": [
+        {
+          "name": "execute",
+          "line": 16,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "name": "ArtifactService",
+      "methods": [
+        {
+          "name": "storeArtifact",
+          "line": 30,
+          "calls": [
+            "Artifact",
+            "artifact.to_record",
+            "p.get",
+            "require_payload",
+            "self.repository.execute"
+          ]
+        },
+        {
+          "name": "updateArtifactDescription",
+          "line": 37,
+          "calls": [
+            "Artifact",
+            "artifact.updateDescription",
+            "p.get",
+            "require_payload",
+            "self.repository.execute"
+          ]
+        },
+        {
+          "name": "storeArtifactSubtype",
+          "line": 46,
+          "calls": [
+            "CodeArtifact",
+            "DocumentArtifact",
+            "DomainValidationError",
+            "HardwareArtifact",
+            "ModelArtifact",
+            "RequirementArtifact",
+            "TestArtifact",
+            "classes[subtype]",
+            "classes[subtype]().subtype_record",
+            "p.get",
+            "p['subtype'].lower",
+            "require_payload",
+            "self.repository.execute"
+          ]
+        },
+        {
+          "name": "getArtifactsByType",
+          "line": 63,
+          "calls": [
+            "require_payload",
+            "self.repository.execute"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StakeholderService",
+      "methods": [
+        {
+          "name": "storeStakeholder",
+          "line": 71,
+          "calls": [
+            "Stakeholder",
+            "p.get",
+            "require_payload",
+            "self.repository.execute",
+            "stakeholder.to_record"
+          ]
+        },
+        {
+          "name": "assignStakeholderToRequirement",
+          "line": 77,
+          "calls": [
+            "RequirementArtifact",
+            "Stakeholder",
+            "p.get",
+            "require_payload",
+            "self.repository.execute",
+            "stakeholder.assignToRequirement"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TraceabilityRuleService",
+      "methods": [
+        {
+          "name": "maintainRule",
+          "line": 91,
+          "calls": [
+            "TraceabilityRule",
+            "list",
+            "p.get",
+            "require_payload",
+            "self.repository.execute"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VersionService",
+      "methods": [
+        {
+          "name": "recordArtifactVersion",
+          "line": 107,
+          "calls": [
+            "Artifact",
+            "StructuredTimestamp.from_payload",
+            "Version",
+            "artifact.addVersion",
+            "p.get",
+            "require_payload",
+            "self.repository.execute",
+            "version.recordChange",
+            "version.to_record"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TimestampService",
+      "methods": [
+        {
+          "name": "validateTimestamp",
+          "line": 123,
+          "calls": [
+            "StructuredTimestamp.from_payload",
+            "require_payload"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TraceEvidenceService",
+      "methods": [
+        {
+          "name": "storeTraceEvidence",
+          "line": 131,
+          "calls": [
+            "StructuredTimestamp.from_payload",
+            "TraceEvidence",
+            "TraceabilityLink",
+            "evidence.capture",
+            "evidence.to_record",
+            "p.get",
+            "require_payload",
+            "self.repository.execute"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TraceLinkService",
+      "methods": [
+        {
+          "name": "createTraceLink",
+          "line": 145,
+          "calls": [
+            "TraceabilityLink",
+            "link.to_record",
+            "require_payload",
+            "self.repository.execute"
+          ]
+        },
+        {
+          "name": "validateTraceLink",
+          "line": 153,
+          "calls": [
+            "TraceabilityRule",
+            "require_payload",
+            "self.repository.execute"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HistoryQueryService",
+      "methods": [
+        {
+          "name": "getArtifactHistory",
+          "line": 165,
+          "calls": [
+            "require_payload",
+            "self.repository.execute"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TraceQueryService",
+      "methods": [
+        {
+          "name": "buildGraphicalTrace",
+          "line": 174,
+          "calls": [
+            "require_payload",
+            "self.repository.execute"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ReportService",
+      "methods": [
+        {
+          "name": "generateTraceabilityReport",
+          "line": 182,
+          "calls": [
+            "require_payload",
+            "self.repository.execute"
+          ]
+        }
+      ]
+    }
+  ],
+  "facade_functions": [
+    {
+      "name": "store_artifact",
+      "calls": [
+        "ArtifactService",
+        "ArtifactService(repository).storeArtifact"
+      ],
+      "return": "dict"
+    },
+    {
+      "name": "record_artifact_version",
+      "calls": [
+        "VersionService",
+        "VersionService(repository).recordArtifactVersion"
+      ],
+      "return": "dict"
+    },
+    {
+      "name": "create_trace_link",
+      "calls": [
+        "TraceLinkService",
+        "TraceLinkService(repository).createTraceLink"
+      ],
+      "return": "dict"
+    },
+    {
+      "name": "validate_trace_link",
+      "calls": [
+        "TraceLinkService",
+        "TraceLinkService(repository).validateTraceLink"
+      ],
+      "return": "dict"
+    },
+    {
+      "name": "store_trace_evidence",
+      "calls": [
+        "TraceEvidenceService",
+        "TraceEvidenceService(repository).storeTraceEvidence"
+      ],
+      "return": "dict"
+    },
+    {
+      "name": "assign_stakeholder_to_requirement",
+      "calls": [
+        "StakeholderService",
+        "StakeholderService(repository).assignStakeholderToRequirement"
+      ],
+      "return": "dict"
+    },
+    {
+      "name": "maintain_traceability_rule",
+      "calls": [
+        "TraceabilityRuleService",
+        "TraceabilityRuleService(repository).maintainRule"
+      ],
+      "return": "dict"
+    },
+    {
+      "name": "get_artifacts_by_type",
+      "calls": [
+        "ArtifactService",
+        "ArtifactService(repository).getArtifactsByType"
+      ],
+      "return": "dict"
+    },
+    {
+      "name": "update_artifact_description",
+      "calls": [
+        "ArtifactService",
+        "ArtifactService(repository).updateArtifactDescription"
+      ],
+      "return": "dict"
+    },
+    {
+      "name": "generate_traceability_report",
+      "calls": [
+        "ReportService",
+        "ReportService(repository).generateTraceabilityReport"
+      ],
+      "return": "dict"
+    },
+    {
+      "name": "build_graphical_trace",
+      "calls": [
+        "TraceQueryService",
+        "TraceQueryService(repository).buildGraphicalTrace"
+      ],
+      "return": "dict"
+    },
+    {
+      "name": "store_stakeholder",
+      "calls": [
+        "StakeholderService",
+        "StakeholderService(repository).storeStakeholder"
+      ],
+      "return": "dict"
+    },
+    {
+      "name": "store_artifact_subtype",
+      "calls": [
+        "ArtifactService",
+        "ArtifactService(repository).storeArtifactSubtype"
+      ],
+      "return": "dict"
+    }
+  ],
+  "schema_tables": [
+    "artifact_type",
+    "trace_link_kind",
+    "trace_status",
+    "stakeholder",
+    "structured_timestamp",
+    "artifact",
+    "artifact_requirement",
+    "artifact_model",
+    "artifact_code",
+    "artifact_test",
+    "artifact_hardware",
+    "artifact_document",
+    "artifact_version",
+    "traceability_link",
+    "trace_evidence",
+    "traceability_rule",
+    "rule_allowed_link_kind_junction",
+    "trace_rule_artifacttype_junction",
+    "req_stakeholder_junction"
+  ],
+  "foreign_key_count": 23,
+  "agent_roles": {
+    "requirements_agent.py": [
+      "Senior Software Requirements Engineer"
+    ],
+    "assignment3_multi_agent.py": [],
+    "assignment4_design_agent.py": [
+      "Senior Software Design Architect"
+    ],
+    "assignment5_coding_agent.py": [
+      "Local Coding Agent",
+      "Local SQL Server Agent"
+    ]
+  },
+  "coding_handoff_events": [
+    {
+      "timestamp": "2026-10-20T15:30:09+00:00",
+      "event": "DESIGN_AGENT_SEND",
+      "sha256": "ba1a3f5681c997ec311782d2b3105d8ac9717575ccd7df77a01b12e848e706ab"
+    },
+    {
+      "timestamp": "2026-10-20T15:30:09+00:00",
+      "event": "CODING_AGENT_RECEIVE",
+      "sha256": "ba1a3f5681c997ec311782d2b3105d8ac9717575ccd7df77a01b12e848e706ab"
+    },
+    {
+      "timestamp": "2026-10-20T15:30:09+00:00",
+      "event": "CODING_AGENT_SEND_SQLSERVER",
+      "tables": 19,
+      "execution_status": "PENDING_CONNECTION_CONFIGURATION"
+    },
+    {
+      "timestamp": "2026-10-20T15:30:09+00:00",
+      "event": "SQLSERVER_AGENT_ACKNOWLEDGE",
+      "sha256": "9d6ea09ca2b83f5fe2b09a033811153aa27a109680f3e4d3b5b9ab485fd4ed77",
+      "execution_status": "PENDING_CONNECTION_CONFIGURATION"
+    }
+  ],
+  "saved_sql_execution": {
+    "execution_status": "PASS",
+    "server": "localhost\\SQLEXPRESS",
+    "database": "TraceabilityManagement",
+    "authentication": "Trusted_Connection",
+    "driver": "ODBC Driver 17 for SQL Server",
+    "ddl_source": "generated_application/schema.sql",
+    "verified_table_count": 19,
+    "verification_query": "SELECT COUNT(*) FROM sys.tables WHERE is_ms_shipped=0"
+  },
+  "demo_csv": [
+    {
+      "link_id": "UI-DEMO-L1",
+      "source_id": "UI-DEMO-CODE",
+      "source_name": "Traceability implementation",
+      "target_id": "UI-DEMO-REQ",
+      "target_name": "Safety requirement",
+      "kind_name": "IMPLEMENTS",
+      "status_name": "VALID",
+      "evidence_id": "UI-DEMO-E1",
+      "rationale": "Demonstration: implementation-to-requirement trace validated with the modeled rule.",
+      "notes": "Browser acceptance sample, not a historical LLM-generated result.",
+      "created_by_stakeholder_id": "UI-DEMO-ENG"
+    },
+    {
+      "link_id": "UI-DEMO-L2",
+      "source_id": "UI-DEMO-MODEL",
+      "source_name": "Traceability architecture",
+      "target_id": "UI-DEMO-REQ",
+      "target_name": "Safety requirement",
+      "kind_name": "REFINES",
+      "status_name": "VALID",
+      "evidence_id": "",
+      "rationale": "",
+      "notes": "",
+      "created_by_stakeholder_id": ""
+    },
+    {
+      "link_id": "UI-DEMO-L3",
+      "source_id": "UI-DEMO-CODE",
+      "source_name": "Traceability implementation",
+      "target_id": "UI-DEMO-MODEL",
+      "target_name": "Traceability architecture",
+      "kind_name": "IMPLEMENTS",
+      "status_name": "VALID",
+      "evidence_id": "",
+      "rationale": "",
+      "notes": "",
+      "created_by_stakeholder_id": ""
+    },
+    {
+      "link_id": "UI-DEMO-L4",
+      "source_id": "UI-DEMO-TEST",
+      "source_name": "Validation test specification",
+      "target_id": "UI-DEMO-CODE",
+      "target_name": "Traceability implementation",
+      "kind_name": "VERIFIES",
+      "status_name": "VALID",
+      "evidence_id": "",
+      "rationale": "",
+      "notes": "",
+      "created_by_stakeholder_id": ""
+    },
+    {
+      "link_id": "UI-DEMO-L5",
+      "source_id": "UI-DEMO-TEST",
+      "source_name": "Validation test specification",
+      "target_id": "UI-DEMO-REQ",
+      "target_name": "Safety requirement",
+      "kind_name": "VERIFIES",
+      "status_name": "VALID",
+      "evidence_id": "",
+      "rationale": "",
+      "notes": "",
+      "created_by_stakeholder_id": ""
+    },
+    {
+      "link_id": "UI-DEMO-L6",
+      "source_id": "UI-DEMO-HW",
+      "source_name": "Workstation hardware specification",
+      "target_id": "UI-DEMO-REQ",
+      "target_name": "Safety requirement",
+      "kind_name": "SATISFIES",
+      "status_name": "VALID",
+      "evidence_id": "",
+      "rationale": "",
+      "notes": "",
+      "created_by_stakeholder_id": ""
+    },
+    {
+      "link_id": "UI-DEMO-L7",
+      "source_id": "UI-DEMO-DOC",
+      "source_name": "Engineering review report",
+      "target_id": "UI-DEMO-MODEL",
+      "target_name": "Traceability architecture",
+      "kind_name": "REFINES",
+      "status_name": "VALID",
+      "evidence_id": "",
+      "rationale": "",
+      "notes": "",
+      "created_by_stakeholder_id": ""
+    }
+  ],
+  "screenshots": [
+    "outputs\\assignment5_coding\\ui_evidence\\artifacts.jpg",
+    "outputs\\assignment5_coding\\ui_evidence\\input-agent-output.jpg",
+    "outputs\\assignment5_coding\\ui_evidence\\overview.jpg",
+    "outputs\\assignment5_coding\\ui_evidence\\relationship-graph.jpg",
+    "outputs\\assignment5_coding\\ui_evidence\\validation-rejected.jpg"
+  ]
+}
