@@ -1,0 +1,30 @@
+"""The three enumerations shown by the Assignment 4 class diagram."""
+from enum import Enum
+
+
+class ArtifactType(str, Enum):
+    REQUIREMENT_SPEC = "REQUIREMENT_SPEC"
+    ARCHITECTURE_MODEL = "ARCHITECTURE_MODEL"
+    SOURCE_CODE = "SOURCE_CODE"
+    TEST_CASE = "TEST_CASE"
+    HARDWARE_SPEC = "HARDWARE_SPEC"
+    SIMULATION_OUTPUT = "SIMULATION_OUTPUT"
+    DOCUMENT = "DOCUMENT"
+    INTERFACE_DEFINITION = "INTERFACE_DEFINITION"
+
+
+class TraceLinkKind(str, Enum):
+    SATISFIES = "SATISFIES"
+    IMPLEMENTS = "IMPLEMENTS"
+    VERIFIES = "VERIFIES"
+    DERIVES_FROM = "DERIVES_FROM"
+    REFINES = "REFINES"
+    CONFLICTS_WITH = "CONFLICTS_WITH"
+    DEPENDS_ON = "DEPENDS_ON"
+
+
+class TraceStatus(str, Enum):
+    PROPOSED = "PROPOSED"
+    VALID = "VALID"
+    BROKEN = "BROKEN"
+    OBSOLETE = "OBSOLETE"

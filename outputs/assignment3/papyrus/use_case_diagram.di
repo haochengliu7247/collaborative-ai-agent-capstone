@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<architecture:ArchitectureDescription xmlns:architecture="http://www.eclipse.org/papyrus/infra/core/architecture" xmlns:xmi="http://www.omg.org/XMI" xmi:version="2.0" contextId="org.eclipse.papyrus.infra.services.edit.TypeContext" />

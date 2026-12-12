@@ -1,0 +1,14 @@
+class_id,class_name,python_file,uml_methods,application_services,use_cases
+CL-001,StructuredTimestamp,generated_application/domain/structured_timestamp.py,isValid,TimestampService; VersionService; TraceEvidenceService,UC-004; UC-005; UC-006
+CL-002,Stakeholder,generated_application/domain/stakeholder.py,assignToRequirement,StakeholderService,UC-002
+CL-003,Artifact,generated_application/domain/artifact.py,updateDescription; addVersion,ArtifactService; VersionService; TraceLinkService; TraceQueryService; ReportService,UC-001; UC-004; UC-007; UC-008; UC-010; UC-011; UC-012; UC-013
+CL-004,Version,generated_application/domain/version.py,recordChange,VersionService; HistoryQueryService,UC-004; UC-010
+CL-005,TraceabilityLink,generated_application/domain/traceability_link.py,validate; updateStatus,TraceLinkService; TraceQueryService; ReportService,UC-007; UC-008; UC-011; UC-013
+CL-006,TraceEvidence,generated_application/domain/trace_evidence.py,capture,TraceEvidenceService; HistoryQueryService; ReportService,UC-006; UC-010; UC-013
+CL-007,TraceabilityRule,generated_application/domain/traceability_rule.py,isLinkValid; allowsLinkKind; allowsArtifactType,TraceabilityRuleService; TraceLinkService,UC-003; UC-008; UC-009
+CL-008,RequirementArtifact,generated_application/domain/requirement_artifact.py,inherits Artifact operations,ArtifactService; StakeholderService,UC-001; UC-002
+CL-009,ModelArtifact,generated_application/domain/model_artifact.py,inherits Artifact operations,ArtifactService,UC-001
+CL-010,CodeArtifact,generated_application/domain/code_artifact.py,inherits Artifact operations,ArtifactService,UC-001
+CL-011,TestArtifact,generated_application/domain/test_artifact.py,inherits Artifact operations,ArtifactService,UC-001
+CL-012,HardwareArtifact,generated_application/domain/hardware_artifact.py,inherits Artifact operations,ArtifactService,UC-001
+CL-013,DocumentArtifact,generated_application/domain/document_artifact.py,inherits Artifact operations,ArtifactService,UC-001

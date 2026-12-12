@@ -1,0 +1,24 @@
+{
+  "requirements": {
+    "expected": 27,
+    "referenced": 27,
+    "missing": []
+  },
+  "use_cases": {
+    "expected": 13,
+    "referenced": 13,
+    "missing": []
+  },
+  "classes": {
+    "expected": 13,
+    "referenced": 13,
+    "missing": []
+  },
+  "tables": {
+    "expected": 19,
+    "referenced": 19,
+    "missing": []
+  },
+  "has_dot_component_diagram": true,
+  "status": "PASS"
+}

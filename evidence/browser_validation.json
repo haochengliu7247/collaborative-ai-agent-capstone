@@ -1,0 +1,23 @@
+{
+  "workspace": {
+    "artifacts": 6,
+    "links": 7,
+    "tables": 19
+  },
+  "valid": {
+    "owner": "TraceabilityLink.validate → TraceabilityRule.isLinkValid",
+    "persisted": false,
+    "reason": "Permitted link kind and both endpoint types.",
+    "rule_id": "UI-DEMO-RULE",
+    "status": "VALID",
+    "valid": true
+  },
+  "invalid": {
+    "owner": "TraceabilityLink.validate → TraceabilityRule.isLinkValid",
+    "persisted": false,
+    "reason": "Self-link, disallowed kind, or endpoint type.",
+    "rule_id": "UI-DEMO-RULE",
+    "status": "BROKEN",
+    "valid": false
+  }
+}

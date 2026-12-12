@@ -1,0 +1,10 @@
+{
+  "execution_status": "PASS",
+  "server": "localhost\\SQLEXPRESS",
+  "database": "TraceabilityManagement",
+  "authentication": "Trusted_Connection",
+  "driver": "ODBC Driver 17 for SQL Server",
+  "ddl_source": "generated_application/schema.sql",
+  "verified_table_count": 19,
+  "verification_query": "SELECT COUNT(*) FROM sys.tables WHERE is_ms_shipped=0"
+}

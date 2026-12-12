@@ -1,0 +1,194 @@
+<?xml version='1.0' encoding='utf-8'?>
+<uml:Model xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmlns:xmi="http://www.omg.org/XMI" xmi:version="2.0" xmi:id="model_use_case" name="Traceability Management System Use Cases">
+  <packagedElement xmi:type="uml:Actor" xmi:id="actor_systems_engineer" name="Systems Engineer" />
+  <packagedElement xmi:type="uml:Actor" xmi:id="actor_requirements_engineer" name="Requirements Engineer (proposed)" />
+  <packagedElement xmi:type="uml:Actor" xmi:id="actor_developer" name="Developer (proposed)" />
+  <packagedElement xmi:type="uml:Actor" xmi:id="actor_tester" name="Tester (proposed)" />
+  <packagedElement xmi:type="uml:Actor" xmi:id="actor_project_manager" name="Project Manager (proposed)" />
+  <packagedElement xmi:type="uml:Actor" xmi:id="actor_quality_auditor" name="Quality Auditor (proposed)" />
+  <packagedElement xmi:type="uml:Component" xmi:id="component_traceability_system" name="Traceability Management System" useCase="uc_manage_artifacts uc_manage_stakeholders uc_rules uc_record_version uc_check_timestamp uc_record_evidence uc_create_link uc_validate_links uc_check_rules uc_review_history uc_visualization uc_retrieve_trace uc_reports">
+    <ownedUseCase xmi:type="uml:UseCase" xmi:id="uc_manage_artifacts" name="Manage artifacts" subject="component_traceability_system" />
+    <ownedUseCase xmi:type="uml:UseCase" xmi:id="uc_manage_stakeholders" name="Manage stakeholders" subject="component_traceability_system" />
+    <ownedUseCase xmi:type="uml:UseCase" xmi:id="uc_rules" name="Maintain traceability rules" subject="component_traceability_system" />
+    <ownedUseCase xmi:type="uml:UseCase" xmi:id="uc_record_version" name="Record artifact version" subject="component_traceability_system">
+      <include xmi:type="uml:Include" xmi:id="include_1" addition="uc_check_timestamp" />
+    </ownedUseCase>
+    <ownedUseCase xmi:type="uml:UseCase" xmi:id="uc_check_timestamp" name="Check timestamp" subject="component_traceability_system" />
+    <ownedUseCase xmi:type="uml:UseCase" xmi:id="uc_record_evidence" name="Record trace evidence" subject="component_traceability_system" />
+    <ownedUseCase xmi:type="uml:UseCase" xmi:id="uc_create_link" name="Create trace link" subject="component_traceability_system">
+      <include xmi:type="uml:Include" xmi:id="include_2" addition="uc_validate_links" />
+    </ownedUseCase>
+    <ownedUseCase xmi:type="uml:UseCase" xmi:id="uc_validate_links" name="Validate trace link" subject="component_traceability_system">
+      <include xmi:type="uml:Include" xmi:id="include_3" addition="uc_check_rules" />
+    </ownedUseCase>
+    <ownedUseCase xmi:type="uml:UseCase" xmi:id="uc_check_rules" name="Check rule eligibility" subject="component_traceability_system" />
+    <ownedUseCase xmi:type="uml:UseCase" xmi:id="uc_review_history" name="Review trace history" subject="component_traceability_system" />
+    <ownedUseCase xmi:type="uml:UseCase" xmi:id="uc_visualization" name="View graphical trace" subject="component_traceability_system">
+      <include xmi:type="uml:Include" xmi:id="include_4" addition="uc_retrieve_trace" />
+    </ownedUseCase>
+    <ownedUseCase xmi:type="uml:UseCase" xmi:id="uc_retrieve_trace" name="Retrieve trace data" subject="component_traceability_system" />
+    <ownedUseCase xmi:type="uml:UseCase" xmi:id="uc_reports" name="Generate traceability report" subject="component_traceability_system">
+      <include xmi:type="uml:Include" xmi:id="include_5" addition="uc_retrieve_trace" />
+    </ownedUseCase>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="assoc_actor_case_1" name="actor_systems_engineer — uc_manage_artifacts" memberEnd="_codex000000000000000000000776 _codex000000000000000000000777">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000776" name="user" type="actor_systems_engineer" association="assoc_actor_case_1">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000778" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000779" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000777" name="requestedUseCase" type="uc_manage_artifacts" association="assoc_actor_case_1">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000780" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000781" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="assoc_actor_case_2" name="actor_systems_engineer — uc_create_link" memberEnd="_codex000000000000000000000782 _codex000000000000000000000783">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000782" name="user" type="actor_systems_engineer" association="assoc_actor_case_2">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000784" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000785" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000783" name="requestedUseCase" type="uc_create_link" association="assoc_actor_case_2">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000786" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000787" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="assoc_actor_case_3" name="actor_systems_engineer — uc_rules" memberEnd="_codex000000000000000000000788 _codex000000000000000000000789">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000788" name="user" type="actor_systems_engineer" association="assoc_actor_case_3">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000790" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000791" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000789" name="requestedUseCase" type="uc_rules" association="assoc_actor_case_3">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000792" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000793" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="assoc_actor_case_4" name="actor_requirements_engineer — uc_manage_artifacts" memberEnd="_codex000000000000000000000794 _codex000000000000000000000795">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000794" name="user" type="actor_requirements_engineer" association="assoc_actor_case_4">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000796" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000797" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000795" name="requestedUseCase" type="uc_manage_artifacts" association="assoc_actor_case_4">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000798" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000799" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="assoc_actor_case_5" name="actor_requirements_engineer — uc_manage_stakeholders" memberEnd="_codex000000000000000000000800 _codex000000000000000000000801">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000800" name="user" type="actor_requirements_engineer" association="assoc_actor_case_5">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000802" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000803" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000801" name="requestedUseCase" type="uc_manage_stakeholders" association="assoc_actor_case_5">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000804" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000805" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="assoc_actor_case_6" name="actor_requirements_engineer — uc_visualization" memberEnd="_codex000000000000000000000806 _codex000000000000000000000807">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000806" name="user" type="actor_requirements_engineer" association="assoc_actor_case_6">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000808" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000809" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000807" name="requestedUseCase" type="uc_visualization" association="assoc_actor_case_6">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000810" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000811" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="assoc_actor_case_7" name="actor_developer — uc_record_version" memberEnd="_codex000000000000000000000812 _codex000000000000000000000813">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000812" name="user" type="actor_developer" association="assoc_actor_case_7">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000814" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000815" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000813" name="requestedUseCase" type="uc_record_version" association="assoc_actor_case_7">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000816" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000817" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="assoc_actor_case_8" name="actor_developer — uc_create_link" memberEnd="_codex000000000000000000000818 _codex000000000000000000000819">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000818" name="user" type="actor_developer" association="assoc_actor_case_8">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000820" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000821" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000819" name="requestedUseCase" type="uc_create_link" association="assoc_actor_case_8">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000822" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000823" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="assoc_actor_case_9" name="actor_developer — uc_record_evidence" memberEnd="_codex000000000000000000000824 _codex000000000000000000000825">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000824" name="user" type="actor_developer" association="assoc_actor_case_9">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000826" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000827" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000825" name="requestedUseCase" type="uc_record_evidence" association="assoc_actor_case_9">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000828" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000829" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="assoc_actor_case_10" name="actor_tester — uc_validate_links" memberEnd="_codex000000000000000000000830 _codex000000000000000000000831">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000830" name="user" type="actor_tester" association="assoc_actor_case_10">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000832" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000833" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000831" name="requestedUseCase" type="uc_validate_links" association="assoc_actor_case_10">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000834" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000835" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="assoc_actor_case_11" name="actor_tester — uc_record_evidence" memberEnd="_codex000000000000000000000836 _codex000000000000000000000837">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000836" name="user" type="actor_tester" association="assoc_actor_case_11">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000838" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000839" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000837" name="requestedUseCase" type="uc_record_evidence" association="assoc_actor_case_11">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000840" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000841" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="assoc_actor_case_12" name="actor_tester — uc_review_history" memberEnd="_codex000000000000000000000842 _codex000000000000000000000843">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000842" name="user" type="actor_tester" association="assoc_actor_case_12">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000844" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000845" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000843" name="requestedUseCase" type="uc_review_history" association="assoc_actor_case_12">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000846" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000847" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="assoc_actor_case_13" name="actor_project_manager — uc_reports" memberEnd="_codex000000000000000000000848 _codex000000000000000000000849">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000848" name="user" type="actor_project_manager" association="assoc_actor_case_13">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000850" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000851" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000849" name="requestedUseCase" type="uc_reports" association="assoc_actor_case_13">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000852" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000853" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="assoc_actor_case_14" name="actor_project_manager — uc_visualization" memberEnd="_codex000000000000000000000854 _codex000000000000000000000855">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000854" name="user" type="actor_project_manager" association="assoc_actor_case_14">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000856" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000857" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000855" name="requestedUseCase" type="uc_visualization" association="assoc_actor_case_14">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000858" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000859" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="assoc_actor_case_15" name="actor_quality_auditor — uc_review_history" memberEnd="_codex000000000000000000000860 _codex000000000000000000000861">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000860" name="user" type="actor_quality_auditor" association="assoc_actor_case_15">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000862" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000863" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000861" name="requestedUseCase" type="uc_review_history" association="assoc_actor_case_15">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000864" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000865" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="assoc_actor_case_16" name="actor_quality_auditor — uc_reports" memberEnd="_codex000000000000000000000866 _codex000000000000000000000867">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000866" name="user" type="actor_quality_auditor" association="assoc_actor_case_16">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000868" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000869" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000867" name="requestedUseCase" type="uc_reports" association="assoc_actor_case_16">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000870" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000871" value="1" />
+    </ownedEnd>
+  </packagedElement>
+</uml:Model>

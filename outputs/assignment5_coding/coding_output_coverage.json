@@ -1,0 +1,20 @@
+{
+  "function_count": 13,
+  "functions": {
+    "FR-01": "store_artifact",
+    "FR-02": "record_artifact_version",
+    "FR-03": "create_trace_link",
+    "FR-04": "validate_trace_link",
+    "FR-05": "store_trace_evidence",
+    "FR-06": "assign_stakeholder_to_requirement",
+    "FR-07": "maintain_traceability_rule",
+    "FR-08": "get_artifacts_by_type",
+    "FR-09": "update_artifact_description",
+    "FR-10": "generate_traceability_report",
+    "FR-11": "build_graphical_trace",
+    "FR-12": "store_stakeholder",
+    "FR-13": "store_artifact_subtype"
+  },
+  "sql_server_tables": 19,
+  "status": "PASS"
+}

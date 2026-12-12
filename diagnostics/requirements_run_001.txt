@@ -1,0 +1,32 @@
+Date/time: 2026-09-15T11:53:52+08:00
+Python version: 3.11.15
+CrewAI version: 1.15.21
+Ollama version: 0.34.0
+Model: qwen3:32b-q4_K_M
+Model digest: 030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840
+Context: 8192
+Temperature: 0
+Execution: one agent, one task, Process.sequential
+Parallel agents/requests: disabled (Ollama OLLAMA_NUM_PARALLEL=1)
+Configured base URL: http://localhost:11434/v1
+API key: dummy literal 'ollama'; no real provider key
+Cloud credentials in process: none
+CrewAI tracing/telemetry: disabled
+Ollama cloud capability: disabled at server start with OLLAMA_NO_CLOUD=1
+GPU before: NVIDIA RTX A5000, 24564, 22065, 2186, 595.95, 12
+GPU observed during inference: NVIDIA RTX A5000, 24564 MiB total, 22151 MiB used, 2100 MiB free, 99% utilization
+GPU after: NVIDIA RTX A5000, 24564, 22081, 2170, 595.95, 4
+Loaded model size bytes: 22108606299
+Loaded model VRAM bytes: 22108606299
+Model was 100% GPU: Yes
+Ollama process evidence: qwen3:32b-q4_K_M, full digest matched, context_length=8192, size=22108606299, size_vram=22108606299
+Local endpoint evidence: 127.0.0.1 returned HTTP 200 for POST /v1/chat/completions at 2026-09-15 11:56:32; request duration 2m31s
+Inference token evidence: prompt=4657, generated=3649, total=8306 (Ollama runner timing log)
+Input source file: inputs\instructor_source.md
+Output file: outputs\01_requirements_raw.md
+Verbose console log: diagnostics\requirements_run_001_console.txt
+Execution status: SUCCESS (all ten requested sections saved; context warning recorded below)
+Approximate execution time: 162.068 seconds
+Warnings: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release. | DeprecationWarning: deprecated | DeprecationWarning: deprecated | DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release. | DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release. | DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release. | DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release. | DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release. | DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release. | DeprecationWarning: deprecated | DeprecationWarning: deprecated | DeprecationWarning: deprecated | DeprecationWarning: deprecated
+Ollama context warning: runner logged `truncated = 1` after the single request reached 8306 total processed tokens against the configured 8192 context. The raw result was not repaired or regenerated. A structural check found Sections 1-10, 10 FR IDs, 8 DIR IDs, 4 NFR IDs, the completed traceability-matrix tail through NFR-04, and the raw end marker.
+Errors: None

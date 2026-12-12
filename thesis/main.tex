@@ -1,0 +1,1426 @@
+\documentclass[12pt,oneside,letterpaper]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[left=1.5in,right=1in,top=1in,bottom=1in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx,booktabs,longtable,array,ragged2e}
+\usepackage{fancyhdr,lastpage}
+\usepackage{listings,xcolor}
+\usepackage[font=small,labelfont=normalfont]{caption}
+\usepackage{placeins,needspace}
+\usepackage[hyphens]{url}
+\usepackage[unicode,bookmarksnumbered,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Collaborative AI Agent for Software Development: Coding \& Testing},pdfauthor={LIU HAOCHENG; LU YINGJIE}}
+\doublespacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{25pt}
+\setlength{\footskip}{36pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{\chaptername\ \thechapter.\ #1}}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\lstset{basicstyle=\ttfamily\fontsize{8}{10}\selectfont,breaklines=true,breakatwhitespace=false,columns=fullflexible,keepspaces=true,showstringspaces=false,numbers=left,numberstyle=\tiny\color{gray},numbersep=7pt,frame=single,rulecolor=\color{gray},xleftmargin=11pt,framexleftmargin=5pt,aboveskip=12pt,belowskip=12pt,captionpos=b}
+
+% Teacher revision: center numbered chapter openings, retain the reference sizes.
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{50\p@}%
+  {\parindent\z@\centering\normalfont
+    \ifnum\c@secnumdepth>\m@ne
+      \huge\bfseries\@chapapp\space\thechapter\par\nobreak
+      \vskip20\p@
+    \fi
+    \interlinepenalty\@M
+    \Huge\bfseries #1\par\nobreak\vskip40\p@}}
+\makeatother
+
+\begin{document}
+\pagenumbering{roman}
+\begin{titlepage}\begin{singlespace}\centering
+\vspace*{0.95in}
+{\fontsize{20.7}{25}\selectfont\bfseries Collaborative AI Agent for Software\\Development: Coding \& Testing\par}
+\vspace{14pt}
+{\scshape by:\par}
+{\large\bfseries LIU HAOCHENG\quad 1356495\par LU YINGJIE\quad 1129494\par}
+\vspace{14pt}
+{\scshape A Thesis Submitted in Fulfillment of the Requirements\par for the Degree of\par}
+\vspace{10pt}
+{\bfseries Master of Science\par}
+{\scshape in\par}
+{\bfseries Computer Information Systems\par}
+\vspace{8pt}
+\includegraphics[width=1.4in]{assets/university_seal.png}\par
+\vspace{28pt}
+Department of Computer Science and Technology\par
+Wenzhou-Kean University\par
+\vspace{12pt}
+Supervised By Dr. Nasser Mustafa\par
+\vfill
+\copyright\ November 2026
+\end{singlespace}
+\end{titlepage}
+\setcounter{page}{2}
+\thispagestyle{plain}
+\begin{singlespace}
+\setlength{\parskip}{0pt}
+Master of Science (2026)\hfill Wenzhou-Kean University\par
+\vspace{9.6pt}
+Computer Science and Technology\hfill Wenzhou, China\par
+\end{singlespace}
+\vspace{203.25pt}
+\begin{singlespace}
+\renewcommand{\arraystretch}{1.65}
+\noindent\hspace*{24pt}\begin{tabular}[t]{@{}>{\RaggedRight\arraybackslash}p{132.5pt}@{}>{\RaggedRight\arraybackslash}p{275.5pt}@{}}
+TITLE: & Collaborative AI Agent for Software Development: Coding \& Testing\\
+AUTHORS: & LIU HAOCHENG (1356495)\\
+& LU YINGJIE (1129494)\\
+& M.Sc., (Computer Information Systems)\\
+& Wenzhou-Kean University\\
+& Wenzhou, China\\[14.2pt]
+SUPERVISOR: & Dr. Nasser Mustafa\\
+NUMBER OF PAGES: & \pageref{LastPage}
+\end{tabular}
+\end{singlespace}
+\clearpage
+\chapter*{Abstract}\addcontentsline{toc}{chapter}{Abstract}
+
+This capstone studies how AI agents collaborate in software development and how engineers check the resulting code. The Requirements, Modelling and Design Agents supply artifacts to the Coding Agent. Its implementation manifest guides Python services and SQL Server persistence. The TraceLab application provides a case for tracing these handoffs and checking their effects in the browser.
+
+The source reconstruction of 18 November 2026 identifies 27 requirements, 13 use cases, 13 domain classes and 19 tables with 23 foreign keys. Agent outputs, implementation code, provisioning records and three peer submissions support the analysis. Browser checks exercised the same Python rule with an allowed link and a self-link, which the application accepted and rejected, respectively.
+
+Human review clarified class ownership and connected browser validation to the modelled rule. Input truncation and a separate legacy route limit what can be inferred from the recorded checks. The study identifies where artifact contracts, class ownership and observed outputs help engineers review an AI-assisted implementation.
+
+\begin{singlespace}\small\textbf{Keywords:} AI agents, software development, agent collaboration, coding agents, functional verification.\end{singlespace}
+
+\chapter*{Acknowledgements}\addcontentsline{toc}{chapter}{Acknowledgements}
+
+We thank Dr. Nasser Mustafa for supervising the capstone and for insisting that agent outputs remain connected to their inputs, that use cases have class owners, and that implementation claims be supported by inspectable artifacts. These comments guided the revisions from a flat function collection to a clearer class-based application.
+
+
+We also acknowledge CAI MINGSHI, ZHANG XIAOQIAN and ZHANG YIWEN for the submitted reports and source package considered in the peer-artifact review. Their work is identified separately from our implementation. AI-assisted tools supported local development, artifact inspection, figure generation and manuscript preparation; responsibility for the interpretation and claims remains with the authors.
+
+
+\tableofcontents\clearpage\listoffigures\clearpage\listoftables\clearpage
+
+\chapter*{Definition of Acronyms}\addcontentsline{toc}{chapter}{Definition of Acronyms}
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.25\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.75\linewidth-6.0pt\relax}@{}}
+
+\caption{Acronyms used in this thesis}\\\toprule
+
+\textbf{Acronym} & \textbf{Meaning}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Acronym} & \textbf{Meaning}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+AI & Artificial intelligence\\
+
+API & Application programming interface\\
+
+CL / UC / TB & Class / use-case / table source identifiers\\
+
+DDL & Data definition language\\
+
+DIR / FR / NFR & Data-integrity / functional / non-functional requirement\\
+
+ER & Entity-relationship\\
+
+HLD / LLD & High-level / low-level design\\
+
+LLM & Large language model\\
+
+ODBC & Open database connectivity\\
+
+TMS & Traceability Management System\\
+
+UML / XMI & Unified Modeling Language / XML Metadata Interchange\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+\clearpage\pagenumbering{arabic}
+
+\chapter{Introduction}
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Background}
+
+When AI agents share software development work, the output of one role becomes the input to another. A design may refer to the correct requirement while omitting a condition the Coding Agent needs to implement. Engineers face a related problem in conventional development when they translate stakeholder needs into designs, code and checks. In both settings, a useful handoff gives the receiving role enough information to implement a decision and the reviewer enough information to check it.
+
+An AI-assisted workflow adds language-model-based interpretation and generation to existing engineering tools. Each agent receives a role, an input artifact and a task. The host program defines which operations the role can perform and how its output reaches the next role. Engineers can judge the output against the receiving role's needs and trace a later correction to the point where information was lost or misread.
+
+Collaboration extends this arrangement across development responsibilities. A Requirements Agent can organize needs and identifiers. A Modelling Agent can express structure and interactions. A Design Agent can refine architecture, interfaces and class responsibilities. A Coding Agent can translate that design into implementation artifacts. AutoGen describes configurable interactions among agents, tools and people [4]. MetaGPT uses role procedures and intermediate outputs to organize collaboration [5]. These ideas motivate explicit handoffs rather than several unrelated requests to generate software.
+
+Such assistance can shorten routine drafting and make an initial implementation available sooner. Faster initial generation does not necessarily mean faster delivery. An incomplete input can produce code that needs substantial repair, and a downstream agent can amplify an earlier misunderstanding. The relevant development time includes preparing inputs, reviewing outputs and revising affected modules. A process that makes these activities easier to locate and manage is useful even before a numerical speed advantage has been established.
+
+Cost follows a similar logic. Automation may reduce repetitive effort, while local inference changes how model resources are provided. However, hardware, setup, repeated generation and human review still consume resources. Accuracy also needs a concrete meaning: preserving requirement intent, assigning behavior to suitable classes and using the intended persistence rules are more informative than judging how confident an answer sounds. The surrounding software interface affects what a coding agent can inspect and change [7].
+
+Human supervision connects generation with these engineering decisions. The engineer compares an output with its input, identifies a specific problem and asks for a targeted correction. This can involve clarifying an instruction, correcting a model mapping or changing code ownership. Agents can also introduce new difficulties, including incomplete context, inconsistent terminology and unclear attribution of later repairs. These risks make continuing interaction part of the development process rather than a final approval step.
+
+This thesis examines agent collaboration through the local TraceLab case and submissions from three classmates. TraceLab supplies code, tables and interfaces for inspecting the Coding Agent's handoffs. It also lets engineers check a design decision against actual behavior. The recorded link validation uses the same rule for an allowed pair and a self-link. Each result can be traced back to its requirement and modelled class.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Problem Statement}
+
+The main problem is maintaining consistent meaning and executable responsibility as work passes between AI agents. An output may contain the expected identifiers while omitting design details, or name a class without invoking its behavior. These failures make downstream code harder to review and revise. The development process needs clear inputs, identifiable owners and feedback that reaches the affected implementation.
+
+Our local case illustrates this problem through instructor feedback about hanging functions and through differences between documented ownership and actual service calls. We examine how explicit artifact contracts and human-guided revisions improve the inspectability of those handoffs. The problem concerns collaborative software development; traceability management is the application used to study it.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Objectives and Questions}
+
+The objectives are to document each AI agent's role and handoff, trace the Coding Agent's design inputs to the responsible Python classes, and check selected behavior against its source requirement. The peer comparison examines how task inputs and human feedback affect coding outputs. These objectives address the course goals for time, cost, documentation and accuracy [16]. Chapter 3 links the four research questions to their evidence.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Scope}
+
+Coding is our principal responsibility. Requirements, modelling and design provide the Coding Agent's upstream inputs. The case preserves 27 requirements, 13 use cases, 13 domain classes and 19 SQL tables. Testing in this study refers to recorded checks of selected application behavior. Source listings and application records document implementation and refinement. The three supplied peer artifacts support comparison. TestArtifact remains an original business class.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Thesis Organization}
+
+Chapter 2 reviews collaboration and enhancement opportunities. Chapter 3 explains the method. Chapter 4 presents implementation and group comparisons. Chapter 5 discusses conclusions and limitations. Appendices preserve requirements, code, SQL and evidence locators.
+
+\chapter{Literature Review}
+
+\FloatBarrier\Needspace{5\baselineskip}\section{AI Agents and Prompt Context}
+
+An AI agent is a software component that receives information about a task, decides what to do within its permissions, and performs actions toward a goal. In an LLM-based system, the language model proposes text or actions, while a host program controls files, tools, task order, and execution. An agent's role name alone does not make it autonomous. The available tools and the actual control loop determine what it can accomplish.
+
+
+An LLM response becomes part of an agent-assisted workflow when a host program supplies roles, task state and controlled operations. The local coding script uses role-specific tasks and sequential context, but does not attach general repository-editing or SQL-execution tools to its two LLM roles. The implementation therefore needs to be understood as a combination of model output, deterministic programs and human-supervised revision, rather than unrestricted autonomous software development.
+
+
+Yao et al.'s Re\allowbreak{}Act interleaves reasoning with actions and observations [3]. It provides a basis for understanding why an agent benefits from inspecting an environment instead of relying only on its generated plan. Applied to our case, the relevant observation is a test result or SQL response. A model's sentence that deployment succeeded is not a substitute for that observation. This application is our engineering interpretation; we did not implement or benchmark the Re\allowbreak{}Act algorithm.
+
+
+A prompt is the instruction and task material sent to a model. A system prompt establishes persistent role and behavior constraints; a task prompt supplies the immediate work and its expected output. Context includes the instructions, artifact text, earlier messages, and tool results available to the model. The context window limits how much of that material can be processed at once. A larger source package can therefore require selection, task decomposition, or explicit overflow handling.
+
+
+Tools expose controlled operations; task context supplies the prior task's output to a downstream role. Persistent memory is a separate facility and is not explicitly enabled by the coding script. This distinction matters because a sequential transfer of text is not itself a corrective feedback loop. The receiver must still compare that text with the original source contract.
+
+
+The project illustrates a practical context constraint. The early requirements run used an 8,192-token configuration and recorded a truncation warning after 8,306 processed tokens. The later design profile uses a 32,768-token context. The coding handoff still selects only the first 30,000 characters of the design output. Character slicing is not a token-aware completeness guarantee. These configuration choices must be recorded separately because the successful execution of one stage says little about the completeness of another stage's input.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Multi-Agent Collaboration}
+
+Auto\allowbreak{}Gen supports customizable agents that exchange messages and combine language models, tools, and human participation [4]. Its relevance is the explicit treatment of interaction patterns. For our coding stage, a fixed sequential exchange is easier to inspect than an open-ended conversation because the sender, receiver, and expected artifact can be identified. This is a design choice for our case, not a measured comparison with Auto\allowbreak{}Gen.
+
+
+Meta\allowbreak{}GPT encodes standardized operating procedures into role-based workflows and verifies intermediate artifacts to reduce inconsistencies in multi-agent collaboration [5]. Chat\allowbreak{}Dev organizes software development through specialized communicative agents across design, coding, and testing [6]. Both motivate a pipeline in which each role receives an artifact contract. In our implementation, the contract includes requirement IDs, use-case IDs, class IDs, table IDs, and a design document. The remaining risk is semantic drift: a downstream agent can retain a familiar identifier while changing its meaning.
+
+
+The local coding manifest gives an example of that drift. It labels FR-06 as version creation, while the optimized requirements assign FR-06 to stakeholder-to-requirement association. A structured output format can make such a mistake easier to find, but cannot prevent it by itself. Our evaluation consequently compares the manifest with the source requirement matrix and executable functions rather than treating the model's headings as authoritative.
+
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.26\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.74\linewidth-6.0pt\relax}@{}}
+
+\caption{Selected research and its relevance to the local collaboration workflow}\\\toprule
+
+\textbf{Work} & \textbf{Implication for this study}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Work} & \textbf{Implication for this study}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+Re\allowbreak{}Act [3] & Actions and observations should bound generated claims; our workflow is not a benchmark implementation of Re\allowbreak{}Act.\\
+
+Auto\allowbreak{}Gen [4] & Explicit interaction patterns motivate named senders, receivers and artifact contracts.\\
+
+Meta\allowbreak{}GPT [5] & Role procedures and intermediate artifacts motivate semantic checks before a handoff.\\
+
+Chat\allowbreak{}Dev [6] & Specialized communication motivates stage boundaries, without attributing every local revision to an agent.\\
+
+SWE-agent [7] & The surrounding file and execution interface is part of the engineering method, not merely the model name.\\
+
+SWE-bench [8] & Repository-level evidence is stronger than isolated plausible snippets; this project does not report benchmark scores.\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Local Models and Orchestration}
+
+SWE-agent studies the interface through which an agent searches repositories, edits files, and runs programs [7]. This perspective is useful because an agent's performance depends on the surrounding software environment as well as the model. A local model that writes a plausible implementation plan has not yet demonstrated the ability to maintain a coherent application. The host program, file-generation rules, and review process must therefore be part of the method description.
+
+
+Qwen2.5-Coder is a family of code-oriented language models with sizes including 7B and 32B [9]. The coding script selects qwen2.5-coder:7b-instruct. This establishes the intended model profile for that stage, but does not provide comparative performance evidence. The requirements stage uses qwen3:32b-q4\_\allowbreak{}K\_\allowbreak{}M, and the design stage uses a local alias based on that model. These are stage-specific configurations; the thesis does not present them as one unchanged model experiment.
+
+
+Crew\allowbreak{}AI supplies agent, task, and crew abstractions [10]. Its sequential process executes tasks in a defined order [11]. Ollama exposes a local endpoint compatible with part of the Open\allowbreak{}AI API [12]. Together, these components make the model accessible from Python without requiring the application to use a cloud inference service. Local execution improves control over the selected endpoint and artifacts, but it does not establish correctness, privacy against every possible threat, or reproducibility across different hardware and software versions.
+
+
+Local inference changes the location of model execution and the operator's control over inputs. It does not automatically remove incomplete context, hallucinated mappings or the need to inspect generated outputs. Our saved requirements, design and coding configurations differ, so they are recorded separately rather than described as one unchanged model experiment.
+
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Model-to-Code Links}
+
+Gotel and Finkelstein distinguish traceability before and after requirements specification [1]. For collaborative development, its practical value is to connect an input decision to the design and code that realize it. UML provides representations of classes, operations and relationships [2]. These links help a Coding Agent receive an explicit contract and help a reviewer locate a correction.
+
+The application domain should not be confused with this development technique. A healthcare, education or business application could also require a consistent path from requirements to class behavior and persistence. In our case, a declared mapping, an actual source call and a recorded application result support different statements. Equal identifier or table counts do not establish semantic equivalence. The following chapters use the case artifacts to examine agent collaboration, rather than propose a new traceability-management theory.
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Persistence Interfaces}
+
+Python dataclasses reduce repetitive state declarations [13]. ODBC access and parameterized SQL provide a concrete persistence interface [14], while primary and foreign keys express identity and reference constraints [15]. In the TMS these mechanisms translate the class and ER models into code and storage. Their presence supports an architectural explanation; it does not establish acceptable behavior under all inputs or concurrent loads.
+
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Enhancement Opportunities}
+
+The study is positioned as an enhancement of an existing development workflow, not as a claim that the literature has overlooked AI-agent collaboration. AutoGen, MetaGPT, ChatDev and SWE-agent already address interaction patterns, role specialization or the coding environment [4, 5, 6, 7]. Our narrower contribution is to make the handoffs, ownership decisions and human corrections in a local coding workflow easier to inspect.
+
+The improvement opportunities are practical. Context selection can leave the receiving agent without part of a design. A generation task can prioritize one function per requirement while leaving class responsibility unclear. A database acknowledgement can describe a plan rather than an executed operation. These problems suggest input-completeness checks, explicit behavior ownership and environment-specific output records. They are weaknesses to address in this workflow, not evidence that every prior framework lacks those facilities.
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.27\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\linewidth-6.0pt\relax}@{}}
+\caption{Enhancement objectives and associated trade-offs}\\\toprule
+\textbf{Objective} & \textbf{Enhancement and trade-off}\\\midrule\endfirsthead
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Objective} & \textbf{Enhancement and trade-off}\\\midrule\endhead
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+Development time & Structured inputs and targeted feedback can reduce repeated clarification; preparing and reviewing those artifacts also takes time.\\
+Development cost & Reusable contracts and local tooling can reduce repeated manual work; hardware, inference and correction effort still require accounting.\\
+Output accuracy & Class ownership and source-linked checks can reveal inconsistent behavior; additional agents can also propagate an incorrect upstream decision.\\
+Collaboration quality & Versioned handoffs and explicit status make responsibilities visible; overly rigid contracts can create integration work when designs change.\\
+\end{longtable}\end{singlespace}\normalsize
+
+These mechanisms are evaluated through inspectable artifacts rather than an assumed productivity benefit. The case records input truncation, meaning drift and a repaired browser call path. The peer submissions expose alternative task granularity, ownership patterns and persistence choices. Together they support an engineering analysis of where refinement is needed and how it can be directed.
+
+They do not identify the isolated causal effect of a prompt or model. A controlled comparison would need the same input baseline, generation task, runtime and evaluation scope. Similarly, delivery time and cost require records of review effort and failed attempts, not only a model response time. This distinction lets the thesis discuss the intended benefits of AI-agent collaboration without presenting unmeasured savings as results. The enhancement approach remains subject to new risks introduced by the agents themselves.
+
+\chapter{Methodology}
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Study Design and Evidence}
+
+The research design is a single coding-focused implementation case with a separate qualitative review of three classmates' artifacts. The local application manages artifact metadata, typed subrecords, versions, directed links, rules, evidence and stakeholders. Requirements, modelling and design provide upstream contracts. The current manuscript reconstructs that chain from saved files rather than rerunning model inference.
+
+
+The source reconstruction dates to 18 November 2026. It uses local artifacts, Python source and declared SQL relationships. The recorded browser checks from 30 November use the running TraceLab implementation. Historical agent output, SQL provisioning and later application behavior refer to their respective saved records.
+
+
+The following questions operationalize the coding-focused collaboration objective. Their evidence is kept separate so that a declared mapping is not treated as an observed execution.
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.43\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.57\linewidth-6.0pt\relax}@{}}
+
+\caption{Research questions and the evidence used to address them}\\\toprule
+
+\textbf{Question} & \textbf{Evidence and boundary}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Question} & \textbf{Evidence and boundary}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+RQ1: How do requirements and models reach coding through design? & Versioned requirements, raw modelling artifacts, manifests and recorded handoffs; a matching hash does not establish completeness.\\
+
+RQ2: How is use-case behavior assigned to classes? & All 13 class files, actual method declarations, service calls and the web repository branch; a class label alone is insufficient.\\
+
+RQ3: What do local artifacts establish about output quality? & DDL relationships, saved SQL evidence, application screenshots and exported records; no general correctness or production claim.\\
+
+RQ4: How does continuing human interaction improve outputs? & Instructor feedback, documented engineering revisions and three separate peer-artifact reviews; no invented feedback delivery or resubmission.\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Source Versions and Inventories}
+
+The original instructor document defines 13 classes, three enumerations, and 19 relational tables. The machine-readable transcription retains the supplied terminology and known inconsistencies. The first local Requirements Agent result contains 22 identifiers: ten FR, eight DIR, and four NFR. A subsequent review document contains 25 requirements. The optimized baseline used by the design and coding handoffs contains 27: 13 FR, ten DIR, and four NFR. These counts describe different versions and must not be merged into a single claim about the raw model output.
+
+
+The later modeling manifest has 13 use cases and six actor labels. Systems Engineer is the original supported actor; Requirements Engineer, Developer, Tester, Project Manager, and Quality Auditor are explicitly proposed role refinements. They improve the presentation of responsibilities but do not establish implemented authorization roles. The proposed actor labels must not be used as evidence that the application contains login or role-based access control.
+
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.32\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.68\linewidth-6.0pt\relax}@{}}
+
+\caption{Artifact versions retained in the study}\\\toprule
+
+\textbf{Artifact} & \textbf{Inventory and role}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Artifact} & \textbf{Inventory and role}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+Instructor model & 13 classes, three enumerations and 19 relational tables; original domain contract.\\
+
+Raw requirements & 10 FR, eight DIR and four NFR: 22 distinct identifiers.\\
+
+Completed human review & 13 FR, eight DIR and four NFR: 25 distinct identifiers.\\
+
+Optimized requirements & 13 FR, ten DIR and four NFR: 27 identifiers used by the later handoffs.\\
+
+Design input manifest & 13 UC, 13 CL and 19 TB entries; raw modelling content and original source IDs.\\
+
+Revised coding application & 13 class files, 13 FR facade functions, a web adapter and the original 19-table schema.\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+\begin{figure}[htbp]\centering
+
+\includegraphics[width=\linewidth,height=7.1in,keepaspectratio]{figures/fig_requirement_versions.pdf}
+
+\caption[Requirement versions and identifier counts]{Requirement inventory changes between three saved versions. All identifiers in the requirement-definition tables are counted once. These are version snapshots, not repeated model runs.}\label{fig:fig_requirement_versions}\end{figure}
+
+The five additional identifiers between raw output and optimized handoff are three functional and two integrity requirements. The four NFR identifiers remain constant. An increase in count describes documentation evolution, not a measured increase in correctness. The optimized file still marks FR-10, FR-11, NFR-02 and NFR-03 as requiring stakeholder validation; subsequent engineering choices must not be mistaken for an external sign-off.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Input-Agent-Output Contracts}
+
+\begin{figure}[p]\centering
+
+\includegraphics[width=\linewidth,height=7.1in,keepaspectratio]{figures/fig_pipeline.pdf}
+
+\caption[Complete input-agent-output workflow]{Source-derived input-agent-output flow. Requirements and modelling feed design; coding receives their identifiers and selected design text. The modelling stage uses programmatic extraction and routing; the coding crew has two local LLM roles. Human review and deterministic generation are shown explicitly.}\label{fig:fig_pipeline}\end{figure}
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.22\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.78\linewidth-6.0pt\relax}@{}}
+
+\caption{Stage contracts and actual output forms}\\\toprule
+
+\textbf{Stage} & \textbf{Input, processing and output}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Stage} & \textbf{Input, processing and output}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+Requirements & Instructor source -> local requirements role and human review -> preserved raw text, reviewed version and optimized FR/DIR/NFR matrix.\\
+
+Modelling & Source UML/schema plus requirements -> extractor, typed proposals and tool routing -> use-case/class UML, ER representation and UC/CL/TB inventories.\\
+
+Design & Requirements directly from requirements stage plus raw use-case/class/ER artefacts -> one architect role across task passes -> HLD, LLD, services, interfaces, UI and database detail.\\
+
+Coding & Requirements IDs, modelling inventory and selected design body -> local coding role followed by local SQL role -> implementation manifest and provisioning acknowledgement. Builder and later revisions create the delivered source.\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+The Design Agent input manifest embeds the requirements and raw modelling artifacts rather than reconstructing them from a screenshot. Its four saved output passes are task subdivisions, not evidence of four independent design agents. The coding stage then builds another message from files. Its input completeness must be assessed at that separate boundary; a complete design-stage input does not prove a complete coding-stage payload.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Environment and Configuration}
+
+The recorded requirements environment uses Python 3.11.15, Crew\allowbreak{}AI 1.15.21, Ollama 0.34.0, and an NVIDIA RTX A5000 with 24,564 Mi\allowbreak{}B reported memory. Its model is qwen3:32b-q4\_\allowbreak{}K\_\allowbreak{}M at temperature zero and context 8,192. The design profile raises context to 32,768 and selects the local traceability-design:32b alias. The coding script selects qwen2.5-coder:7b-instruct, temperature zero, and max\_\allowbreak{}tokens 3,072. Its script does not explicitly set a coding-stage context size.
+
+
+The thesis figure reconstruction uses a separate Python 3.12 runtime and Matplotlib. It does not substitute that runtime for the historical model-generation environment. The SQL provisioning evidence identifies the local SQL Server instance, Windows Trusted Connection and ODBC Driver 17. The existing browser interface uses a separate web environment, Flask and Waitress; inference does not run inside the browser request path.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Orchestration and Attribution}
+
+The coding script creates two Crew\allowbreak{}AI agents. The Local Coding Agent's goal is to create an implementation manifest from the Design Agent output. Its backstory emphasizes source traceability and implementation scope. The Local SQL Server Agent reviews the follow-on request and requires connection configuration before acknowledging execution. Delegation is disabled for both. The crew runs with Process.sequential, and the second task receives the first task as context.
+
+
+The LLM configuration selects ollama/qwen2.5-coder:7b-instruct at the loopback endpoint http://127.0.0.1:11434/v1, with temperature zero and max\_\allowbreak{}tokens 3,072. The preflight queries the local model inventory and checks that the configured model name exists. Unlike the requirements script, this coding preflight does not verify a full model digest, context size, or GPU residency. The model name therefore supplies a weaker reproducibility record than the earlier requirements-stage digest.
+
+
+The first task requests the implementation plan, FR mapping, use-case ownership, database operations and exception policy. The second requests a SQL provisioning acknowledgement and requires PENDING\_\allowbreak{}CONNECTION\_\allowbreak{}CONFIGURATION when connection details are missing. No repository-editing or SQL-execution tools are attached to the two model roles. Model text is saved before a deterministic builder writes the initial files; later engineering refactors and extends those files.
+
+
+\begin{lstlisting}[language=Python]
+llm = LLM(model=f"ollama/{MODEL}", base_url=BASE_URL,
+          temperature=0, max_tokens=3072)
+crew = Crew(agents=[coder, sql_agent], tasks=[task1, task2],
+            process=Process.sequential, verbose=False)
+result = crew.kickoff(inputs={})
+\end{lstlisting}
+
+This excerpt comes from src/assignment5\_\allowbreak{}coding\_\allowbreak{}agent.py. Delegation is disabled and task order is sequential. The visible source therefore supports a bounded role-based collaboration, not a model-controlled repository repair loop. The final class-aligned application is attributed to the whole workflow, including deterministic and human-supervised changes, rather than entirely to the original Coding Agent response.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Handoff Completeness}
+
+The build\_\allowbreak{}handoff function reads the optimized requirements and extracts unique FR, DIR, and NFR identifiers. It reads use cases, classes, and tables from the Design Agent input manifest. It then appends design[:30000] to a message that states the coding constraints. The requirement, model, and design files are therefore connected through code rather than manually retyped into the coding task.
+
+
+The character slice is an implementation limit. It can remove later class or database details while retaining a complete-looking ID list at the top of the message. A robust replacement would transmit a manifest with per-artifact lengths and hashes, separate full source files, and a validation that no required design section is omitted. That is an improvement requirement identified by this review, not a capability already implemented in the saved coding script.
+
+
+\begin{figure}[p]\centering
+
+\includegraphics[width=\linewidth,height=7.1in,keepaspectratio]{figures/fig_agent_handoff.pdf}
+
+\caption[Handoff and provisioning evidence boundaries]{Recorded coding communication events and the separate saved SQL provisioning result. The four communication events share a timestamp, so sequence numbers indicate log order only. A later PASS is not retroactively substituted for the original pending acknowledgement.}\label{fig:fig_agent_handoff}\end{figure}
+
+The send and receive records share the SHA-256 value ba1a3f56\allowbreak{}81c997ec\allowbreak{}311782d2\allowbreak{}b3105d8a\allowbreak{}c9717575\allowbreak{}ccd7df77\allowbreak{}a01b12e8\allowbreak{}48e706ab. This supports identity of the recorded payload at that boundary. It does not establish that the selected payload contains the complete design. The four events were recorded together after orchestration; they cannot supply per-agent duration or model latency.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Artifact Analysis and Figures}
+
+The Python inspector counts requirement IDs only in definition tables, avoiding repeated mentions in commentary. It reads all 13 FR mapping rows and all 13 class mapping rows. Python AST inspection records declared class bases and method calls without importing the application. The schema parser extracts all 19 CREATE TABLE definitions and all 23 declared foreign keys. The graph views retain every extracted edge exactly once across their three groups, while repeating reference nodes where needed for readability.
+
+
+The browser-export figure uses all seven saved CSV rows and all six unique artifact IDs. These demonstration records are not independent experimental repetitions. There is no sampling, random data generation, imputation, smoothing or outlier exclusion. Requirement counts and relationship inventories are exact artifact summaries; confidence intervals, significance levels and error bars are not applicable to these figures. Screenshots are copied from existing local evidence, not generated or simulated.
+
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.3\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.7\linewidth-6.0pt\relax}@{}}
+
+\caption{Evidence types and permissible interpretations}\\\toprule
+
+\textbf{Evidence} & \textbf{Supported statement and limit}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Evidence} & \textbf{Supported statement and limit}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+Requirement definitions / manifests & A version contains named contracts and inventories; not that every contract is approved or implemented.\\
+
+CSV mapping & A relationship is declared; not necessarily invoked by the code.\\
+
+Python source / AST & A class, method or call exists in source; not that every branch has executed.\\
+
+SQL DDL & A constraint is declared; not that it has been deployed.\\
+
+Saved provisioning record & The record reports PASS with 19 verified tables in that environment; not a new connection in this revision.\\
+
+Screenshot / browser CSV & A recorded screen or export exists; not a production-readiness or workload measurement.\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Human Review and Group Material}
+
+The recurring interaction pattern is to preserve an output, compare it with its input contract, identify a concrete discrepancy and request a targeted revision. The instructor's hanging-function comment led to explicit class ownership. Later source review distinguished that structural improvement from the actual validation call path. This is a learning process in which the student remains responsible for interpretation, rather than accepting an agent's confidence as a decision.
+
+
+The supplied group material consists of CAI MINGSHI's coding report (P1), ZHANG XIAOQIAN's source ZIP (P2), and ZHANG YIWEN's design-binding chapter (P3). We compare their documented input and task contracts, code ownership, persistence choices and recorded revisions. Group feedback is synthesized from the corrections, implementation decisions and limitations in those materials. This is an artifact-based comparison, not a rerun of peer inference or a new interview study.
+
+
+\chapter{Implementation and Results}
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Coding Architecture}
+
+The revised application separates domain behavior, use-case coordination, and SQL persistence. The FR facade is retained because the downstream contract expects one public Python function for each functional requirement. It delegates to application services. Those services construct domain objects, apply relevant domain methods where implemented, and invoke a repository interface. The SQL Server implementation translates repository operations into parameterized statements and transaction boundaries.
+
+
+Revision B implements Trace\allowbreak{}Lab as a local Flask and Waitress application. The browser sends typed requests through Console\allowbreak{}Service to the existing application services and domain owners. Console\allowbreak{}Repository extends the SQL Server adapter for atomic typed creation, class-based validation, history and complete report queries. The system continues to use the original 13 classes and 19 tables. No replacement database or new main business entity is introduced.
+
+
+The interface provides an overview, artifact registry, version history, directed trace links, stakeholders and ownership, validation rules, evidence, an interactive graph, reports, a read-only table explorer and an input-agent-output page. Runtime data comes from SQL Server, not browser-local mock records. Startup idempotently loads the original eight artifact types, seven link kinds and four statuses. The initially empty schema is not recreated.
+
+
+The current application/services.py contains ten concrete service classes and a Repository protocol. Unlike the earlier constructor-only snapshot, History\allowbreak{}Query\allowbreak{}Service now exposes get\allowbreak{}Artifact\allowbreak{}History. The FR facade remains a compatibility boundary: its functions delegate to services. The source tree additionally separates domain classes, SQL connection management, a legacy repository, and the current web repository and service.
+
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.4\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.6\linewidth-6.0pt\relax}@{}}
+
+\caption{Implementation modules and their responsibilities}\\\toprule
+
+\textbf{Module} & \textbf{Responsibility}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Module} & \textbf{Responsibility}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+domain/*.py & 13 model-aligned classes, enumerations and domain exceptions.\\
+
+application/services.py & Use-case coordination and a repository protocol; delegates persistence rather than embedding SQL in domain objects.\\
+
+traceability\_\allowbreak{}service.py & 13 FR-named public entry points, each delegating to an application service.\\
+
+sqlserver\_\allowbreak{}database.py & Configuration, ODBC connection and transaction context.\\
+
+executable\_\allowbreak{}sqlserver\_\allowbreak{}repository.py & Legacy named-operation persistence handlers.\\
+
+webapp/service.py; webapp/repository.py & Browser payload validation, atomic typed creation, domain-aware link validation, history and complete read projections.\\
+
+webapp/app.py; run\_\allowbreak{}web.py & Routes, sessions, CSRF protection and local serving; no new main business class or table.\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Requirements to Design to Code}
+
+\begin{figure}[p]\centering
+
+\includegraphics[width=\linewidth,height=7.1in,keepaspectratio]{figures/fig_fr_design_code.pdf}
+
+\caption[All functional requirements linked to design and code]{Complete 13-row FR-to-design-to-code relationship inventory from the saved coding CSV. Arrows indicate declared trace links. The service and domain owners are examined separately; the figure is not a functional completion score.}\label{fig:fig_fr_design_code}\end{figure}
+
+The mapping preserves each functional contract, including stakeholder assignment at FR-06, report generation at FR-10, graphical traces at FR-11 and subtype storage at FR-13. The generated narrative that mislabels FR-06 is not used as the source of truth. Requirement meaning is taken from the optimized baseline and compared with the source function and service.
+
+
+\begin{figure}[p]\centering
+
+\includegraphics[width=\linewidth,height=7.1in,keepaspectratio]{figures/fig_crosscutting_trace.pdf}
+
+\caption[Integrity and non-functional requirement links]{Source-based design and implementation links for all ten DIR and four NFR contracts. This complements the 13 FR links to include all 27 requirement IDs. NFR-03 has a mechanism-level mapping but no measured concurrency target.}\label{fig:fig_crosscutting_trace}\end{figure}
+
+Integrity and quality concerns are often cross-cutting rather than represented by one facade function. For example, DIR-06 is implemented through the version table's artifact, timestamp and creator references. NFR-02 concerns the transaction boundary shared by timestamp and version insertion. NFR-03 cannot be converted into a numerical achievement merely because transaction code exists. Appendix A provides the complete statements and their design/code locators.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Class-to-Code Ownership}
+
+Each modeled CL identifier resolves to a separate Python source file. Structured\allowbreak{}Timestamp, Stakeholder, Artifact, Version, Traceability\allowbreak{}Link, Trace\allowbreak{}Evidence, and Traceability\allowbreak{}Rule form the core. Requirement\allowbreak{}Artifact, Model\allowbreak{}Artifact, Code\allowbreak{}Artifact, Test\allowbreak{}Artifact, Hardware\allowbreak{}Artifact, and Document\allowbreak{}Artifact inherit Artifact. The six subtype classes add their own attributes while reusing Artifact behavior.
+
+
+Python dataclasses generate constructors and other special methods from annotated fields [13]. The implementation uses dataclasses with slots, and Structured\allowbreak{}Timestamp is also frozen. These features reduce repetitive storage code, but type annotations do not by themselves enforce runtime input types. Explicit validation remains necessary. The full source is included in Appendix B so a reviewer can inspect that validation instead of relying on a class inventory.
+
+
+\begin{figure}[p]\centering
+
+\includegraphics[width=\linewidth,height=7.1in,keepaspectratio]{figures/fig_class_code_ownership.pdf}
+
+\caption[Model class to Python source ownership]{All 13 modeled classes mapped to their actual Python files and modeled operations. Six subtypes inherit Artifact behavior; implementation helpers are not counted as additional modeled operations. The business class Test\allowbreak{}Artifact is preserved.}\label{fig:fig_class_code_ownership}\end{figure}
+
+Artifact is labeled abstract in the instructor model, but the current Python Artifact class can be instantiated. The application services use that concrete base directly. This is a remaining model-to-code deviation rather than an inheritance failure. Hardware\allowbreak{}Artifact uses the inherited name field and returns that value when building a subtype record. The SQL hardware table still has its own name column, so the code avoids an in-memory duplicate without eliminating the possibility that base and subtype values diverge after separate database updates.
+
+
+Class ownership improves navigation and review. It also makes further changes easier to target: a rule change belongs to Traceability\allowbreak{}Rule, a version audit change belongs to Version and its service, and a subtype-field change belongs to its corresponding subclass and storage translation. However, a domain method can exist without being called by every entry path. The following use-case register makes that distinction explicit.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Use-Case Ownership}
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.32\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.68\linewidth-6.0pt\relax}@{}}
+
+\caption{Every design use case and its implementation owner}\\\toprule
+
+\textbf{Use case} & \textbf{Service and class realization}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Use case} & \textbf{Service and class realization}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+UC-001 Manage artifacts & Artifact\allowbreak{}Service; Console\allowbreak{}Service; Artifact and six subclasses; update\allowbreak{}Description; atomic typed creation in Console\allowbreak{}Repository\\
+
+UC-002 Manage stakeholders & Stakeholder\allowbreak{}Service; Stakeholder.assign\allowbreak{}To\allowbreak{}Requirement and Requirement\allowbreak{}Artifact; profile persistence\\
+
+UC-003 Maintain traceability rules & Traceability\allowbreak{}Rule\allowbreak{}Service; Traceability\allowbreak{}Rule; permission junction updates\\
+
+UC-004 Record artifact version & Version\allowbreak{}Service; Version.record\allowbreak{}Change; Artifact.add\allowbreak{}Version; Structured\allowbreak{}Timestamp\\
+
+UC-005 Check timestamp & Timestamp\allowbreak{}Service; Structured\allowbreak{}Timestamp.from\_\allowbreak{}payload and is\allowbreak{}Valid\\
+
+UC-006 Record trace evidence & Trace\allowbreak{}Evidence\allowbreak{}Service; Trace\allowbreak{}Evidence.capture; timestamp and responsible stakeholder\\
+
+UC-007 Create trace link & Trace\allowbreak{}Link\allowbreak{}Service; Traceability\allowbreak{}Link construction; browser preserves actual kind/status catalog values\\
+
+UC-008 Validate trace link & Trace\allowbreak{}Link\allowbreak{}Service; Console\allowbreak{}Repository; Traceability\allowbreak{}Link.validate -> Traceability\allowbreak{}Rule.is\allowbreak{}Link\allowbreak{}Valid on the web route\\
+
+UC-009 Check rule eligibility & Traceability\allowbreak{}Rule\allowbreak{}Service; Console\allowbreak{}Repository; Traceability\allowbreak{}Rule permission sets and read-only eligibility branch\\
+
+UC-010 Review trace history & History\allowbreak{}Query\allowbreak{}Service; get\allowbreak{}Artifact\allowbreak{}History; Version records returned from repository\\
+
+UC-011 View graphical trace & Trace\allowbreak{}Query\allowbreak{}Service; browser graph; Artifact/Traceability\allowbreak{}Link read projection; directed edge rendering\\
+
+UC-012 Retrieve trace data & Artifact\allowbreak{}Service; Artifact catalog filtering and read projection\\
+
+UC-013 Generate traceability report & Report\allowbreak{}Service; Console\allowbreak{}Repository; Artifact/Traceability\allowbreak{}Link/Trace\allowbreak{}Evidence joined projection and CSV output\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+Queries do not always need to construct every domain object represented in their results. History, graph and report services can return read models from a repository without changing business state. In contrast, validation must execute the specified domain rule rather than merely return a similarly named SQL result. This distinction avoids both hanging behavior and unnecessary object construction for read-only projections.
+
+
+\Needspace{4\baselineskip}\subsection{Version and Evidence Workflows}
+
+Artifact.update\allowbreak{}Description checks that the new description is a nonempty string, strips surrounding whitespace, updates the field, and returns True. Artifact.add\allowbreak{}Version checks the Version type and rejects a duplicate version ID within the object's current versions list. In the application service, the parent Artifact is newly constructed for the operation, so that list does not contain previously stored versions. Database primary-key enforcement remains necessary for persistent duplicates.
+
+
+Version\allowbreak{}Service constructs a Structured\allowbreak{}Timestamp and Version, calls Version.record\allowbreak{}Change, and invokes Artifact.add\allowbreak{}Version before persistence. The repository inserts the timestamp and version in a transaction managed by sqlserver\_\allowbreak{}database.py. A commit occurs after successful work; exceptions select rollback and connection cleanup. This is the implemented transaction mechanism for NFR-02, not evidence of a stakeholder-defined failure target or concurrent workload result.
+
+
+Trace\allowbreak{}Evidence.capture similarly binds evidence to a link, validates timestamp and creator data, and records rationale and notes. Its service currently supplies a default rationale when none is provided. This is a design choice that makes the domain object constructible, but it weakens validation if an explicit evidence rationale is required. The code path should be assessed against a precise acceptance rule rather than assuming any nonempty default is meaningful evidence.
+
+
+Structured\allowbreak{}Timestamp uses Python datetime to reject impossible calendar dates. The current source explicitly restricts year to 1000 through 9999, matching the SQL four-digit year constraint; an earlier range discrepancy is no longer a current-source finding. The domain calendar check remains stronger than the SQL table's separate day/month range checks. Minute precision is explicit in the source model; timezone and seconds are not stored. These layer boundaries should remain visible without silently rewriting the original contract.
+
+
+\Needspace{4\baselineskip}\subsection{Link Validation and Lifecycle}
+
+Traceability\allowbreak{}Rule stores permitted link kinds and artifact types. Its is\allowbreak{}Link\allowbreak{}Valid implementation rejects identical artifact IDs, rejects missing artifact types, and checks membership of the requested kind and both endpoint types. This rule does not encode a distinct allowed source-type and target-type pair for each link kind. It is a shared allowed-type-set interpretation of the source junction tables. That interpretation should remain visible because a more directional business rule would require a different contract.
+
+
+Traceability\allowbreak{}Link.validate assigns the source and target IDs, calls the rule, and sets status to VALID or BROKEN according to the Boolean result. update\allowbreak{}Status defines an explicit transition set: a PROPOSED link can become VALID, BROKEN, or OBSOLETE; VALID and BROKEN links can move to the other active state or OBSOLETE; OBSOLETE has no outgoing transition. This is executable lifecycle behavior on the owning class.
+
+
+The implementation refines is\allowbreak{}Link\allowbreak{}Valid with an explicit kind parameter in addition to source and target. This carries the selected link-kind contract into the owning operation rather than introducing a new business capability. Its typed signature is visible in the complete class listing; callers must supply the kind, not assume the original two-argument source notation is sufficient for this implementation.
+
+
+\begin{figure}[p]\centering
+
+\includegraphics[width=\linewidth,height=7.1in,keepaspectratio]{figures/fig_actual_validation_calls.pdf}
+
+\caption[Validation ownership and actual source calls]{Actual source-level validation ownership and repository-dependent paths. The browser repository hydrates real catalog values and invokes the modeled link and rule methods. A legacy adapter remains a different path. This is static call reconstruction, not a runtime trace.}\label{fig:fig_actual_validation_calls}\end{figure}
+
+For validation, the repository loads the actual artifact type names, selected link kind and rule permission sets. A Traceability\allowbreak{}Link object calls validate, which delegates to Traceability\allowbreak{}Rule.is\allowbreak{}Link\allowbreak{}Valid. A read-only eligibility check changes no stored row. For a stored link, matching endpoints and kind are checked before the result is persisted. New links begin PROPOSED; validation sets VALID or BROKEN; OBSOLETE cannot be revalidated. The permitted type set is shared by both endpoints, matching the source junction tables.
+
+
+The alternate legacy repository is still important. Trace\allowbreak{}Link\allowbreak{}Service.validate\allowbreak{}Trace\allowbreak{}Link constructs a rule and dispatches to its repository; when that instance is the older adapter, the implementation uses a SQL membership query rather than the complete domain invocation. The web adapter repairs this specific browser path but does not prove that every non-web caller has been consolidated. Keeping both paths visible is more useful than declaring the whole application complete after adding class files.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Database Implementation}
+
+The delivered SQL Server script contains 19 CREATE TABLE statements and 23 foreign-key declarations. There are six artifact subtype tables in addition to the base artifact table. The remaining tables represent catalogs, timestamps, stakeholders, versions, links, evidence, rules and junction relationships. These counts are reconstructed from schema.sql, not inferred from a diagram image or the model's acknowledgement.
+
+
+\begin{figure}[p]\centering
+
+\includegraphics[width=\linewidth,height=7.1in,keepaspectratio]{figures/fig_er_core.pdf}
+
+\caption[Core entity relationships from SQL DDL]{Core SQL relationships: 11 declared foreign keys among nine tables. Arrows point from the referencing child to the referenced parent; the source and target artifact foreign keys are separate relationships. Source: delivered schema.sql.}\label{fig:fig_er_core}\end{figure}
+
+The two endpoints of traceability\_\allowbreak{}link each reference one artifact per row. An artifact can participate in many outgoing and incoming rows. This implementation follows the relational representation and avoids treating one link row as an arbitrary set of sources and targets. Evidence references an existing link, timestamp, and stakeholder. Version records reference an artifact, timestamp, and creator. These are distinct dependencies even where two tables use the same referenced entity.
+
+
+\begin{figure}[p]\centering
+
+\includegraphics[width=\linewidth,height=7.1in,keepaspectratio]{figures/fig_er_subtypes.pdf}
+
+\caption[Six artifact subtype relationships]{Six shared primary-key/foreign-key subtype relationships. Each subtype artifact\_\allowbreak{}id references the base artifact with ON DELETE CASCADE. Reference nodes repeat across ER views so the complete schema remains readable.}\label{fig:fig_er_subtypes}\end{figure}
+
+Each subtype's artifact\_\allowbreak{}id is both its primary key and a foreign key to artifact, with ON DELETE CASCADE. The six subtype foreign keys do not enforce exclusivity between subtype tables or guarantee agreement with artifact\_\allowbreak{}type. A single base row could therefore acquire incompatible subtype rows unless an additional invariant is enforced. Source-faithful table creation and complete domain integrity are related but different goals.
+
+
+\begin{figure}[p]\centering
+
+\includegraphics[width=\linewidth,height=7.1in,keepaspectratio]{figures/fig_er_junctions.pdf}
+
+\caption[Rule and ownership junction relationships]{Six remaining foreign keys for rule permissions and requirement ownership. Together the three ER views retain all 19 unique tables and all 23 foreign keys from the actual DDL.}\label{fig:fig_er_junctions}\end{figure}
+
+Rule junctions and the ownership junction use composite primary keys to prevent duplicate relationships. Rule deletion cascades to its junction records. Version, evidence, and trace endpoint foreign keys do not use cascade deletion, which preserves referenced audit data by rejecting unsupported deletions. The junction relationship view shows these dependencies separately so their keys remain legible.
+
+
+The four explicit non-primary indexes support artifact type filtering, version lookup, endpoint lookup, and evidence-by-link access. Their presence does not substitute for a workload benchmark.
+
+
+The three views are decompositions of one schema, not three alternative schemas. Python verifies that their combined edge list equals the extracted foreign-key list, and the accompanying schema\_\allowbreak{}relationships.csv records each child, parent and foreign-key column. Appendix C preserves the full DDL, including data lengths, nullability, keys, checks and indexes.
+
+
+\Needspace{4\baselineskip}\subsection{Repository and Error Handling}
+
+Sql\allowbreak{}Server\allowbreak{}Repository.execute resolves the named handler, opens the transaction context, and executes parameterized SQL. Unknown operation names raise Database\allowbreak{}Operation\allowbreak{}Error. The transaction adapter loads pyodbc, opens a connection with autocommit disabled, commits successful operations, rolls back failures, and closes the connection. Missing endpoint or database values raise Database\allowbreak{}Configuration\allowbreak{}Error. The local connection profile uses Windows authentication; the production appropriateness of its certificate-trust setting requires separate deployment review.
+
+
+Values are bound through question-mark parameters. Dynamic subtype table and column selection is restricted to an internal allowlist, not accepted as free-form browser input. The transaction adapter and repository convert configuration and operation errors into explicit exceptions. The web layer adds user-facing validation and feedback; it is a supporting interface, not a new main business model.
+
+
+\Needspace{4\baselineskip}\subsection{Saved Provisioning Evidence}
+
+The original SQL-agent acknowledgement is correctly pending because the coding message has no usable endpoint or credentials. A separate sqlserver\_\allowbreak{}execution\_\allowbreak{}evidence.json later records PASS and verified\_\allowbreak{}table\_\allowbreak{}count = 19 for the schema deployment. These statements refer to different evidence boundaries and are both retained. This revision does not reconnect to the server, rerun DDL or claim fresh deployment. Table existence is also narrower than workload correctness or operational readiness.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Interface and Demonstrations}
+
+Typed artifact creation first invokes existing services to construct domain-validated base and subtype records. Console\allowbreak{}Repository then writes both in a single transaction. It checks the stored catalog type before attaching a subtype and prevents a second subtype through this application path. Hardware subtype names use the persisted base name. INTERFACE\_\allowbreak{}DEFINITION and SIMULATION\_\allowbreak{}OUTPUT retain base-only storage because the supplied model defines no corresponding subclass or subtype table.
+
+
+History\allowbreak{}Query\allowbreak{}Service.get\allowbreak{}Artifact\allowbreak{}History now exposes the persisted versions for an artifact. The report projection adds source and target names and evidence notes. The graph renders actual IDs as nodes and source-to-target links as labeled arrow paths, with selection, zoom, pan, search and neighborhood controls. These are engineering refinements of FR-10 and FR-11, not evidence of a stakeholder-signed production acceptance specification.
+
+
+The application provides a supporting local login, signed expiring sessions, CSRF checks and loopback serving. These controls are implementation decisions, not evidence that the original actor diagram specified an enterprise account-management model. Stakeholder remains a business record. The 19-table source inventory is not expanded with an invented user table. Runtime credential stores and environment secrets are excluded from the manuscript source package.
+
+
+\begin{figure}[p]\centering\includegraphics[width=\linewidth,height=6.9in,keepaspectratio]{screenshots/overview.jpg}
+
+\caption[Recorded application overview]{Existing local application overview, retained from the saved UI evidence. It is a historical screen capture, not a new session produced for this manuscript.}\end{figure}
+
+\begin{figure}[p]\centering\includegraphics[width=\linewidth,height=6.9in,keepaspectratio]{screenshots/artifacts.jpg}
+
+\caption[Recorded typed artifact registry]{Recorded artifact registry and subtype interface. Typed business artifacts are preserved from the original class model; the screen is not an AI-generated mockup.}\end{figure}
+
+\begin{figure}[p]\centering\includegraphics[width=\linewidth,height=6.9in,keepaspectratio]{screenshots/relationship-graph.jpg}
+
+\caption[Recorded interactive relationship graph]{Recorded application relationship graph with directed links. The screenshot is retained unchanged as application evidence, separate from the Python reconstruction of the exported relationships.}\end{figure}
+
+\begin{figure}[p]\centering\includegraphics[width=\linewidth,height=6.9in,keepaspectratio]{screenshots/input-agent-output.jpg}
+
+\caption[Recorded input-agent-output page]{Existing application input-agent-output page. The thesis separately inspects the source and handoff records rather than treating this screen description as proof of agent execution.}\end{figure}
+
+\begin{figure}[p]\centering
+
+\includegraphics[width=\linewidth,height=7.1in,keepaspectratio]{figures/fig_demo_relationships.pdf}
+
+\caption[Directed relationships in the saved browser export]{Python reconstruction of every relationship in browser-export.csv: seven link rows involving six unique artifact IDs. Repeated source and target nodes are displayed per edge for readability. These are explicit UI demonstration records, not model-generated research cases.}\label{fig:fig_demo_relationships}\end{figure}
+
+The export contains IMPLEMENTS, REFINES, VERIFIES and SATISFIES relationships. It includes one evidence record on the implementation-to-requirement link, with a note explicitly identifying it as a demonstration sample. The TEST artifact and VERIFIES links are business data in the supplied model; they do not establish a separately completed testing phase. No new rows are created or inferred for the thesis figure.
+
+The recorded walkthrough checks FR-04 using the browser's proposed-pair form. With the demonstration rule and link kind held fixed, the implementation-to-requirement pair returned VALID. Selecting the implementation artifact for both endpoints returned BROKEN. Both requests exercised the same domain operation without updating a stored link. The browser export also retained the implementation link's status and evidence identifier.
+
+\clearpage
+\FloatBarrier\Needspace{5\baselineskip}\section{Group Feedback and Revisions}
+
+The group material shows that coding outputs differ in more than formatting. Students define the generation unit differently, allocate behavior to different owners and make different persistence decisions. These choices affect how an output can be inspected and revised. We synthesize the development lessons below from the submitted reports and source, alongside our own instructor-guided revisions.
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.29\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.71\linewidth-6.0pt\relax}@{}}
+\caption{Development feedback across the supplied coding work}\\\toprule
+\textbf{Contribution} & \textbf{Correction or decision and shared lesson}\\\midrule\endfirsthead
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Contribution} & \textbf{Correction or decision and shared lesson}\\\midrule\endhead
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+LIU HAOCHENG / LU YINGJIE & Instructor feedback on hanging functions led to 13 class files and use-case services. Later browser refinement connected validation to its modeled owners. Ownership declarations and actual calls need separate inspection.\\
+CAI MINGSHI & The report binds one function per FR through class aliases and explicitly discloses a SQLite fallback when SQL Server is unreachable. Class accessibility and database-engine identity are distinct output properties.\\
+ZHANG XIAOQIAN & The package identifies author repairs to Design v4 candidates and places behavior in typed classes, services and repositories. Refinement changes implementation structure, but the schema contract still records NOT\_\allowbreak{}RUN.\\
+ZHANG YIWEN & The chapter records duplicate responsibilities, inconsistent payloads and a link-creation path without validation in the earlier version. Its later mapping gives ten use cases methods on seven classes. Revisions need version-qualified identifiers.\\
+\end{longtable}\end{singlespace}\normalsize
+
+A common learning outcome is to make the requested correction local enough to act on. Asking for a more detailed output is less precise than asking which class owns a use case, which input field controls a branch or which database engine produced a result. Our own coding workflow became easier to review after the class ownership revision. The peer materials show different ways of addressing the same development responsibility, rather than a single best output inferred from function counts.
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.43\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.57\linewidth-6.0pt\relax}@{}}
+
+\caption{Traceable feedback and implementation decisions}\\\toprule
+
+\textbf{Observation or request} & \textbf{Change and remaining boundary}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Observation or request} & \textbf{Change and remaining boundary}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+Use cases were hanging functions without class owners. & Thirteen model-aligned class files and use-case services clarify ownership; calls still require path-level inspection.\\
+
+An inventory looked complete while FR-06 meaning drifted. & Use optimized requirements and source mapping as the authority; retain the erroneous narrative as evidence rather than silently accepting it.\\
+
+Link validation could bypass the modeled rule method. & The browser repository hydrates catalog values and invokes Link.validate and Rule.is\allowbreak{}Link\allowbreak{}Valid; the legacy path remains distinct.\\
+
+The report and graph were backend projections rather than a usable interface. & The later web revision adds history access, complete report fields and an interactive directed graph.\\
+
+Agent acknowledgement was being confused with execution. & Preserve pending handoff and later SQL provisioning record separately; never promote model text into a database result.\\
+
+Charts risked obscuring source versions and relationships. & Regenerate from local definitions, AST, SQL and CSV; retain complete edge inventories and source hashes.\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+These revisions also show the limits of treating an AI answer as a completed implementation. A generated plan, a deterministic builder and a later source repair are different contributions. Recording their roles makes it easier to preserve a useful model output while correcting a specific defect. The benefit established here is improved visibility of the development process; the material does not provide a common time or cost denominator for the group.
+
+\clearpage
+\FloatBarrier\Needspace{5\baselineskip}\section{Input and Output Comparison}
+
+The three submissions use the same broad course pipeline but do not give the Coding Agent an identical task. Input scope, generation granularity, class binding and persistence policy differ. These contract differences provide a concrete explanation for different output structures. They should not be attributed to model quality alone.
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.2\linewidth-8.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.4\linewidth-8.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.4\linewidth-8.0pt\relax}@{}}
+\caption{Input and generation contracts compared with coding outputs}\\\toprule
+\textbf{Submission} & \textbf{Input or task constraint} & \textbf{Resulting structure}\\\midrule\endfirsthead
+\multicolumn{3}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Submission} & \textbf{Input or task constraint} & \textbf{Resulting structure}\\\midrule\endhead
+\midrule\multicolumn{3}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+Local workflow & 27 requirement IDs, 13 UC / 13 CL / 19 TB and selected design text; two sequential coding/SQL roles. & 13 FR entry points and 13 domain class files after engineering revision; original SQL role acknowledges pending configuration.\\
+CAI MINGSHI & Design message design-20261028T044250Z; 16 FR and 12 UC; one function per FR, class ownership and T-SQL output. & 16 functions with static class aliases and 20 tables; SQL Server unreachability selects a disclosed SQLite fallback.\\
+ZHANG XIAOQIAN & Design v4 storage and error contracts; submitted source explicitly identifies author repair of retained candidates. & 13 main domain classes, use-case services and a 19-table contract with exact-string and evidence-audit refinements; NOT\_\allowbreak{}RUN schema status.\\
+ZHANG YIWEN & Recorded agent goal: one traceable FR or uncovered UC; function guard checks identity, table names and the (conn, payload) signature. & 23 standalone functions in the documented run; the later ownership revision maps ten use cases to methods on seven classes; latest DDL validated\_\allowbreak{}not\_\allowbreak{}executed.\\
+\end{longtable}\end{singlespace}\normalsize
+
+\Needspace{4\baselineskip}\subsection{Task Granularity and Code Ownership}
+
+CAI MINGSHI's contract makes the functional requirement the generation unit. A complete FR-to-function inventory is therefore a natural feature of that output. Static-method aliases then expose those functions through class names. ZHANG YIWEN's recorded agent goal likewise targets one requirement or uncovered use case at a time; its function guard requires exactly one function definition. The later class-method map is a further ownership revision, not evidence that the initial standalone functions were absent.
+
+ZHANG XIAOQIAN's submitted package instead presents class-owned use cases and an explicit storage/error interface. Its source constructs domain objects and coordinates persistence through services. The file headers identify author repairs, so this package represents refinement of retained candidates rather than a raw response alone. Our local implementation also combines generated planning, deterministic construction and later class and browser revisions. Comparing these products as if each were an untouched model answer would obscure the engineering work that shaped them.
+
+\Needspace{4\baselineskip}\subsection{Input Scope and Design Versions}
+
+The local optimized baseline contains 13 FR, whereas CAI MINGSHI's report uses 16. Its 20-table output includes a status-change table attributed to its Design Agent. ZHANG XIAOQIAN's contract and our schema both contain 19 tables, but its exact-string helpers and modified-evidence fields make the storage contracts different. Table or function count differences therefore cannot be interpreted as errors without reference to the corresponding design.
+
+ZHANG YIWEN's chapter makes the version issue explicit: the earlier UC-009 concerns stakeholder registration, while the later UC-09 is Artifact URI storage. The later URI operation returns an unresolved state when no resolver is connected. The useful comparison is whether the output preserves the meaning of its own versioned input, rather than whether a familiar identifier has the same meaning in every submission.
+
+\Needspace{4\baselineskip}\subsection{Persistence and Output Interpretation}
+
+CAI MINGSHI's workflow includes connection parameters in its design contract and rejects a missing design sender or SQL configuration. Its fallback permits a verification-engine result when SQL Server is unreachable. Our original coding message lacks usable connection configuration, so its SQL role correctly remains pending; a separate saved record later reports local provisioning. These are different execution policies, not contradictory descriptions of the same run.
+
+ZHANG XIAOQIAN's schema contract records NOT\_\allowbreak{}RUN, and ZHANG YIWEN's latest DDL records validated\_\allowbreak{}not\_\allowbreak{}executed. Those statuses describe output scope and should remain visible. A generated SQL script, an existing database and execution of a particular run's DDL are separate facts. The same distinction applies to class ownership: a static alias, a domain operation and an actually invoked service path offer different implementation guarantees.
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.34\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.66\linewidth-6.0pt\relax}@{}}
+\caption{What the group comparison explains}\\\toprule
+\textbf{Difference} & \textbf{Development implication}\\\midrule\endfirsthead
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Difference} & \textbf{Development implication}\\\midrule\endhead
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+Different upstream inventories & Different function and table counts are expected when the supplied design contracts differ.\\
+Different generation units & Per-FR generation favors standalone functions; class-owned use cases require explicit ownership and integration work.\\
+Different revision histories & Raw candidates and author-refined packages should not be described as equivalent stages of automation.\\
+Different persistence policies & Fallback execution, pending configuration and non-executed DDL need engine- and run-specific interpretation.\\
+Different evidence detail & Reports, full source and saved results permit different depths of review; they do not support a common model ranking.\\
+\end{longtable}\end{singlespace}\normalsize
+
+The comparison supports a process-level conclusion: input contracts, task instructions and subsequent engineering decisions shape the form of coding outputs. It does not isolate the causal contribution of a particular prompt, model or parameter. A common controlled comparison would need to hold those factors constant. Together, these submissions explain how different coding contracts and revision paths produce different implementation structures.
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Time, Cost and Quality}
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.26\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.74\linewidth-6.0pt\relax}@{}}
+
+\caption{Course objectives and the conclusions supported here}\\\toprule
+
+\textbf{Dimension} & \textbf{Evidence-based interpretation}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Dimension} & \textbf{Evidence-based interpretation}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+Development time & Revision order and timestamps exist, but not reliable stage durations, retry effort or a non-agent baseline. No speedup is estimated.\\
+
+Cost & Local models and resource profiles are recorded, but energy, usage and human-effort denominators are incomplete. No saving is estimated.\\
+
+Documentation quality & Versioned inventories and source-linked diagrams make omissions and drift easier to locate; counts are not correctness rates.\\
+
+Code quality & Class ownership and the repaired browser invocation improve inspectability. Remaining alternate paths and integrity gaps prevent a claim of full completion.\\
+
+Collaboration & Named handoffs, preserved pending states and attributable corrections support accountability. Group comparisons connect different input contracts with different coding structures.\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+The strongest finding is the difference between output appearance and inspectable continuity. A matching message hash helps provenance but cannot repair an omitted section. A class file helps ownership but cannot prove invocation. A screenshot establishes a recorded screen state but cannot establish every input condition. Human supervision remains useful precisely because these evidence levels differ.
+
+
+\chapter{Conclusion and Future Work}
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Conclusion}
+
+This capstone examined how AI-agent handoffs guide implementation and how engineers check the resulting behavior. The Traceability Management System supplies the implementation case. Its 13 modeled classes, six inheritance relationships, 13 functional entry points, 19 SQL tables and 27 requirements make the handoffs and coding decisions inspectable. The recorded validation cases connect one requirement to an executable class method and two observed results.
+
+
+RQ1 is addressed by the versioned artifact chain and input-agent-output reconstruction. Direct file-based inputs connect upstream work to design and coding, but the coding design-text slice remains an input-completeness limitation. RQ2 is addressed by class ownership and source-level invocation: services and domain methods provide concrete owners, while the legacy validation branch shows why ownership alone is insufficient. RQ3 is addressed at explicit evidence levels through source, DDL, saved provisioning and recorded application demonstrations. These do not establish general correctness. RQ4 is addressed by the instructor-driven ownership revision, later browser-path repairs and separate peer-artifact review.
+
+
+The application and diagrams are products of model-generated planning, deterministic construction and later human-supervised engineering. The findings therefore support bounded collaboration, not fully autonomous generation. Continuing interaction helped turn vague requests into more local and reviewable changes. It also exposed where the student had to reject a plausible output or qualify its claim. Development time and cost effects remain unmeasured.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Limitations}
+
+This is one local application, not a controlled comparison of models or development methods. Saved outputs may not preserve every historical inference parameter, and current source can differ from the source at a past log timestamp. The original four stakeholder-validation flags remain part of the requirements baseline. Numerical concurrency and production availability targets are not established. The browser route and alternate legacy callers do not share an entirely consolidated validation implementation. The peer files have different evidence depth, and no peer inference or deployment is reproduced here.
+
+
+The testing evidence covers selected browser checks and report output. These observations describe individual application behaviors. The separate design and evaluation of a Testing Agent remain outside the study scope. Test\allowbreak{}Artifact, its table and its graph links retain their meaning in the original business model.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Future Work}
+
+First, replace character slicing with a complete file-based handoff manifest that records per-artifact lengths, hashes and required sections. Reject incomplete inputs rather than silently shortening them. Second, consolidate alternate repository paths so that all callers use the same domain validation contract and catalog interpretation. Third, retain calendar validation at every write boundary, preserve the intended abstraction of Artifact and define integrity behavior for direct subtype updates.
+
+
+Finally, retain a versioned governance record linking each finding to its input contract, decision owner, changed source and subsequent observation. Collect actual elapsed time, active human effort, retries and resource use before making a comparative productivity claim. Future controlled studies can compare the same task and input contract across students or agents while preserving revision history. These steps extend the central lesson of the project: collaboration becomes credible when the input, output, owner and evidence boundary remain visible.
+
+
+\begin{thebibliography}{99}\addcontentsline{toc}{chapter}{Bibliography}\begin{singlespace}
+
+\bibitem{ref353} O. C. Z. Gotel and A. C. W. Finkelstein, "An analysis of the requirements traceability problem," Proceedings of the First International Conference on Requirements Engineering, pp. 94-101, 1994.  \url{https://discovery.ucl.ac.uk/id/eprint/749/}
+
+\bibitem{ref354} Object Management Group, Unified Modeling Language, Version 2.5.1, 2017.  \url{https://www.omg.org/spec/UML/2.5.1}
+
+\bibitem{ref355} S. Yao et al., "Re\allowbreak{}Act: Synergizing reasoning and acting in language models," ICLR, 2023, ar\allowbreak{}Xiv:2210.03629.  \url{https://arxiv.org/abs/2210.03629}
+
+\bibitem{ref356} Q. Wu et al., "Auto\allowbreak{}Gen: Enabling next-gen LLM applications via multi-agent conversation," ar\allowbreak{}Xiv:2308.08155, 2023.  \url{https://arxiv.org/abs/2308.08155}
+
+\bibitem{ref357} S. Hong et al., "Meta\allowbreak{}GPT: Meta programming for a multi-agent collaborative framework," ar\allowbreak{}Xiv:2308.00352, 2023, revised 2024.  \url{https://arxiv.org/abs/2308.00352}
+
+\bibitem{ref358} C. Qian et al., "Chat\allowbreak{}Dev: Communicative agents for software development," Proceedings of ACL, 2024.  \url{https://aclanthology.org/2024.acl-long.810/}
+
+\bibitem{ref359} J. Yang et al., "SWE-agent: Agent-computer interfaces enable automated software engineering," ar\allowbreak{}Xiv:2405.15793, 2024.  \url{https://arxiv.org/abs/2405.15793}
+
+\bibitem{ref360} C. E. Jimenez et al., "SWE-bench: Can language models resolve real-world Git\allowbreak{}Hub issues?" ICLR, 2024, ar\allowbreak{}Xiv:2310.06770.  \url{https://arxiv.org/abs/2310.06770}
+
+\bibitem{ref361} B. Hui et al., "Qwen2.5-Coder technical report," ar\allowbreak{}Xiv:2409.12186, 2024.  \url{https://arxiv.org/abs/2409.12186}
+
+\bibitem{ref362} Crew\allowbreak{}AI, "Agents," official documentation.  \url{https://docs.crewai.com/en/concepts/agents}
+
+\bibitem{ref363} Crew\allowbreak{}AI, "Processes," official documentation.  \url{https://docs.crewai.com/en/concepts/processes}
+
+\bibitem{ref364} Ollama, "Open\allowbreak{}AI compatibility," official documentation.  \url{https://docs.ollama.com/api/openai-compatibility}
+
+\bibitem{ref365} Python Software Foundation, "dataclasses," Python 3.11 documentation.  \url{https://docs.python.org/3.11/library/dataclasses.html}
+
+\bibitem{ref366} pyodbc contributors, "Getting started," project documentation.  \url{https://github.com/mkleehammer/pyodbc/wiki/Getting-started}
+
+\bibitem{ref367} Microsoft, "Primary and foreign key constraints," SQL Server documentation.  \url{https://learn.microsoft.com/en-us/sql/relational-databases/tables/primary-and-foreign-key-constraints}
+
+\bibitem{ref370} CPS 5995 capstone course material, "Developing Software Applications Using Agentic AI: Capstone Objective," one-page course objective document supplied with the project, undated; reviewed 11 November 2026. 
+
+\end{singlespace}\end{thebibliography}
+
+\appendix
+
+\chapter{Requirements and Code}
+
+The following statements are preserved from the optimized requirement-definition tables. Status wording is retained rather than replaced with an implementation approval. FR design/code mappings come from the coding CSV. Cross-cutting locators are author source-based mappings and describe mechanisms, not proof of achieved quality targets.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Functional Requirements}
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.14\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.86\linewidth-6.0pt\relax}@{}}
+
+\caption{Functional Requirements with preserved status and implementation locators}\\\toprule
+
+\textbf{ID} & \textbf{Contract and traceability}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{ID} & \textbf{Contract and traceability}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+FR-01 & The system shall store an artifact record containing artifact\_\allowbreak{}id, name, location\_\allowbreak{}uri, description, and artifact\_\allowbreak{}type\_\allowbreak{}id. Source: UML Artifact; artifact Status: ACTIVE Design/code: UC-001; store\_\allowbreak{}artifact; TB-001, TB-006\\
+
+FR-02 & The system shall store an artifact version containing version\_\allowbreak{}id, artifact\_\allowbreak{}id, change\_\allowbreak{}comment, ts\_\allowbreak{}created\_\allowbreak{}at, and created\_\allowbreak{}by\_\allowbreak{}stakeholder\_\allowbreak{}id. Source: UML Version, Structured\allowbreak{}Timestamp, Stakeholder; artifact\_\allowbreak{}version Status: ACTIVE Design/code: UC-004, UC-010; record\_\allowbreak{}artifact\_\allowbreak{}version; TB-004, TB-005, TB-006, TB-013\\
+
+FR-03 & The system shall store a trace link containing link\_\allowbreak{}id, source\_\allowbreak{}artifact\_\allowbreak{}id, target\_\allowbreak{}artifact\_\allowbreak{}id, link\_\allowbreak{}kind\_\allowbreak{}id, and trace\_\allowbreak{}status\_\allowbreak{}id. Source: UML Traceability\allowbreak{}Link; traceability\_\allowbreak{}link Status: ACTIVE Design/code: UC-007; create\_\allowbreak{}trace\_\allowbreak{}link; TB-002, TB-003, TB-006, TB-014\\
+
+FR-04 & For a proposed source and target artifact pair, the system shall call Traceability\allowbreak{}Rule.is\allowbreak{}Link\allowbreak{}Valid(source: Artifact, target: Artifact) and return its Boolean validity result using the applicable permitted link kinds and artifact types. Source: UML Traceability\allowbreak{}Rule.is\allowbreak{}Link\allowbreak{}Valid; rule junctions Status: ACTIVE Design/code: UC-008; validate\_\allowbreak{}trace\_\allowbreak{}link; TB-006, TB-016, TB-017, TB-018\\
+
+FR-05 & The system shall store trace evidence containing evidence\_\allowbreak{}id, trace\_\allowbreak{}link\_\allowbreak{}id, rationale, notes, ts\_\allowbreak{}recorded\_\allowbreak{}at, and created\_\allowbreak{}by\_\allowbreak{}stakeholder\_\allowbreak{}id. Source: UML Trace\allowbreak{}Evidence, Structured\allowbreak{}Timestamp, Stakeholder; trace\_\allowbreak{}evidence Status: ACTIVE Design/code: UC-006; store\_\allowbreak{}trace\_\allowbreak{}evidence; TB-004, TB-005, TB-014, TB-015\\
+
+FR-06 & The system shall store each Requirement\allowbreak{}Artifact-Stakeholder association in req\_\allowbreak{}stakeholder\_\allowbreak{}junction using req\_\allowbreak{}artifact\_\allowbreak{}id and stakeholder\_\allowbreak{}id. Source: UML association; req\_\allowbreak{}stakeholder\_\allowbreak{}junction Status: ACTIVE Design/code: UC-002; assign\_\allowbreak{}stakeholder\_\allowbreak{}to\_\allowbreak{}requirement; TB-004, TB-007, TB-019\\
+
+FR-07 & The system shall store each traceability rule in traceability\_\allowbreak{}rule and store its permitted link kinds and allowed artifact types in the two rule junction tables. Source: UML Traceability\allowbreak{}Rule; traceability\_\allowbreak{}rule, rule\_\allowbreak{}allowed\_\allowbreak{}link\_\allowbreak{}kind\_\allowbreak{}junction, trace\_\allowbreak{}rule\_\allowbreak{}artifacttype\_\allowbreak{}junction Status: ACTIVE Design/code: UC-003, UC-009; maintain\_\allowbreak{}traceability\_\allowbreak{}rule; TB-016, TB-017, TB-018\\
+
+FR-08 & The system shall retrieve artifacts filtered by artifact\_\allowbreak{}type\_\allowbreak{}id. Source: UML Artifact-Artifact\allowbreak{}Type association; artifact, artifact\_\allowbreak{}type Status: ACTIVE Design/code: UC-012; get\_\allowbreak{}artifacts\_\allowbreak{}by\_\allowbreak{}type; TB-001, TB-006\\
+
+FR-09 & The system shall update the description field of the artifact identified by artifact\_\allowbreak{}id. Source: UML Artifact.description; artifact Status: ACTIVE Design/code: UC-001; update\_\allowbreak{}artifact\_\allowbreak{}description; TB-006\\
+
+FR-10 & The system shall generate traceability reports from artifact identifiers/names, source and target links, link kind and status, and associated evidence rationale and notes. Exact report formats require stakeholder validation. Source: Framework Reporting System; artifact, link, and evidence tables Status: REQUIRES STAKEHOLDER VALIDATION Design/code: UC-013; generate\_\allowbreak{}traceability\_\allowbreak{}report; TB-006, TB-014, TB-015\\
+
+FR-11 & The system shall provide a graphical visualization of artifacts and trace links, including source/target relationships and link information. Exact interaction and layout require stakeholder validation. Source: Framework Graphic Visualization and component interaction graphic Status: REQUIRES STAKEHOLDER VALIDATION Design/code: UC-011; build\_\allowbreak{}graphical\_\allowbreak{}trace; TB-006, TB-014\\
+
+FR-12 & The system shall store stakeholder records containing stakeholder\_\allowbreak{}id, name, title, role, affiliation, and contact\_\allowbreak{}id. Source: UML Stakeholder; stakeholder Status: ACTIVE Design/code: UC-002; store\_\allowbreak{}stakeholder; TB-004\\
+
+FR-13 & The system shall store subtype-specific records for Requirement\allowbreak{}Artifact.priority, Model\allowbreak{}Artifact.modeling\allowbreak{}Tool, Code\allowbreak{}Artifact.language, Test\allowbreak{}Artifact.test\allowbreak{}Type, Hardware\allowbreak{}Artifact.name and part\allowbreak{}Number, and Document\allowbreak{}Artifact.file\allowbreak{}Format. Source: Six UML subtype classes; six subtype tables Status: ACTIVE Design/code: UC-001; store\_\allowbreak{}artifact\_\allowbreak{}subtype; TB-007 through TB-012\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Integrity Requirements}
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.14\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.86\linewidth-6.0pt\relax}@{}}
+
+\caption{Data and Integrity Requirements with preserved status and implementation locators}\\\toprule
+
+\textbf{ID} & \textbf{Contract and traceability}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{ID} & \textbf{Contract and traceability}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+DIR-01 & Each artifact shall have a unique artifact\_\allowbreak{}id primary key. Source: artifact.artifact\_\allowbreak{}id primary key Status: ACTIVE Design/code: schema.sql: artifact primary key; CL-003 Artifact\\
+
+DIR-02 & Each stakeholder shall have a unique stakeholder\_\allowbreak{}id primary key. Source: stakeholder.stakeholder\_\allowbreak{}id primary key Status: ACTIVE Design/code: schema.sql: stakeholder primary key; CL-002 Stakeholder\\
+
+DIR-03 & Each trace link shall have a unique link\_\allowbreak{}id primary key. Source: traceability\_\allowbreak{}link.link\_\allowbreak{}id primary key Status: ACTIVE Design/code: schema.sql: traceability\_\allowbreak{}link primary key; CL-005 Traceability\allowbreak{}Link\\
+
+DIR-04 & artifact\_\allowbreak{}type.type\_\allowbreak{}name shall be non-null and unique. Source: artifact\_\allowbreak{}type.type\_\allowbreak{}name constraints Status: ACTIVE Design/code: schema.sql: artifact\_\allowbreak{}type.type\_\allowbreak{}name UNIQUE NOT NULL\\
+
+DIR-05 & trace\_\allowbreak{}link\_\allowbreak{}kind.kind\_\allowbreak{}name shall be non-null and unique. Source: trace\_\allowbreak{}link\_\allowbreak{}kind.kind\_\allowbreak{}name constraints Status: ACTIVE Design/code: schema.sql: trace\_\allowbreak{}link\_\allowbreak{}kind.kind\_\allowbreak{}name UNIQUE NOT NULL\\
+
+DIR-06 & Each artifact\_\allowbreak{}version row shall reference an existing artifact.artifact\_\allowbreak{}id, structured\_\allowbreak{}timestamp.ts\_\allowbreak{}id through ts\_\allowbreak{}created\_\allowbreak{}at, and stakeholder.stakeholder\_\allowbreak{}id through created\_\allowbreak{}by\_\allowbreak{}stakeholder\_\allowbreak{}id. Source: artifact\_\allowbreak{}version foreign keys Status: ACTIVE Design/code: schema.sql: artifact\_\allowbreak{}version FKs; Version\allowbreak{}Service\\
+
+DIR-07 & Each trace\_\allowbreak{}evidence row shall reference an existing traceability\_\allowbreak{}link.link\_\allowbreak{}id through trace\_\allowbreak{}link\_\allowbreak{}id, structured\_\allowbreak{}timestamp.ts\_\allowbreak{}id through ts\_\allowbreak{}recorded\_\allowbreak{}at, and stakeholder.stakeholder\_\allowbreak{}id through created\_\allowbreak{}by\_\allowbreak{}stakeholder\_\allowbreak{}id. Source: trace\_\allowbreak{}evidence foreign keys Status: ACTIVE Design/code: schema.sql: trace\_\allowbreak{}evidence FKs; Trace\allowbreak{}Evidence\allowbreak{}Service\\
+
+DIR-08 & Rule junction rows shall reference valid rule\_\allowbreak{}id, link\_\allowbreak{}kind\_\allowbreak{}id, and artifact\_\allowbreak{}type\_\allowbreak{}id values and enforce their declared composite keys. Source: Rule junction table keys and foreign keys Status: ACTIVE Design/code: schema.sql: two rule junction composite keys/FKs; Traceability\allowbreak{}Rule\allowbreak{}Service\\
+
+DIR-09 & Each of artifact\_\allowbreak{}requirement, artifact\_\allowbreak{}model, artifact\_\allowbreak{}code, artifact\_\allowbreak{}test, artifact\_\allowbreak{}hardware, and artifact\_\allowbreak{}document shall use artifact\_\allowbreak{}id as a primary key and foreign key to artifact.artifact\_\allowbreak{}id. Source: Six subtype table definitions Status: ACTIVE Design/code: schema.sql: six subtype PK/FK declarations; Artifact\allowbreak{}Service / Console\allowbreak{}Repository\\
+
+DIR-10 & A structured\_\allowbreak{}timestamp record shall contain year, month, day, hour, and minute; the source specifies year as four-digit, month 1-12, day 1-31, hour 0-23, and minute 0-59. Source: UML Structured\allowbreak{}Timestamp; structured\_\allowbreak{}timestamp Status: ACTIVE Design/code: structured\_\allowbreak{}timestamp.py: is\allowbreak{}Valid and four-digit year; schema.sql: field ranges; domain additionally checks calendar validity\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+\clearpage\FloatBarrier\Needspace{5\baselineskip}\section{Non-Functional Requirements}
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.14\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.86\linewidth-6.0pt\relax}@{}}
+
+\caption{Non-Functional Requirements with preserved status and implementation locators}\\\toprule
+
+\textbf{ID} & \textbf{Contract and traceability}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{ID} & \textbf{Contract and traceability}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+NFR-01 & The system shall preserve the declared primary-key, unique, not-null, and foreign-key integrity constraints across the traceability schema. Source: Relational schema constraints Status: ACTIVE Design/code: schema.sql: declared constraints; saved provisioning count is narrower than full integrity behavior\\
+
+NFR-02 & Artifact version creation shall be atomic with its required timestamp and creator references; the transaction boundary and failure behavior require stakeholder validation. Source: Version associations and artifact\_\allowbreak{}version Status: REQUIRES STAKEHOLDER VALIDATION Design/code: sqlserver\_\allowbreak{}database.py transaction; Version\allowbreak{}Service and repository timestamp/version writes\\
+
+NFR-03 & Concurrent stakeholder operations shall preserve committed records and schema constraints; concurrency level and acceptance thresholds require stakeholder validation. Source: Database consistency is derived; no target is specified Status: REQUIRES STAKEHOLDER VALIDATION Design/code: sqlserver\_\allowbreak{}database.py transaction mechanism; concurrency target and outcome unmeasured\\
+
+NFR-04 & The system shall preserve the audit information represented by artifact versions and trace evidence, including change comments, rationale, notes, timestamps, and responsible stakeholder IDs. Source: artifact\_\allowbreak{}version and trace\_\allowbreak{}evidence Status: ACTIVE Design/code: Version / Trace\allowbreak{}Evidence audit fields; repository persistence and history/report projections\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+\FloatBarrier\Needspace{5\baselineskip}\section{FR Service Call Register}
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.45\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.55\linewidth-6.0pt\relax}@{}}
+
+\caption{Every public FR entry point and its source-observed calls}\\\toprule
+
+\textbf{FR and function} & \textbf{Calls observed in Python source}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{FR and function} & \textbf{Calls observed in Python source}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+FR-01 store\_\allowbreak{}artifact & Artifact\allowbreak{}Service; Artifact\allowbreak{}Service(repository).store\allowbreak{}Artifact\\
+
+FR-02 record\_\allowbreak{}artifact\_\allowbreak{}version & Version\allowbreak{}Service; Version\allowbreak{}Service(repository).record\allowbreak{}Artifact\allowbreak{}Version\\
+
+FR-03 create\_\allowbreak{}trace\_\allowbreak{}link & Trace\allowbreak{}Link\allowbreak{}Service; Trace\allowbreak{}Link\allowbreak{}Service(repository).create\allowbreak{}Trace\allowbreak{}Link\\
+
+FR-04 validate\_\allowbreak{}trace\_\allowbreak{}link & Trace\allowbreak{}Link\allowbreak{}Service; Trace\allowbreak{}Link\allowbreak{}Service(repository).validate\allowbreak{}Trace\allowbreak{}Link\\
+
+FR-05 store\_\allowbreak{}trace\_\allowbreak{}evidence & Trace\allowbreak{}Evidence\allowbreak{}Service; Trace\allowbreak{}Evidence\allowbreak{}Service(repository).store\allowbreak{}Trace\allowbreak{}Evidence\\
+
+FR-06 assign\_\allowbreak{}stakeholder\_\allowbreak{}to\_\allowbreak{}requirement & Stakeholder\allowbreak{}Service; Stakeholder\allowbreak{}Service(repository).assign\allowbreak{}Stakeholder\allowbreak{}To\allowbreak{}Requirement\\
+
+FR-07 maintain\_\allowbreak{}traceability\_\allowbreak{}rule & Traceability\allowbreak{}Rule\allowbreak{}Service; Traceability\allowbreak{}Rule\allowbreak{}Service(repository).maintain\allowbreak{}Rule\\
+
+FR-08 get\_\allowbreak{}artifacts\_\allowbreak{}by\_\allowbreak{}type & Artifact\allowbreak{}Service; Artifact\allowbreak{}Service(repository).get\allowbreak{}Artifacts\allowbreak{}By\allowbreak{}Type\\
+
+FR-09 update\_\allowbreak{}artifact\_\allowbreak{}description & Artifact\allowbreak{}Service; Artifact\allowbreak{}Service(repository).update\allowbreak{}Artifact\allowbreak{}Description\\
+
+FR-10 generate\_\allowbreak{}traceability\_\allowbreak{}report & Report\allowbreak{}Service; Report\allowbreak{}Service(repository).generate\allowbreak{}Traceability\allowbreak{}Report\\
+
+FR-11 build\_\allowbreak{}graphical\_\allowbreak{}trace & Trace\allowbreak{}Query\allowbreak{}Service; Trace\allowbreak{}Query\allowbreak{}Service(repository).build\allowbreak{}Graphical\allowbreak{}Trace\\
+
+FR-12 store\_\allowbreak{}stakeholder & Stakeholder\allowbreak{}Service; Stakeholder\allowbreak{}Service(repository).store\allowbreak{}Stakeholder\\
+
+FR-13 store\_\allowbreak{}artifact\_\allowbreak{}subtype & Artifact\allowbreak{}Service; Artifact\allowbreak{}Service(repository).store\allowbreak{}Artifact\allowbreak{}Subtype\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Model Identifier Register}
+
+The two columns below are independent inventories. Sharing a printed row does not imply a class-to-table mapping; classes, catalogs and junction tables do not have a one-to-one correspondence.
+
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.47\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.53\linewidth-6.0pt\relax}@{}}
+
+\caption{Class and table identifiers from the design manifest}\\\toprule
+
+\textbf{Class ID and name} & \textbf{Table ID and name}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Class ID and name} & \textbf{Table ID and name}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+CL-001 Structured\allowbreak{}Timestamp & TB-001 artifact\_\allowbreak{}type\\
+
+CL-002 Stakeholder & TB-002 trace\_\allowbreak{}link\_\allowbreak{}kind\\
+
+CL-003 Artifact & TB-003 trace\_\allowbreak{}status\\
+
+CL-004 Version & TB-004 stakeholder\\
+
+CL-005 Traceability\allowbreak{}Link & TB-005 structured\_\allowbreak{}timestamp\\
+
+CL-006 Trace\allowbreak{}Evidence & TB-006 artifact\\
+
+CL-007 Traceability\allowbreak{}Rule & TB-007 artifact\_\allowbreak{}requirement\\
+
+CL-008 Requirement\allowbreak{}Artifact & TB-008 artifact\_\allowbreak{}model\\
+
+CL-009 Model\allowbreak{}Artifact & TB-009 artifact\_\allowbreak{}code\\
+
+CL-010 Code\allowbreak{}Artifact & TB-010 artifact\_\allowbreak{}test\\
+
+CL-011 Test\allowbreak{}Artifact & TB-011 artifact\_\allowbreak{}hardware\\
+
+CL-012 Hardware\allowbreak{}Artifact & TB-012 artifact\_\allowbreak{}document\\
+
+CL-013 Document\allowbreak{}Artifact & TB-013 artifact\_\allowbreak{}version\\
+
+ & TB-014 traceability\_\allowbreak{}link\\
+
+ & TB-015 trace\_\allowbreak{}evidence\\
+
+ & TB-016 traceability\_\allowbreak{}rule\\
+
+ & TB-017 rule\_\allowbreak{}allowed\_\allowbreak{}link\_\allowbreak{}kind\_\allowbreak{}junction\\
+
+ & TB-018 trace\_\allowbreak{}rule\_\allowbreak{}artifacttype\_\allowbreak{}junction\\
+
+ & TB-019 req\_\allowbreak{}stakeholder\_\allowbreak{}junction\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+\chapter{Domain Source Code}
+
+The following listings are copied from the current local domain files without replacing their business logic. Their hashes are included in the accompanying source manifest. Supporting methods and inherited behavior are retained. These listings establish code visibility and ownership, not execution of every branch.
+
+
+\clearpage
+
+\FloatBarrier\Needspace{5\baselineskip}\section{CL-001 Structured\allowbreak{}Timestamp}
+
+Model operations: is\allowbreak{}Valid. Use cases: UC-004; UC-005; UC-006.
+
+
+\begin{singlespace}\lstinputlisting[language=Python]{source_listings/structured_timestamp.py}\end{singlespace}
+
+\clearpage
+
+\FloatBarrier\Needspace{5\baselineskip}\section{CL-002 Stakeholder}
+
+Model operations: assign\allowbreak{}To\allowbreak{}Requirement. Use cases: UC-002.
+
+
+\begin{singlespace}\lstinputlisting[language=Python]{source_listings/stakeholder.py}\end{singlespace}
+
+\clearpage
+
+\FloatBarrier\Needspace{5\baselineskip}\section{CL-003 Artifact}
+
+Model operations: update\allowbreak{}Description; add\allowbreak{}Version. Use cases: UC-001; UC-004; UC-007; UC-008; UC-010; UC-011; UC-012; UC-013.
+
+
+\begin{singlespace}\lstinputlisting[language=Python]{source_listings/artifact.py}\end{singlespace}
+
+\clearpage
+
+\FloatBarrier\Needspace{5\baselineskip}\section{CL-004 Version}
+
+Model operations: record\allowbreak{}Change. Use cases: UC-004; UC-010.
+
+
+\begin{singlespace}\lstinputlisting[language=Python]{source_listings/version.py}\end{singlespace}
+
+\clearpage
+
+\FloatBarrier\Needspace{5\baselineskip}\section{CL-005 Traceability\allowbreak{}Link}
+
+Model operations: validate; update\allowbreak{}Status. Use cases: UC-007; UC-008; UC-011; UC-013.
+
+
+\begin{singlespace}\lstinputlisting[language=Python]{source_listings/traceability_link.py}\end{singlespace}
+
+\clearpage
+
+\FloatBarrier\Needspace{5\baselineskip}\section{CL-006 Trace\allowbreak{}Evidence}
+
+Model operations: capture. Use cases: UC-006; UC-010; UC-013.
+
+
+\begin{singlespace}\lstinputlisting[language=Python]{source_listings/trace_evidence.py}\end{singlespace}
+
+\clearpage
+
+\FloatBarrier\Needspace{5\baselineskip}\section{CL-007 Traceability\allowbreak{}Rule}
+
+Model operations: is\allowbreak{}Link\allowbreak{}Valid; allows\allowbreak{}Link\allowbreak{}Kind; allows\allowbreak{}Artifact\allowbreak{}Type. Use cases: UC-003; UC-008; UC-009.
+
+
+\begin{singlespace}\lstinputlisting[language=Python]{source_listings/traceability_rule.py}\end{singlespace}
+
+\clearpage
+
+\FloatBarrier\Needspace{5\baselineskip}\section{CL-008 Requirement\allowbreak{}Artifact}
+
+Model operations: inherits Artifact operations. Use cases: UC-001; UC-002.
+
+
+\begin{singlespace}\lstinputlisting[language=Python]{source_listings/requirement_artifact.py}\end{singlespace}
+
+\clearpage
+
+\FloatBarrier\Needspace{5\baselineskip}\section{CL-009 Model\allowbreak{}Artifact}
+
+Model operations: inherits Artifact operations. Use cases: UC-001.
+
+
+\begin{singlespace}\lstinputlisting[language=Python]{source_listings/model_artifact.py}\end{singlespace}
+
+\clearpage
+
+\FloatBarrier\Needspace{5\baselineskip}\section{CL-010 Code\allowbreak{}Artifact}
+
+Model operations: inherits Artifact operations. Use cases: UC-001.
+
+
+\begin{singlespace}\lstinputlisting[language=Python]{source_listings/code_artifact.py}\end{singlespace}
+
+\clearpage
+
+\FloatBarrier\Needspace{5\baselineskip}\section{CL-011 Test\allowbreak{}Artifact}
+
+Model operations: inherits Artifact operations. Use cases: UC-001.
+
+
+\begin{singlespace}\lstinputlisting[language=Python]{source_listings/test_artifact.py}\end{singlespace}
+
+\clearpage
+
+\FloatBarrier\Needspace{5\baselineskip}\section{CL-012 Hardware\allowbreak{}Artifact}
+
+Model operations: inherits Artifact operations. Use cases: UC-001.
+
+
+\begin{singlespace}\lstinputlisting[language=Python]{source_listings/hardware_artifact.py}\end{singlespace}
+
+\clearpage
+
+\FloatBarrier\Needspace{5\baselineskip}\section{CL-013 Document\allowbreak{}Artifact}
+
+Model operations: inherits Artifact operations. Use cases: UC-001.
+
+
+\begin{singlespace}\lstinputlisting[language=Python]{source_listings/document_artifact.py}\end{singlespace}
+
+\chapter{SQL Server Schema}
+
+The listing preserves the SQL Server target dialect, data lengths, nullability, primary and foreign keys, checks, deletion behavior and explicit indexes. It is the delivered schema.sql, not the earlier source transcription that used a different auto-increment notation. The saved execution record is separate from this textual DDL.
+
+
+\begin{singlespace}\lstinputlisting[language=SQL]{source_listings/schema.sql}\end{singlespace}
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.46\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.54\linewidth-6.0pt\relax}@{}}
+
+\caption{All declared foreign-key relationships}\\\toprule
+
+\textbf{Child table} & \textbf{Parent table and referencing column}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Child table} & \textbf{Parent table and referencing column}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+artifact & artifact\_\allowbreak{}type <- artifact\_\allowbreak{}type\_\allowbreak{}id\\
+
+artifact\_\allowbreak{}requirement & artifact <- artifact\_\allowbreak{}id\\
+
+artifact\_\allowbreak{}model & artifact <- artifact\_\allowbreak{}id\\
+
+artifact\_\allowbreak{}code & artifact <- artifact\_\allowbreak{}id\\
+
+artifact\_\allowbreak{}test & artifact <- artifact\_\allowbreak{}id\\
+
+artifact\_\allowbreak{}hardware & artifact <- artifact\_\allowbreak{}id\\
+
+artifact\_\allowbreak{}document & artifact <- artifact\_\allowbreak{}id\\
+
+artifact\_\allowbreak{}version & artifact <- artifact\_\allowbreak{}id\\
+
+artifact\_\allowbreak{}version & structured\_\allowbreak{}timestamp <- ts\_\allowbreak{}created\_\allowbreak{}at\\
+
+artifact\_\allowbreak{}version & stakeholder <- created\_\allowbreak{}by\_\allowbreak{}stakeholder\_\allowbreak{}id\\
+
+traceability\_\allowbreak{}link & artifact <- source\_\allowbreak{}artifact\_\allowbreak{}id\\
+
+traceability\_\allowbreak{}link & artifact <- target\_\allowbreak{}artifact\_\allowbreak{}id\\
+
+traceability\_\allowbreak{}link & trace\_\allowbreak{}link\_\allowbreak{}kind <- link\_\allowbreak{}kind\_\allowbreak{}id\\
+
+traceability\_\allowbreak{}link & trace\_\allowbreak{}status <- trace\_\allowbreak{}status\_\allowbreak{}id\\
+
+trace\_\allowbreak{}evidence & traceability\_\allowbreak{}link <- trace\_\allowbreak{}link\_\allowbreak{}id\\
+
+trace\_\allowbreak{}evidence & structured\_\allowbreak{}timestamp <- ts\_\allowbreak{}recorded\_\allowbreak{}at\\
+
+trace\_\allowbreak{}evidence & stakeholder <- created\_\allowbreak{}by\_\allowbreak{}stakeholder\_\allowbreak{}id\\
+
+rule\_\allowbreak{}allowed\_\allowbreak{}link\_\allowbreak{}kind\_\allowbreak{}junction & traceability\_\allowbreak{}rule <- rule\_\allowbreak{}id\\
+
+rule\_\allowbreak{}allowed\_\allowbreak{}link\_\allowbreak{}kind\_\allowbreak{}junction & trace\_\allowbreak{}link\_\allowbreak{}kind <- link\_\allowbreak{}kind\_\allowbreak{}id\\
+
+trace\_\allowbreak{}rule\_\allowbreak{}artifacttype\_\allowbreak{}junction & traceability\_\allowbreak{}rule <- rule\_\allowbreak{}id\\
+
+trace\_\allowbreak{}rule\_\allowbreak{}artifacttype\_\allowbreak{}junction & artifact\_\allowbreak{}type <- artifact\_\allowbreak{}type\_\allowbreak{}id\\
+
+req\_\allowbreak{}stakeholder\_\allowbreak{}junction & artifact\_\allowbreak{}requirement <- req\_\allowbreak{}artifact\_\allowbreak{}id\\
+
+req\_\allowbreak{}stakeholder\_\allowbreak{}junction & stakeholder <- stakeholder\_\allowbreak{}id\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+\chapter{Evidence and Reproduction}
+
+All local locators below are relative to crewai\_\allowbreak{}traceability\_\allowbreak{}project unless identified as a peer input. A source hash identifies a file version; it does not establish correctness. The companion package contains the figure script, extracted figure data, manifests, Te\allowbreak{}X and included source listings. It intentionally excludes credentials, .env files, runtime account stores and virtual environments.
+
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.28\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.72\linewidth-6.0pt\relax}@{}}
+
+\caption{Principal evidence locators}\\\toprule
+
+\textbf{Artifact} & \textbf{Local locator and interpretation}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Artifact} & \textbf{Local locator and interpretation}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+Requirement versions & outputs/01\_\allowbreak{}requirements\_\allowbreak{}raw.md; human\_\allowbreak{}review/requirements\_\allowbreak{}review\_\allowbreak{}completed.md; outputs/02\_\allowbreak{}requirements\_\allowbreak{}optimized.md\\
+
+Modelling / design & outputs/assignment3/requirements\_\allowbreak{}agent\_\allowbreak{}package.json; outputs/assignment4\_\allowbreak{}design/design\_\allowbreak{}agent\_\allowbreak{}input\_\allowbreak{}manifest.json; design\_\allowbreak{}agent\_\allowbreak{}output.md\\
+
+Crew source & src/requirements\_\allowbreak{}agent.py; src/assignment3\_\allowbreak{}multi\_\allowbreak{}agent.py; src/assignment4\_\allowbreak{}design\_\allowbreak{}agent.py; src/assignment5\_\allowbreak{}coding\_\allowbreak{}agent.py\\
+
+Coding maps & outputs/assignment5\_\allowbreak{}coding/fr\_\allowbreak{}function\_\allowbreak{}traceability.csv; class\_\allowbreak{}code\_\allowbreak{}traceability.csv\\
+
+Communication record & outputs/assignment5\_\allowbreak{}coding/coding\_\allowbreak{}agent\_\allowbreak{}communication\_\allowbreak{}log.json; pending acknowledgement retained\\
+
+Provisioning record & outputs/assignment5\_\allowbreak{}coding/sqlserver\_\allowbreak{}execution\_\allowbreak{}evidence.json; saved PASS and 19 tables, not rerun here\\
+
+Application source & outputs/assignment5\_\allowbreak{}coding/generated\_\allowbreak{}application: domain, application, webapp, facade and SQL adapters\\
+
+Saved UI evidence & outputs/assignment5\_\allowbreak{}coding/ui\_\allowbreak{}evidence: unchanged screenshots and browser-export.csv\\
+
+Peer review intake & outputs/capstone\_\allowbreak{}thesis/peer\_\allowbreak{}revision/intake\_\allowbreak{}manifest.json; supplied peer files remain separately attributed\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Peer Ownership and Provenance}
+
+\begin{singlespace}\small\setlength{\LTpre}{10pt}\setlength{\LTpost}{12pt}\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.24\linewidth-6.0pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.76\linewidth-6.0pt\relax}@{}}
+
+\caption{Peer source ownership and SHA-256 identifiers}\\\toprule
+
+\textbf{Author} & \textbf{Submitted artifact and hash}\\\midrule\endfirsthead
+
+\multicolumn{2}{l}{\small\itshape Continued from previous page}\\\toprule\textbf{Author} & \textbf{Submitted artifact and hash}\\\midrule\endhead
+
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot\bottomrule\endlastfoot
+
+CAI MINGSHI & Assignment5\_\allowbreak{}AI\_\allowbreak{}Coding\_\allowbreak{}Agent\_\allowbreak{}Report.docx; SHA-256 60e90a52\allowbreak{}eb0a5263\allowbreak{}43253238\allowbreak{}96b0e896\allowbreak{}c8d318c9\allowbreak{}3a8e4c90\allowbreak{}c1ab46a3\allowbreak{}85887824\\
+
+ZHANG XIAOQIAN & traceability\_\allowbreak{}app.zip; SHA-256 18d96645\allowbreak{}0d17750e\allowbreak{}65eb297b\allowbreak{}0e1a3829\allowbreak{}c2d5618a\allowbreak{}e52fb0af\allowbreak{}1e995c42\allowbreak{}e8353025\\
+
+ZHANG YIWEN & Assignment5\_\allowbreak{}Coding\_\allowbreak{}Agent\_\allowbreak{}Chapter25\_\allowbreak{}Concise\_\allowbreak{}Code\_\allowbreak{}Design\allowbreak{}Binding\_\allowbreak{}20261026.docx; SHA-256 bdb4b704\allowbreak{}748c2d64\allowbreak{}a6b5f64e\allowbreak{}78b9ad21\allowbreak{}6f2e7163\allowbreak{}c30018a1\allowbreak{}49ae4f12\allowbreak{}b3b353ba\\
+
+\end{longtable}\end{singlespace}\normalsize
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Reproducing the Manuscript}
+
+In the project workspace, retain the original 18 November source snapshot and figures, then apply tools/revise\_\allowbreak{}thesis\_\allowbreak{}teacher\_\allowbreak{}feedback\_\allowbreak{}20261119.py to reproduce this instructor-directed manuscript revision. Figure generation requires Matplotlib; source inspection requires python-docx, pypdf and pypdfium2. The supplied static evidence.json allows the chart script to be used without rerunning model inference. Compile main.tex with Tectonic from the revision folder. The portable source package README gives commands for its self-contained layout.
+
+
+\begin{lstlisting}
+python tools/inspect_collaboration_revision.py
+python tools/build_collaboration_figures.py
+python tools/build_collaboration_thesis.py
+# From the manuscript revision directory:
+tectonic main.tex
+\end{lstlisting}
+
+Do not rerun the historical assignment5 coding generator into the revised application directory without preserving the source. Its deterministic builder writes an earlier facade and can overwrite later refactoring. Reproducible manuscript generation and historical model regeneration are different operations. Neither is implied by opening the final PDF.
+
+
+\FloatBarrier\Needspace{5\baselineskip}\section{Figure Interpretation}
+
+Every new analysis figure is generated from named local records or source-based mappings. No synthetic experimental measurement is introduced. The reference university seal is extracted from the supplied institutional capstone example; application screenshots are retained from local evidence. Formal testing-stage sections, test counts, statement-coverage metrics and test-result figures are excluded from this thesis scope. Source references to Test\allowbreak{}Artifact and artifact\_\allowbreak{}test remain because they are part of the business model.
+
+
+\end{document}

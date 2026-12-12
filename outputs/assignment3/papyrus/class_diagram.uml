@@ -1,0 +1,256 @@
+<?xml version='1.0' encoding='utf-8'?>
+<uml:Model xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmlns:xmi="http://www.omg.org/XMI" xmi:version="2.0" xmi:id="model_class" name="Traceability Management System Classes">
+  <packagedElement xmi:type="uml:Class" xmi:id="class_structuredtimestamp" name="StructuredTimestamp">
+    <ownedAttribute xmi:id="class_structuredtimestamp_attr_0" name="year" type="primitive_integer" />
+    <ownedAttribute xmi:id="class_structuredtimestamp_attr_1" name="month" type="primitive_integer" />
+    <ownedAttribute xmi:id="class_structuredtimestamp_attr_2" name="day" type="primitive_integer" />
+    <ownedAttribute xmi:id="class_structuredtimestamp_attr_3" name="hour" type="primitive_integer" />
+    <ownedAttribute xmi:id="class_structuredtimestamp_attr_4" name="minute" type="primitive_integer" />
+    <ownedOperation xmi:id="class_structuredtimestamp_op_0" name="isValid">
+      <ownedParameter xmi:id="class_structuredtimestamp_op_0_return" name="result" direction="return" type="primitive_boolean" />
+    </ownedOperation>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Class" xmi:id="class_stakeholder" name="Stakeholder">
+    <ownedAttribute xmi:id="class_stakeholder_attr_0" name="stakeholderId" type="primitive_string" />
+    <ownedAttribute xmi:id="class_stakeholder_attr_1" name="name" type="primitive_string" />
+    <ownedAttribute xmi:id="class_stakeholder_attr_2" name="title" type="primitive_string" />
+    <ownedAttribute xmi:id="class_stakeholder_attr_3" name="role" type="primitive_string" />
+    <ownedAttribute xmi:id="class_stakeholder_attr_4" name="affiliation" type="primitive_string" />
+    <ownedAttribute xmi:id="class_stakeholder_attr_5" name="contactId" type="primitive_string" />
+    <ownedOperation xmi:id="class_stakeholder_op_0" name="assignToRequirement">
+      <ownedParameter xmi:id="class_stakeholder_op_0_in_0" name="requirement" direction="in" type="class_requirementartifact" />
+      <ownedParameter xmi:id="class_stakeholder_op_0_return" name="result" direction="return" type="primitive_boolean" />
+    </ownedOperation>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Class" xmi:id="class_artifact" name="Artifact" isAbstract="true">
+    <ownedAttribute xmi:id="class_artifact_attr_0" name="artifactId" type="primitive_string" />
+    <ownedAttribute xmi:id="class_artifact_attr_1" name="name" type="primitive_string" />
+    <ownedAttribute xmi:id="class_artifact_attr_2" name="locationURI" type="primitive_string" />
+    <ownedAttribute xmi:id="class_artifact_attr_3" name="description" type="primitive_string" />
+    <ownedOperation xmi:id="class_artifact_op_0" name="updateDescription">
+      <ownedParameter xmi:id="class_artifact_op_0_in_0" name="newDescription" direction="in" type="primitive_string" />
+      <ownedParameter xmi:id="class_artifact_op_0_return" name="result" direction="return" type="primitive_boolean" />
+    </ownedOperation>
+    <ownedOperation xmi:id="class_artifact_op_1" name="addVersion">
+      <ownedParameter xmi:id="class_artifact_op_1_in_0" name="version" direction="in" type="class_version" />
+      <ownedParameter xmi:id="class_artifact_op_1_return" name="result" direction="return" type="primitive_boolean" />
+    </ownedOperation>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Class" xmi:id="class_version" name="Version">
+    <ownedAttribute xmi:id="class_version_attr_0" name="versionId" type="primitive_string" />
+    <ownedAttribute xmi:id="class_version_attr_1" name="changeComment" type="primitive_string" />
+    <ownedOperation xmi:id="class_version_op_0" name="recordChange">
+      <ownedParameter xmi:id="class_version_op_0_in_0" name="changeComment" direction="in" type="primitive_string" />
+      <ownedParameter xmi:id="class_version_op_0_in_1" name="createdAt" direction="in" type="class_structuredtimestamp" />
+      <ownedParameter xmi:id="class_version_op_0_in_2" name="createdBy" direction="in" type="class_stakeholder" />
+      <ownedParameter xmi:id="class_version_op_0_return" name="result" direction="return" type="primitive_boolean" />
+    </ownedOperation>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Class" xmi:id="class_traceabilitylink" name="TraceabilityLink">
+    <ownedAttribute xmi:id="class_traceabilitylink_attr_0" name="linkId" type="primitive_string" />
+    <ownedAttribute xmi:id="class_traceabilitylink_attr_1" name="kind" type="enum_tracelinkkind" />
+    <ownedAttribute xmi:id="class_traceabilitylink_attr_2" name="status" type="enum_tracestatus" />
+    <ownedOperation xmi:id="class_traceabilitylink_op_0" name="validate">
+      <ownedParameter xmi:id="class_traceabilitylink_op_0_in_0" name="rule" direction="in" type="class_traceabilityrule" />
+      <ownedParameter xmi:id="class_traceabilitylink_op_0_return" name="result" direction="return" type="primitive_boolean" />
+    </ownedOperation>
+    <ownedOperation xmi:id="class_traceabilitylink_op_1" name="updateStatus">
+      <ownedParameter xmi:id="class_traceabilitylink_op_1_in_0" name="newStatus" direction="in" type="enum_tracestatus" />
+    </ownedOperation>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Class" xmi:id="class_traceevidence" name="TraceEvidence">
+    <ownedAttribute xmi:id="class_traceevidence_attr_0" name="evidenceId" type="primitive_string" />
+    <ownedAttribute xmi:id="class_traceevidence_attr_1" name="rationale" type="primitive_string" />
+    <ownedAttribute xmi:id="class_traceevidence_attr_2" name="notes" type="primitive_string" />
+    <ownedOperation xmi:id="class_traceevidence_op_0" name="capture">
+      <ownedParameter xmi:id="class_traceevidence_op_0_in_0" name="link" direction="in" type="class_traceabilitylink" />
+      <ownedParameter xmi:id="class_traceevidence_op_0_in_1" name="rationale" direction="in" type="primitive_string" />
+      <ownedParameter xmi:id="class_traceevidence_op_0_in_2" name="notes" direction="in" type="primitive_string" />
+      <ownedParameter xmi:id="class_traceevidence_op_0_in_3" name="recordedAt" direction="in" type="class_structuredtimestamp" />
+      <ownedParameter xmi:id="class_traceevidence_op_0_in_4" name="createdBy" direction="in" type="class_stakeholder" />
+      <ownedParameter xmi:id="class_traceevidence_op_0_return" name="result" direction="return" type="primitive_boolean" />
+    </ownedOperation>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Class" xmi:id="class_traceabilityrule" name="TraceabilityRule">
+    <ownedAttribute xmi:id="class_traceabilityrule_attr_0" name="ruleId" type="primitive_string" />
+    <ownedAttribute xmi:id="class_traceabilityrule_attr_1" name="permittedLinkKinds" type="enum_tracelinkkind">
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000001" value="*" />
+    </ownedAttribute>
+    <ownedOperation xmi:id="class_traceabilityrule_op_0" name="isLinkValid">
+      <ownedParameter xmi:id="class_traceabilityrule_op_0_in_0" name="source" direction="in" type="class_artifact" />
+      <ownedParameter xmi:id="class_traceabilityrule_op_0_in_1" name="target" direction="in" type="class_artifact" />
+      <ownedParameter xmi:id="class_traceabilityrule_op_0_return" name="result" direction="return" type="primitive_boolean" />
+    </ownedOperation>
+    <ownedOperation xmi:id="class_traceabilityrule_op_1" name="allowsLinkKind">
+      <ownedParameter xmi:id="class_traceabilityrule_op_1_in_0" name="kind" direction="in" type="enum_tracelinkkind" />
+      <ownedParameter xmi:id="class_traceabilityrule_op_1_return" name="result" direction="return" type="primitive_boolean" />
+    </ownedOperation>
+    <ownedOperation xmi:id="class_traceabilityrule_op_2" name="allowsArtifactType">
+      <ownedParameter xmi:id="class_traceabilityrule_op_2_in_0" name="type" direction="in" type="enum_artifacttype" />
+      <ownedParameter xmi:id="class_traceabilityrule_op_2_return" name="result" direction="return" type="primitive_boolean" />
+    </ownedOperation>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Class" xmi:id="class_requirementartifact" name="RequirementArtifact">
+    <ownedAttribute xmi:id="class_requirementartifact_attr_0" name="priority" type="primitive_string" />
+    <generalization xmi:type="uml:Generalization" xmi:id="_codex000000000000000000000002" general="class_artifact" />
+  </packagedElement>
+  <packagedElement xmi:type="uml:Class" xmi:id="class_modelartifact" name="ModelArtifact">
+    <ownedAttribute xmi:id="class_modelartifact_attr_0" name="modelingTool" type="primitive_string" />
+    <generalization xmi:type="uml:Generalization" xmi:id="_codex000000000000000000000003" general="class_artifact" />
+  </packagedElement>
+  <packagedElement xmi:type="uml:Class" xmi:id="class_codeartifact" name="CodeArtifact">
+    <ownedAttribute xmi:id="class_codeartifact_attr_0" name="language" type="primitive_string" />
+    <generalization xmi:type="uml:Generalization" xmi:id="_codex000000000000000000000004" general="class_artifact" />
+  </packagedElement>
+  <packagedElement xmi:type="uml:Class" xmi:id="class_testartifact" name="TestArtifact">
+    <ownedAttribute xmi:id="class_testartifact_attr_0" name="testType" type="primitive_string" />
+    <generalization xmi:type="uml:Generalization" xmi:id="_codex000000000000000000000005" general="class_artifact" />
+  </packagedElement>
+  <packagedElement xmi:type="uml:Class" xmi:id="class_hardwareartifact" name="HardwareArtifact">
+    <ownedAttribute xmi:id="class_hardwareartifact_attr_0" name="name" type="primitive_string" />
+    <ownedAttribute xmi:id="class_hardwareartifact_attr_1" name="partNumber" type="primitive_string" />
+    <generalization xmi:type="uml:Generalization" xmi:id="_codex000000000000000000000006" general="class_artifact" />
+  </packagedElement>
+  <packagedElement xmi:type="uml:Class" xmi:id="class_documentartifact" name="DocumentArtifact">
+    <ownedAttribute xmi:id="class_documentartifact_attr_0" name="fileFormat" type="primitive_string" />
+    <generalization xmi:type="uml:Generalization" xmi:id="_codex000000000000000000000007" general="class_artifact" />
+  </packagedElement>
+  <packagedElement xmi:type="uml:Enumeration" xmi:id="enum_artifacttype" name="ArtifactType">
+    <ownedLiteral xmi:id="enum_artifacttype_0" name="REQUIREMENT_SPEC" />
+    <ownedLiteral xmi:id="enum_artifacttype_1" name="ARCHITECTURE_MODEL" />
+    <ownedLiteral xmi:id="enum_artifacttype_2" name="SOURCE_CODE" />
+    <ownedLiteral xmi:id="enum_artifacttype_3" name="TEST_CASE" />
+    <ownedLiteral xmi:id="enum_artifacttype_4" name="HARDWARE_SPEC" />
+    <ownedLiteral xmi:id="enum_artifacttype_5" name="SIMULATION_OUTPUT" />
+    <ownedLiteral xmi:id="enum_artifacttype_6" name="DOCUMENT" />
+    <ownedLiteral xmi:id="enum_artifacttype_7" name="INTERFACE_DEFINITION" />
+  </packagedElement>
+  <packagedElement xmi:type="uml:Enumeration" xmi:id="enum_tracelinkkind" name="TraceLinkKind">
+    <ownedLiteral xmi:id="enum_tracelinkkind_0" name="SATISFIES" />
+    <ownedLiteral xmi:id="enum_tracelinkkind_1" name="IMPLEMENTS" />
+    <ownedLiteral xmi:id="enum_tracelinkkind_2" name="VERIFIES" />
+    <ownedLiteral xmi:id="enum_tracelinkkind_3" name="DERIVES_FROM" />
+    <ownedLiteral xmi:id="enum_tracelinkkind_4" name="REFINES" />
+    <ownedLiteral xmi:id="enum_tracelinkkind_5" name="CONFLICTS_WITH" />
+    <ownedLiteral xmi:id="enum_tracelinkkind_6" name="DEPENDS_ON" />
+  </packagedElement>
+  <packagedElement xmi:type="uml:Enumeration" xmi:id="enum_tracestatus" name="TraceStatus">
+    <ownedLiteral xmi:id="enum_tracestatus_0" name="PROPOSED" />
+    <ownedLiteral xmi:id="enum_tracestatus_1" name="VALID" />
+    <ownedLiteral xmi:id="enum_tracestatus_2" name="BROKEN" />
+    <ownedLiteral xmi:id="enum_tracestatus_3" name="OBSOLETE" />
+  </packagedElement>
+  <packagedElement xmi:type="uml:PrimitiveType" xmi:id="primitive_string" name="String" />
+  <packagedElement xmi:type="uml:PrimitiveType" xmi:id="primitive_integer" name="Integer" />
+  <packagedElement xmi:type="uml:PrimitiveType" xmi:id="primitive_boolean" name="Boolean" />
+  <packagedElement xmi:type="uml:Association" xmi:id="rel_artifact_versions" name="versions" memberEnd="_codex000000000000000000000008 _codex000000000000000000000009">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000008" name="artifact" type="class_artifact" association="rel_artifact_versions">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000010" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000011" value="1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000009" name="versions" type="class_version" association="rel_artifact_versions">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000012" value="0" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000013" value="-1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="rel_version_created_at" name="created at" memberEnd="_codex000000000000000000000014 _codex000000000000000000000015">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000014" name="versions" type="class_version" association="rel_version_created_at">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000016" value="0" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000017" value="-1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000015" name="createdAt" type="class_structuredtimestamp" association="rel_version_created_at">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000018" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000019" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="rel_version_created_by" name="created by" memberEnd="_codex000000000000000000000020 _codex000000000000000000000021">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000020" name="versions" type="class_version" association="rel_version_created_by">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000022" value="0" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000023" value="-1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000021" name="createdBy" type="class_stakeholder" association="rel_version_created_by">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000024" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000025" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="rel_artifact_type" name="is of type" memberEnd="_codex000000000000000000000026 _codex000000000000000000000027">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000026" name="artifacts" type="class_artifact" association="rel_artifact_type">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000028" value="0" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000029" value="-1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000027" name="artifactType" type="enum_artifacttype" association="rel_artifact_type">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000030" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000031" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="rel_requirement_stakeholders" name="involves stakeholders" memberEnd="_codex000000000000000000000032 _codex000000000000000000000033">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000032" name="requirements" type="class_requirementartifact" association="rel_requirement_stakeholders">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000034" value="0" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000035" value="-1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000033" name="stakeholders" type="class_stakeholder" association="rel_requirement_stakeholders">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000036" value="0" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000037" value="-1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="rel_link_source_artifact" name="source" memberEnd="_codex000000000000000000000038 _codex000000000000000000000039">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000038" name="source" type="class_artifact" association="rel_link_source_artifact">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000040" value="0" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000041" value="-1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000039" name="sourceLinks" type="class_traceabilitylink" association="rel_link_source_artifact">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000042" value="0" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000043" value="-1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="rel_link_target_artifact" name="target" memberEnd="_codex000000000000000000000044 _codex000000000000000000000045">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000044" name="target" type="class_artifact" association="rel_link_target_artifact">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000046" value="0" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000047" value="-1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000045" name="targetLinks" type="class_traceabilitylink" association="rel_link_target_artifact">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000048" value="0" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000049" value="-1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="rel_link_evidence" name="evidence" memberEnd="_codex000000000000000000000050 _codex000000000000000000000051">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000050" name="links" type="class_traceabilitylink" association="rel_link_evidence">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000052" value="0" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000053" value="-1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000051" name="evidence" type="class_traceevidence" association="rel_link_evidence">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000054" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000055" value="-1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="rel_evidence_recorded_at" name="recorded at" memberEnd="_codex000000000000000000000056 _codex000000000000000000000057">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000056" name="evidence" type="class_traceevidence" association="rel_evidence_recorded_at">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000058" value="0" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000059" value="-1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000057" name="recordedAt" type="class_structuredtimestamp" association="rel_evidence_recorded_at">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000060" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000061" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="rel_evidence_created_by" name="created by" memberEnd="_codex000000000000000000000062 _codex000000000000000000000063">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000062" name="evidence" type="class_traceevidence" association="rel_evidence_created_by">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000064" value="0" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000065" value="-1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000063" name="createdBy" type="class_stakeholder" association="rel_evidence_created_by">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000066" value="1" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000067" value="1" />
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="rel_rule_artifact_types" name="allowed artifact types" memberEnd="_codex000000000000000000000068 _codex000000000000000000000069">
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000068" name="rules" type="class_traceabilityrule" association="rel_rule_artifact_types">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000070" value="0" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000071" value="-1" />
+    </ownedEnd>
+    <ownedEnd xmi:type="uml:Property" xmi:id="_codex000000000000000000000069" name="allowedTypes" type="enum_artifacttype" association="rel_rule_artifact_types">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_codex000000000000000000000072" value="0" />
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_codex000000000000000000000073" value="-1" />
+    </ownedEnd>
+  </packagedElement>
+</uml:Model>

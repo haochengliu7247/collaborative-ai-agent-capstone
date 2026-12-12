@@ -1,0 +1,856 @@
+{
+  "source_file": "inputs\\instructor_source.md",
+  "requirements_file": "outputs\\02_requirements_optimized.md",
+  "requirements_markdown": "# Traceability Management System Optimized Requirements\n\n## 1. System Purpose\n\nThe system shall manage traceability for safety-critical system artifacts by storing artifact metadata and versions, creating and validating trace links, recording evidence and stakeholders, enforcing traceability rules, and providing reporting and graphical visualization outputs.\n\n## 2. System Boundary\n\nThe system includes artifact classification, artifact subtype records, version history, trace-link records and validation, evidence, stakeholder associations, traceability rules, database retrieval, reports, and graphical visualization. Authentication and authorization, cloud deployment, external integrations beyond artifact location URIs, and numerical performance or availability targets are outside the supplied source. The source mentions ontology/RDF import and website input/output, but does not define their field mappings or acceptance behavior.\n\n## 3. Actors and System Components\n\nThe supported human actor is the **Systems Engineer**, who supplies and maintains artifact, version, trace-link, evidence, and stakeholder information. The **Traceability Management System (TMS)** stores and validates the information. **Graphic Visualization** and **Reporting System** are TMS-controlled system components/outputs, not human actors.\n\n## 4. Input-Process-Output Function Analysis\n\n| Function | Input | Process | Output | Requirement |\n|---|---|---|---|---|\n| F-01 Artifact record | Artifact ID, name, URI, description, type | Store base artifact and type reference | Artifact record | FR-01 |\n| F-02 Version record | Version fields, timestamp, creator | Store version with artifact, timestamp, and stakeholder references | Version history | FR-02 |\n| F-03 Trace link | Source/target IDs, link kind, status | Validate references and store the link | Trace-link record | FR-03 |\n| F-04 Link validation | Source and target artifacts | Call `isLinkValid` against permitted rule relationships | Boolean validity result | FR-04 |\n| F-05 Evidence | Link ID, rationale, notes, timestamp, creator | Store evidence and its references | Evidence record | FR-05 |\n| F-06 Stakeholder assignment | Requirement artifact ID and stakeholder ID | Store junction relationship | Requirement-stakeholder association | FR-06 |\n| F-07 Rule definition | Rule ID, allowed kinds and artifact types | Store rule and both junction sets | Rule definition | FR-07 |\n| F-08 Type retrieval | Artifact type ID | Filter artifact records | Artifacts of the requested type | FR-08 |\n| F-09 Description update | Artifact ID and new description | Update the base artifact record | Updated artifact | FR-09 |\n| F-10 Report | Artifact, link, and evidence data | Aggregate traceability data | Traceability report | FR-10 |\n| F-11 Visualization | Artifact and link relationships | Render a graphical trace view | Graphical view | FR-11 |\n| F-12 Stakeholder record | Stakeholder identity and profile fields | Store stakeholder record | Stakeholder record | FR-12 |\n| F-13 Subtype record | Subtype-specific attributes | Store the matching subtype row | Typed artifact details | FR-13 |\n\n## 5. Optimized Functional Requirements\n\n| Requirement ID | Requirement Statement | Source Basis | Status |\n|---|---|---|---|\n| FR-01 | The system shall store an artifact record containing `artifact_id`, `name`, `location_uri`, `description`, and `artifact_type_id`. | UML `Artifact`; `artifact` | ACTIVE |\n| FR-02 | The system shall store an artifact version containing `version_id`, `artifact_id`, `change_comment`, `ts_created_at`, and `created_by_stakeholder_id`. | UML `Version`, `StructuredTimestamp`, `Stakeholder`; `artifact_version` | ACTIVE |\n| FR-03 | The system shall store a trace link containing `link_id`, `source_artifact_id`, `target_artifact_id`, `link_kind_id`, and `trace_status_id`. | UML `TraceabilityLink`; `traceability_link` | ACTIVE |\n| FR-04 | For a proposed source and target artifact pair, the system shall call `TraceabilityRule.isLinkValid(source: Artifact, target: Artifact)` and return its Boolean validity result using the applicable permitted link kinds and artifact types. | UML `TraceabilityRule.isLinkValid`; rule junctions | ACTIVE |\n| FR-05 | The system shall store trace evidence containing `evidence_id`, `trace_link_id`, `rationale`, `notes`, `ts_recorded_at`, and `created_by_stakeholder_id`. | UML `TraceEvidence`, `StructuredTimestamp`, `Stakeholder`; `trace_evidence` | ACTIVE |\n| FR-06 | The system shall store each RequirementArtifact–Stakeholder association in `req_stakeholder_junction` using `req_artifact_id` and `stakeholder_id`. | UML association; `req_stakeholder_junction` | ACTIVE |\n| FR-07 | The system shall store each traceability rule in `traceability_rule` and store its permitted link kinds and allowed artifact types in the two rule junction tables. | UML `TraceabilityRule`; `traceability_rule`, `rule_allowed_link_kind_junction`, `trace_rule_artifacttype_junction` | ACTIVE |\n| FR-08 | The system shall retrieve artifacts filtered by `artifact_type_id`. | UML Artifact–ArtifactType association; `artifact`, `artifact_type` | ACTIVE |\n| FR-09 | The system shall update the `description` field of the artifact identified by `artifact_id`. | UML `Artifact.description`; `artifact` | ACTIVE |\n| FR-10 | The system shall generate traceability reports from artifact identifiers/names, source and target links, link kind and status, and associated evidence rationale and notes. Exact report formats require stakeholder validation. | Framework Reporting System; artifact, link, and evidence tables | REQUIRES STAKEHOLDER VALIDATION |\n| FR-11 | The system shall provide a graphical visualization of artifacts and trace links, including source/target relationships and link information. Exact interaction and layout require stakeholder validation. | Framework Graphic Visualization and component interaction graphic | REQUIRES STAKEHOLDER VALIDATION |\n| FR-12 | The system shall store stakeholder records containing `stakeholder_id`, `name`, `title`, `role`, `affiliation`, and `contact_id`. | UML `Stakeholder`; `stakeholder` | ACTIVE |\n| FR-13 | The system shall store subtype-specific records for `RequirementArtifact.priority`, `ModelArtifact.modelingTool`, `CodeArtifact.language`, `TestArtifact.testType`, `HardwareArtifact.name` and `partNumber`, and `DocumentArtifact.fileFormat`. | Six UML subtype classes; six subtype tables | ACTIVE |\n\n## 6. Optimized Data / Integrity Requirements\n\n| Requirement ID | Requirement Statement | Source Basis | Status |\n|---|---|---|---|\n| DIR-01 | Each artifact shall have a unique `artifact_id` primary key. | `artifact.artifact_id` primary key | ACTIVE |\n| DIR-02 | Each stakeholder shall have a unique `stakeholder_id` primary key. | `stakeholder.stakeholder_id` primary key | ACTIVE |\n| DIR-03 | Each trace link shall have a unique `link_id` primary key. | `traceability_link.link_id` primary key | ACTIVE |\n| DIR-04 | `artifact_type.type_name` shall be non-null and unique. | `artifact_type.type_name` constraints | ACTIVE |\n| DIR-05 | `trace_link_kind.kind_name` shall be non-null and unique. | `trace_link_kind.kind_name` constraints | ACTIVE |\n| DIR-06 | Each `artifact_version` row shall reference an existing `artifact.artifact_id`, `structured_timestamp.ts_id` through `ts_created_at`, and `stakeholder.stakeholder_id` through `created_by_stakeholder_id`. | `artifact_version` foreign keys | ACTIVE |\n| DIR-07 | Each `trace_evidence` row shall reference an existing `traceability_link.link_id` through `trace_link_id`, `structured_timestamp.ts_id` through `ts_recorded_at`, and `stakeholder.stakeholder_id` through `created_by_stakeholder_id`. | `trace_evidence` foreign keys | ACTIVE |\n| DIR-08 | Rule junction rows shall reference valid `rule_id`, `link_kind_id`, and `artifact_type_id` values and enforce their declared composite keys. | Rule junction table keys and foreign keys | ACTIVE |\n| DIR-09 | Each of `artifact_requirement`, `artifact_model`, `artifact_code`, `artifact_test`, `artifact_hardware`, and `artifact_document` shall use `artifact_id` as a primary key and foreign key to `artifact.artifact_id`. | Six subtype table definitions | ACTIVE |\n| DIR-10 | A `structured_timestamp` record shall contain `year`, `month`, `day`, `hour`, and `minute`; the source specifies year as four-digit, month 1–12, day 1–31, hour 0–23, and minute 0–59. | UML `StructuredTimestamp`; `structured_timestamp` | ACTIVE |\n\n## 7. Optimized Non-Functional Requirements\n\n| Requirement ID | Requirement Statement | Source Basis | Status |\n|---|---|---|---|\n| NFR-01 | The system shall preserve the declared primary-key, unique, not-null, and foreign-key integrity constraints across the traceability schema. | Relational schema constraints | ACTIVE |\n| NFR-02 | Artifact version creation shall be atomic with its required timestamp and creator references; the transaction boundary and failure behavior require stakeholder validation. | Version associations and `artifact_version` | REQUIRES STAKEHOLDER VALIDATION |\n| NFR-03 | Concurrent stakeholder operations shall preserve committed records and schema constraints; concurrency level and acceptance thresholds require stakeholder validation. | Database consistency is derived; no target is specified | REQUIRES STAKEHOLDER VALIDATION |\n| NFR-04 | The system shall preserve the audit information represented by artifact versions and trace evidence, including change comments, rationale, notes, timestamps, and responsible stakeholder IDs. | `artifact_version` and `trace_evidence` | ACTIVE |\n\n## 8. Assumptions and Validation Items\n\n- The source-defined enumeration values are loaded into their catalog tables before dependent records are created.\n- The complete decision algorithm and invalid-link behavior for `isLinkValid` are not specified and require stakeholder confirmation.\n- Report formats, visualization interactions, and acceptance criteria are not specified and require stakeholder confirmation.\n- NFR-02 and NFR-03 are derived transaction/concurrency requirements; their boundaries, isolation expectations, and tests require stakeholder confirmation.\n- Ontology/RDF import and website input/output are retained as scope questions until field mappings and error behavior are supplied.\n\n## 9. Ambiguities / Model Issues\n\n- `HardwareArtifact.name` is shown in addition to inherited `Artifact.name`; the precedence and storage meaning are unclear.\n- The UML source shows the source and target `Artifact`-`TraceabilityLink` ends as many-to-many, while `traceability_link` stores one `source_artifact_id` and one `target_artifact_id` per row. Confirm the intended multiplicities before implementation.\n- The `INTERFACE_DEFINITION` enum value has no matching subtype class/table in the supplied model.\n- The source does not define whether source and target artifact types are constrained differently for each link kind.\n- `StructuredTimestamp` has minute precision but no timezone or second-level semantics.\n- Reporting and visualization are named components without detailed formats, interaction behavior, or acceptance tests.\n\n## 10. Requirements Traceability Matrix\n\n| Requirement ID | Requirement Summary | UML Source | Database Source | Status |\n|---|---|---|---|---|\n| FR-01 | Store base artifact metadata | `Artifact` | `artifact` | ACTIVE |\n| FR-02 | Store artifact version with timestamp and creator | `Version`, `StructuredTimestamp`, `Stakeholder` | `artifact_version`, `structured_timestamp`, `stakeholder` | ACTIVE |\n| FR-03 | Store source-to-target trace link | `TraceabilityLink` | `traceability_link` | ACTIVE |\n| FR-04 | Return Boolean validation for proposed link | `TraceabilityRule.isLinkValid` | rule junction tables | ACTIVE |\n| FR-05 | Store trace evidence | `TraceEvidence`, `StructuredTimestamp`, `Stakeholder` | `trace_evidence` | ACTIVE |\n| FR-06 | Associate requirement and stakeholder | RequirementArtifact–Stakeholder association | `req_stakeholder_junction` | ACTIVE |\n| FR-07 | Store traceability rule relationships | `TraceabilityRule` | `traceability_rule` and rule junctions | ACTIVE |\n| FR-08 | Filter artifacts by type | Artifact–ArtifactType association | `artifact`, `artifact_type` | ACTIVE |\n| FR-09 | Update artifact description | `Artifact.description` | `artifact` | ACTIVE |\n| FR-10 | Generate traceability reports | Reporting System | artifact/link/evidence tables | REQUIRES STAKEHOLDER VALIDATION |\n| FR-11 | Visualize artifacts and links | Graphic Visualization | N/A | REQUIRES STAKEHOLDER VALIDATION |\n| FR-12 | Store stakeholder profile | `Stakeholder` | `stakeholder` | ACTIVE |\n| FR-13 | Store six artifact subtype groups | Six subtype classes | Six subtype tables | ACTIVE |\n| DIR-01 | Unique artifact IDs | `Artifact` | `artifact` primary key | ACTIVE |\n| DIR-02 | Unique stakeholder IDs | `Stakeholder` | `stakeholder` primary key | ACTIVE |\n| DIR-03 | Unique trace-link IDs | `TraceabilityLink` | `traceability_link` primary key | ACTIVE |\n| DIR-04 | Unique artifact types | `ArtifactType` | `artifact_type` unique/not-null | ACTIVE |\n| DIR-05 | Unique link kinds | `TraceLinkKind` | `trace_link_kind` unique/not-null | ACTIVE |\n| DIR-06 | Valid version references | Version associations | `artifact_version` foreign keys | ACTIVE |\n| DIR-07 | Valid evidence references | TraceEvidence associations | `trace_evidence` foreign keys | ACTIVE |\n| DIR-08 | Valid rule junction references | `TraceabilityRule` | rule junction keys/foreign keys | ACTIVE |\n| DIR-09 | Valid subtype table keys | Six subtype classes | six subtype tables | ACTIVE |\n| DIR-10 | Structured timestamp fields and ranges | `StructuredTimestamp` | `structured_timestamp` | ACTIVE |\n| NFR-01 | Preserve schema integrity | Database model | All declared constraints | ACTIVE |\n| NFR-02 | Atomic version creation | Version associations | `artifact_version` | REQUIRES STAKEHOLDER VALIDATION |\n| NFR-03 | Preserve consistency during concurrent operations | Derived from database consistency needs | Database transaction behavior | REQUIRES STAKEHOLDER VALIDATION |\n| NFR-04 | Preserve version and evidence audit information | Version and TraceEvidence | `artifact_version`, `trace_evidence` | ACTIVE |\n\n## 11. ChatGPT Review\n\nThe optimized requirements were reviewed for coverage, source traceability, internal consistency, and readiness for validation. The review found 27 unique requirement IDs: 13 functional requirements, 10 data / integrity requirements, and 4 non-functional requirements. The active requirements are sufficiently specific for continued design work; four requirements remain explicitly dependent on stakeholder decisions.\n\n| Review Area | ChatGPT Review | Result |\n|---|---|---|\n| Coverage and traceability | All 27 requirement IDs appear in the requirements traceability matrix and each row includes a UML or database source basis. | PASS |\n| Internal consistency | Requirement IDs are unique, the status labels are used consistently, and the statements align with the listed model and schema sources. | PASS |\n| Testability | FR-01–FR-09, FR-12–FR-13, DIR-01–DIR-10, NFR-01, and NFR-04 are concrete enough to guide implementation checks. FR-10, FR-11, NFR-02, and NFR-03 still need acceptance details. | NEEDS VALIDATION |\n| Open model issues | The duplicate hardware name field, the unmatched `INTERFACE_DEFINITION` value, link-type constraints, and timestamp semantics remain unresolved as documented. | NEEDS DECISION |\n| Review recommendation | Proceed with the active requirements. Obtain stakeholder decisions and acceptance criteria for the validation items before baselining the complete specification. | RECOMMENDED |\n\n## 12. Supplemental UML Operations for Detailed Modelling\n\nThe supplied instructor model defines `TraceabilityRule.isLinkValid(source: Artifact, target: Artifact): Boolean`. The operations below are supplemental design-level proposals derived from the existing FR/DIR requirements so that the detailed class diagram shows the behavior associated with its attributes and relationships. They are not presented as operations explicitly listed in the instructor source; final API details remain subject to implementation and stakeholder review.\n\n| Class | UML Operation | Requirement mapping | Basis |\n|---|---|---|---|\n| Artifact | `updateDescription(newDescription: String): Boolean` | FR-09 | Update the artifact description |\n| Artifact | `addVersion(version: Version): Boolean` | FR-02 | Associate a new version with its artifact |\n| Version | `recordChange(changeComment: String, createdAt: StructuredTimestamp, createdBy: Stakeholder): Boolean` | FR-02 | Record version metadata and its timestamp and creator references |\n| TraceabilityLink | `validate(rule: TraceabilityRule): Boolean` | FR-04 | Delegate link validation to the applicable rule |\n| TraceabilityLink | `updateStatus(newStatus: TraceStatus): void` | FR-03 | Update the trace-link status |\n| TraceEvidence | `capture(link: TraceabilityLink, rationale: String, notes: String, recordedAt: StructuredTimestamp, createdBy: Stakeholder): Boolean` | FR-05 | Record evidence and its required references |\n| Stakeholder | `assignToRequirement(requirement: RequirementArtifact): Boolean` | FR-06 | Create the requirement–stakeholder association |\n| StructuredTimestamp | `isValid(): Boolean` | DIR-10 | Check the declared field ranges |\n| TraceabilityRule | `allowsLinkKind(kind: TraceLinkKind): Boolean` | FR-07 | Check whether a link kind is permitted |\n| TraceabilityRule | `allowsArtifactType(type: ArtifactType): Boolean` | FR-07 | Check whether an artifact type is permitted |\n",
+  "requirement_ids": [
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-09",
+    "FR-10",
+    "FR-11",
+    "FR-12",
+    "FR-13",
+    "DIR-01",
+    "DIR-02",
+    "DIR-03",
+    "DIR-04",
+    "DIR-05",
+    "DIR-06",
+    "DIR-07",
+    "DIR-08",
+    "DIR-09",
+    "DIR-10",
+    "NFR-01",
+    "NFR-02",
+    "NFR-03",
+    "NFR-04"
+  ],
+  "candidate_classes": [
+    {
+      "name": "StructuredTimestamp",
+      "kind": "Value object",
+      "parent": null,
+      "attributes": [
+        {
+          "name": "year",
+          "type": "Integer",
+          "note": "4-digit, e.g. 2026"
+        },
+        {
+          "name": "month",
+          "type": "Integer",
+          "note": "1-12"
+        },
+        {
+          "name": "day",
+          "type": "Integer",
+          "note": "1-31"
+        },
+        {
+          "name": "hour",
+          "type": "Integer",
+          "note": "0-23 (24-h format)"
+        },
+        {
+          "name": "minute",
+          "type": "Integer",
+          "note": "0-59"
+        }
+      ],
+      "operations": [
+        {
+          "name": "isValid",
+          "type": "(): Boolean",
+          "note": "supplemental design proposal; DIR-10; Check the declared field ranges"
+        }
+      ]
+    },
+    {
+      "name": "Stakeholder",
+      "kind": "Class",
+      "parent": null,
+      "attributes": [
+        {
+          "name": "stakeholderId",
+          "type": "String",
+          "note": "unique identifier"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "note": "full person name"
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "note": "job title"
+        },
+        {
+          "name": "role",
+          "type": "String",
+          "note": "e.g. \"Requirements Engineer\", \"Tester\""
+        },
+        {
+          "name": "affiliation",
+          "type": "String",
+          "note": "company / department"
+        },
+        {
+          "name": "contactId",
+          "type": "String",
+          "note": "email / user-account ID"
+        }
+      ],
+      "operations": [
+        {
+          "name": "assignToRequirement",
+          "type": "(requirement: RequirementArtifact): Boolean",
+          "note": "supplemental design proposal; FR-06; Create the requirement–stakeholder association"
+        }
+      ]
+    },
+    {
+      "name": "Artifact",
+      "kind": "Class",
+      "parent": null,
+      "attributes": [
+        {
+          "name": "artifactId",
+          "type": "String",
+          "note": "global unique ID"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "note": "artifact display name"
+        },
+        {
+          "name": "locationURI",
+          "type": "String",
+          "note": "external tool/file URI"
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "note": "short description"
+        }
+      ],
+      "operations": [
+        {
+          "name": "updateDescription",
+          "type": "(newDescription: String): Boolean",
+          "note": "supplemental design proposal; FR-09; Update the artifact description"
+        },
+        {
+          "name": "addVersion",
+          "type": "(version: Version): Boolean",
+          "note": "supplemental design proposal; FR-02; Associate a new version with its artifact"
+        }
+      ]
+    },
+    {
+      "name": "Version",
+      "kind": "Class",
+      "parent": null,
+      "attributes": [
+        {
+          "name": "versionId",
+          "type": "String",
+          "note": "revision identifier"
+        },
+        {
+          "name": "changeComment",
+          "type": "String",
+          "note": "what changed in this revision"
+        }
+      ],
+      "operations": [
+        {
+          "name": "recordChange",
+          "type": "(changeComment: String, createdAt: StructuredTimestamp, createdBy: Stakeholder): Boolean",
+          "note": "supplemental design proposal; FR-02; Record version metadata and its timestamp and creator references"
+        }
+      ]
+    },
+    {
+      "name": "TraceabilityLink",
+      "kind": "Class",
+      "parent": null,
+      "attributes": [
+        {
+          "name": "linkId",
+          "type": "String",
+          "note": "unique trace link ID"
+        },
+        {
+          "name": "kind",
+          "type": "TraceLinkKind",
+          "note": "enumeration"
+        },
+        {
+          "name": "status",
+          "type": "TraceStatus",
+          "note": "enumeration"
+        }
+      ],
+      "operations": [
+        {
+          "name": "validate",
+          "type": "(rule: TraceabilityRule): Boolean",
+          "note": "supplemental design proposal; FR-04; Delegate link validation to the applicable rule"
+        },
+        {
+          "name": "updateStatus",
+          "type": "(newStatus: TraceStatus): void",
+          "note": "supplemental design proposal; FR-03; Update the trace-link status"
+        }
+      ]
+    },
+    {
+      "name": "TraceEvidence",
+      "kind": "Class",
+      "parent": null,
+      "attributes": [
+        {
+          "name": "evidenceId",
+          "type": "String",
+          "note": "evidence record ID"
+        },
+        {
+          "name": "rationale",
+          "type": "String",
+          "note": "justification for trace existence"
+        },
+        {
+          "name": "notes",
+          "type": "String",
+          "note": "free-form additional comments"
+        }
+      ],
+      "operations": [
+        {
+          "name": "capture",
+          "type": "(link: TraceabilityLink, rationale: String, notes: String, recordedAt: StructuredTimestamp, createdBy: Stakeholder): Boolean",
+          "note": "supplemental design proposal; FR-05; Record evidence and its required references"
+        }
+      ]
+    },
+    {
+      "name": "TraceabilityRule",
+      "kind": "Class",
+      "parent": null,
+      "attributes": [
+        {
+          "name": "ruleId",
+          "type": "String",
+          "note": "rule unique identifier"
+        },
+        {
+          "name": "permittedLinkKinds",
+          "type": "TraceLinkKind[]",
+          "note": "array of enum values"
+        }
+      ],
+      "operations": [
+        {
+          "name": "isLinkValid",
+          "type": "`(source: Artifact, target: Artifact) : Boolean`",
+          "note": "operation"
+        },
+        {
+          "name": "allowsLinkKind",
+          "type": "(kind: TraceLinkKind): Boolean",
+          "note": "supplemental design proposal; FR-07; Check whether a link kind is permitted"
+        },
+        {
+          "name": "allowsArtifactType",
+          "type": "(type: ArtifactType): Boolean",
+          "note": "supplemental design proposal; FR-07; Check whether an artifact type is permitted"
+        }
+      ]
+    },
+    {
+      "name": "RequirementArtifact",
+      "kind": "Class",
+      "parent": "Artifact",
+      "attributes": [
+        {
+          "name": "priority",
+          "type": "String",
+          "note": "e.g. High / Medium / Low"
+        }
+      ],
+      "operations": []
+    },
+    {
+      "name": "ModelArtifact",
+      "kind": "Class",
+      "parent": "Artifact",
+      "attributes": [
+        {
+          "name": "modelingTool",
+          "type": "String",
+          "note": "tool name, e.g. Papyrus"
+        }
+      ],
+      "operations": []
+    },
+    {
+      "name": "CodeArtifact",
+      "kind": "Class",
+      "parent": "Artifact",
+      "attributes": [
+        {
+          "name": "language",
+          "type": "String",
+          "note": "programming language"
+        }
+      ],
+      "operations": []
+    },
+    {
+      "name": "TestArtifact",
+      "kind": "Class",
+      "parent": "Artifact",
+      "attributes": [
+        {
+          "name": "testType",
+          "type": "String",
+          "note": "unit, integration, system"
+        }
+      ],
+      "operations": []
+    },
+    {
+      "name": "HardwareArtifact",
+      "kind": "Class",
+      "parent": "Artifact",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "String",
+          "note": "Shown explicitly in the class source/summary in addition to inherited `Artifact.name`."
+        },
+        {
+          "name": "partNumber",
+          "type": "String",
+          "note": "hardware component identifier"
+        }
+      ],
+      "operations": []
+    },
+    {
+      "name": "DocumentArtifact",
+      "kind": "Class",
+      "parent": "Artifact",
+      "attributes": [
+        {
+          "name": "fileFormat",
+          "type": "String",
+          "note": "PDF, DOCX, MD"
+        }
+      ],
+      "operations": []
+    }
+  ],
+  "enumerations": {
+    "ArtifactType": [
+      "REQUIREMENT_SPEC",
+      "ARCHITECTURE_MODEL",
+      "SOURCE_CODE",
+      "TEST_CASE",
+      "HARDWARE_SPEC",
+      "SIMULATION_OUTPUT",
+      "DOCUMENT",
+      "INTERFACE_DEFINITION"
+    ],
+    "TraceLinkKind": [
+      "SATISFIES",
+      "IMPLEMENTS",
+      "VERIFIES",
+      "DERIVES_FROM",
+      "REFINES",
+      "CONFLICTS_WITH",
+      "DEPENDS_ON"
+    ],
+    "TraceStatus": [
+      "PROPOSED",
+      "VALID",
+      "BROKEN",
+      "OBSOLETE"
+    ]
+  },
+  "associations": [
+    "Artifact \"1\" -- \"*\" Version : has >>",
+    "Version \"*\" -- \"1\" StructuredTimestamp : createdAt >>",
+    "Version \"*\" -- \"1\" Stakeholder : createdBy >>",
+    "Artifact \"*\" -- \"1\" ArtifactType : isOfType",
+    "RequirementArtifact \"*\" -- \"*\" Stakeholder : involvesStakeholder >>",
+    "Artifact \"source\" \"*\" -- \"*\" TraceabilityLink",
+    "Artifact \"target\" \"*\" -- \"*\" TraceabilityLink",
+    "TraceabilityLink \"1\" -- \"*\" TraceEvidence : supports >>",
+    "TraceEvidence \"*\" -- \"1\" StructuredTimestamp : recordedAt >>",
+    "TraceEvidence \"*\" -- \"1\" Stakeholder : createdBy >>",
+    "TraceabilityRule \"*\" -- \"*\" ArtifactType"
+  ],
+  "table_definitions": [
+    {
+      "name": "artifact_type",
+      "columns": [
+        {
+          "name": "artifact_type_id",
+          "type": "INT",
+          "constraints": "PRIMARY KEY, AUTO_INCREMENT",
+          "description": "Surrogate unique identifier"
+        },
+        {
+          "name": "type_name",
+          "type": "VARCHAR(50)",
+          "constraints": "NOT NULL, UNIQUE",
+          "description": "REQUIREMENT_SPEC, ARCHITECTURE_MODEL, SOURCE_CODE, TEST_CASE, HARDWARE_SPEC, SIMULATION_OUTPUT, DOCUMENT, INTERFACE_DEFINITION"
+        }
+      ]
+    },
+    {
+      "name": "trace_link_kind",
+      "columns": [
+        {
+          "name": "link_kind_id",
+          "type": "INT",
+          "constraints": "PRIMARY KEY, AUTO_INCREMENT",
+          "description": "Surrogate unique identifier"
+        },
+        {
+          "name": "kind_name",
+          "type": "VARCHAR(30)",
+          "constraints": "NOT NULL, UNIQUE",
+          "description": "SATISFIES, IMPLEMENTS, VERIFIES, DERIVES_FROM, REFINES, CONFLICTS_WITH, DEPENDS_ON"
+        }
+      ]
+    },
+    {
+      "name": "trace_status",
+      "columns": [
+        {
+          "name": "trace_status_id",
+          "type": "INT",
+          "constraints": "PRIMARY KEY, AUTO_INCREMENT",
+          "description": "Surrogate unique identifier"
+        },
+        {
+          "name": "status_name",
+          "type": "VARCHAR(20)",
+          "constraints": "NOT NULL, UNIQUE",
+          "description": "PROPOSED, VALID, BROKEN, OBSOLETE"
+        }
+      ]
+    },
+    {
+      "name": "stakeholder",
+      "columns": [
+        {
+          "name": "stakeholder_id",
+          "type": "VARCHAR(64)",
+          "constraints": "PRIMARY KEY",
+          "description": "Maps UML stakeholderId"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(100)",
+          "constraints": "NOT NULL",
+          "description": "Person full name"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(100)",
+          "constraints": "NULLABLE",
+          "description": "Job title"
+        },
+        {
+          "name": "role",
+          "type": "VARCHAR(80)",
+          "constraints": "NULLABLE",
+          "description": "Project role, e.g. Requirements Engineer, Tester"
+        },
+        {
+          "name": "affiliation",
+          "type": "VARCHAR(120)",
+          "constraints": "NULLABLE",
+          "description": "Company or department"
+        },
+        {
+          "name": "contact_id",
+          "type": "VARCHAR(100)",
+          "constraints": "UNIQUE, NULLABLE",
+          "description": "Email or user account identifier"
+        }
+      ]
+    },
+    {
+      "name": "structured_timestamp",
+      "columns": [
+        {
+          "name": "ts_id",
+          "type": "INT",
+          "constraints": "PRIMARY KEY, AUTO_INCREMENT",
+          "description": "Unique timestamp record ID"
+        },
+        {
+          "name": "Year",
+          "type": "INT",
+          "constraints": "NOT NULL",
+          "description": "Four-digit calendar year"
+        },
+        {
+          "name": "Month",
+          "type": "INT",
+          "constraints": "NOT NULL",
+          "description": "Range 1-12"
+        },
+        {
+          "name": "Day",
+          "type": "INT",
+          "constraints": "NOT NULL",
+          "description": "Range 1-31"
+        },
+        {
+          "name": "Hour",
+          "type": "INT",
+          "constraints": "NOT NULL",
+          "description": "24-hour format 0-23"
+        },
+        {
+          "name": "Minute",
+          "type": "INT",
+          "constraints": "NOT NULL",
+          "description": "Range 0-59"
+        }
+      ]
+    },
+    {
+      "name": "artifact",
+      "columns": [
+        {
+          "name": "artifact_id",
+          "type": "VARCHAR(64)",
+          "constraints": "PRIMARY KEY",
+          "description": "Maps UML artifactId"
+        },
+        {
+          "name": "Name",
+          "type": "VARCHAR(120)",
+          "constraints": "NOT NULL",
+          "description": "Artifact display name"
+        },
+        {
+          "name": "location_uri",
+          "type": "VARCHAR(255)",
+          "constraints": "NOT NULL",
+          "description": "External resource URI for files or tool resources"
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "constraints": "NULLABLE",
+          "description": "Free text description"
+        },
+        {
+          "name": "artifact_type_id",
+          "type": "INT",
+          "constraints": "FOREIGN KEY REFERENCES artifact_type(artifact_type_id), NOT NULL",
+          "description": "Foreign key to artifact classification"
+        }
+      ]
+    },
+    {
+      "name": "artifact_requirement",
+      "columns": [
+        {
+          "name": "artifact_id",
+          "type": "VARCHAR(64)",
+          "constraints": "PRIMARY KEY, FOREIGN KEY REFERENCES artifact(artifact_id)",
+          "description": "Links to base artifact record"
+        },
+        {
+          "name": "priority",
+          "type": "VARCHAR(20)",
+          "constraints": "NULLABLE",
+          "description": "Priority level, e.g. High, Medium, Low"
+        }
+      ]
+    },
+    {
+      "name": "artifact_model",
+      "columns": [
+        {
+          "name": "artifact_id",
+          "type": "VARCHAR(64)",
+          "constraints": "PRIMARY KEY, FOREIGN KEY REFERENCES artifact(artifact_id)",
+          "description": "Links to base artifact record"
+        },
+        {
+          "name": "modeling_tool",
+          "type": "VARCHAR(80)",
+          "constraints": "NULLABLE",
+          "description": "Name of modelling tool"
+        }
+      ]
+    },
+    {
+      "name": "artifact_code",
+      "columns": [
+        {
+          "name": "artifact_id",
+          "type": "VARCHAR(64)",
+          "constraints": "PRIMARY KEY, FOREIGN KEY REFERENCES artifact(artifact_id)",
+          "description": "Links to base artifact record"
+        },
+        {
+          "name": "language",
+          "type": "VARCHAR(50)",
+          "constraints": "NULLABLE",
+          "description": "Programming language name"
+        }
+      ]
+    },
+    {
+      "name": "artifact_test",
+      "columns": [
+        {
+          "name": "artifact_id",
+          "type": "VARCHAR(64)",
+          "constraints": "PRIMARY KEY, FOREIGN KEY REFERENCES artifact(artifact_id)",
+          "description": "Links to base artifact record"
+        },
+        {
+          "name": "test_type",
+          "type": "VARCHAR(50)",
+          "constraints": "NULLABLE",
+          "description": "Test category, e.g. unit, integration, system"
+        }
+      ]
+    },
+    {
+      "name": "artifact_hardware",
+      "columns": [
+        {
+          "name": "artifact_id",
+          "type": "VARCHAR(64)",
+          "constraints": "PRIMARY KEY, FOREIGN KEY REFERENCES artifact(artifact_id)",
+          "description": "Links to base artifact record"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(120)",
+          "constraints": "NOT NULL",
+          "description": "Hardware-specific name attribute"
+        },
+        {
+          "name": "part_number",
+          "type": "VARCHAR(80)",
+          "constraints": "NULLABLE",
+          "description": "Hardware component part number"
+        }
+      ]
+    },
+    {
+      "name": "artifact_document",
+      "columns": [
+        {
+          "name": "artifact_id",
+          "type": "VARCHAR(64)",
+          "constraints": "PRIMARY KEY, FOREIGN KEY REFERENCES artifact(artifact_id)",
+          "description": "Links to base artifact record"
+        },
+        {
+          "name": "file_format",
+          "type": "VARCHAR(30)",
+          "constraints": "NULLABLE",
+          "description": "File format, e.g. PDF, DOCX, MD"
+        }
+      ]
+    },
+    {
+      "name": "artifact_version",
+      "columns": [
+        {
+          "name": "version_id",
+          "type": "VARCHAR(64)",
+          "constraints": "PRIMARY KEY",
+          "description": "Maps UML versionId"
+        },
+        {
+          "name": "artifact_id",
+          "type": "VARCHAR(64)",
+          "constraints": "FOREIGN KEY REFERENCES artifact(artifact_id), NOT NULL",
+          "description": "Parent artifact reference"
+        },
+        {
+          "name": "change_comment",
+          "type": "TEXT",
+          "constraints": "NULLABLE",
+          "description": "Notes describing changes in this revision"
+        },
+        {
+          "name": "ts_created_at",
+          "type": "INT",
+          "constraints": "FOREIGN KEY REFERENCES structured_timestamp(ts_id), NOT NULL",
+          "description": "Reference to creation timestamp"
+        },
+        {
+          "name": "created_by_stakeholder_id",
+          "type": "VARCHAR(64)",
+          "constraints": "FOREIGN KEY REFERENCES stakeholder(stakeholder_id), NOT NULL",
+          "description": "Stakeholder who created this version"
+        }
+      ]
+    },
+    {
+      "name": "traceability_link",
+      "columns": [
+        {
+          "name": "link_id",
+          "type": "VARCHAR(64)",
+          "constraints": "PRIMARY KEY",
+          "description": "Maps UML linkId"
+        },
+        {
+          "name": "source_artifact_id",
+          "type": "VARCHAR(64)",
+          "constraints": "FOREIGN KEY REFERENCES artifact(artifact_id), NOT NULL",
+          "description": "Source artifact of trace relation"
+        },
+        {
+          "name": "target_artifact_id",
+          "type": "VARCHAR(64)",
+          "constraints": "FOREIGN KEY REFERENCES artifact(artifact_id), NOT NULL",
+          "description": "Target artifact of trace relation"
+        },
+        {
+          "name": "link_kind_id",
+          "type": "INT",
+          "constraints": "FOREIGN KEY REFERENCES trace_link_kind(link_kind_id), NOT NULL",
+          "description": "Semantic relationship type"
+        },
+        {
+          "name": "trace_status_id",
+          "type": "INT",
+          "constraints": "FOREIGN KEY REFERENCES trace_status(trace_status_id), NOT NULL",
+          "description": "Trace validity status"
+        }
+      ]
+    },
+    {
+      "name": "trace_evidence",
+      "columns": [
+        {
+          "name": "evidence_id",
+          "type": "VARCHAR(64)",
+          "constraints": "PRIMARY KEY",
+          "description": "Maps UML evidenceId"
+        },
+        {
+          "name": "trace_link_id",
+          "type": "VARCHAR(64)",
+          "constraints": "FOREIGN KEY REFERENCES traceability_link(link_id), NOT NULL",
+          "description": "Parent trace link reference"
+        },
+        {
+          "name": "rationale",
+          "type": "TEXT",
+          "constraints": "NULLABLE",
+          "description": "Justification for creating this trace"
+        },
+        {
+          "name": "notes",
+          "type": "TEXT",
+          "constraints": "NULLABLE",
+          "description": "Supplementary free-form notes"
+        },
+        {
+          "name": "ts_recorded_at",
+          "type": "INT",
+          "constraints": "FOREIGN KEY REFERENCES structured_timestamp(ts_id), NOT NULL",
+          "description": "Time when evidence was captured"
+        },
+        {
+          "name": "created_by_stakeholder_id",
+          "type": "VARCHAR(64)",
+          "constraints": "FOREIGN KEY REFERENCES stakeholder(stakeholder_id), NOT NULL",
+          "description": "Author of this evidence record"
+        }
+      ]
+    },
+    {
+      "name": "traceability_rule",
+      "columns": [
+        {
+          "name": "rule_id",
+          "type": "VARCHAR(64)",
+          "constraints": "PRIMARY KEY",
+          "description": "Maps UML ruleId"
+        },
+        {
+          "name": "rule_description",
+          "type": "TEXT",
+          "constraints": "NULLABLE",
+          "description": "Human-readable explanation of rule logic"
+        }
+      ]
+    },
+    {
+      "name": "rule_allowed_link_kind_junction",
+      "columns": [
+        {
+          "name": "rule_id",
+          "type": "VARCHAR(64)",
+          "constraints": "FOREIGN KEY REFERENCES traceability_rule(rule_id), COMPOSITE PRIMARY KEY"
+        },
+        {
+          "name": "link_kind_id",
+          "type": "INT",
+          "constraints": "FOREIGN KEY REFERENCES trace_link_kind(link_kind_id), COMPOSITE PRIMARY KEY"
+        }
+      ]
+    },
+    {
+      "name": "trace_rule_artifacttype_junction",
+      "columns": [
+        {
+          "name": "rule_id",
+          "type": "VARCHAR(64)",
+          "constraints": "FOREIGN KEY REFERENCES traceability_rule(rule_id), COMPOSITE PRIMARY KEY"
+        },
+        {
+          "name": "artifact_type_id",
+          "type": "INT",
+          "constraints": "FOREIGN KEY REFERENCES artifact_type(artifact_type_id), COMPOSITE PRIMARY KEY"
+        }
+      ]
+    },
+    {
+      "name": "req_stakeholder_junction",
+      "columns": [
+        {
+          "name": "req_artifact_id",
+          "type": "VARCHAR(64)",
+          "constraints": "FOREIGN KEY REFERENCES artifact_requirement(artifact_id), COMPOSITE PRIMARY KEY"
+        },
+        {
+          "name": "stakeholder_id",
+          "type": "VARCHAR(64)",
+          "constraints": "FOREIGN KEY REFERENCES stakeholder(stakeholder_id), COMPOSITE PRIMARY KEY"
+        }
+      ]
+    }
+  ],
+  "candidate_class_count": 13,
+  "table_count": 19,
+  "requirements_sha256": "3d4f37e574927abdb4318ea2b4d9e6bf924177f05a687de4d1146e72853a4d28"
+}

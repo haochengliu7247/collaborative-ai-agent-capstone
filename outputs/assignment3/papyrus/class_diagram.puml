@@ -1,0 +1,114 @@
+@startuml
+skinparam classAttributeIconSize 0
+class StructuredTimestamp {
+  + year: Integer
+  + month: Integer
+  + day: Integer
+  + hour: Integer
+  + minute: Integer
+  + isValid(): Boolean
+}
+class Stakeholder {
+  + stakeholderId: String
+  + name: String
+  + title: String
+  + role: String
+  + affiliation: String
+  + contactId: String
+  + assignToRequirement(requirement: RequirementArtifact): Boolean
+}
+class Artifact <<abstract>> {
+  + artifactId: String
+  + name: String
+  + locationURI: String
+  + description: String
+  + updateDescription(newDescription: String): Boolean
+  + addVersion(version: Version): Boolean
+}
+class Version {
+  + versionId: String
+  + changeComment: String
+  + recordChange(changeComment: String, createdAt: StructuredTimestamp, createdBy: Stakeholder): Boolean
+}
+class TraceabilityLink {
+  + linkId: String
+  + kind: TraceLinkKind
+  + status: TraceStatus
+  + validate(rule: TraceabilityRule): Boolean
+  + updateStatus(newStatus: TraceStatus): void
+}
+class TraceEvidence {
+  + evidenceId: String
+  + rationale: String
+  + notes: String
+  + capture(link: TraceabilityLink, rationale: String, notes: String, recordedAt: StructuredTimestamp, createdBy: Stakeholder): Boolean
+}
+class TraceabilityRule {
+  + ruleId: String
+  + permittedLinkKinds: TraceLinkKind[]
+  + isLinkValid(source: Artifact, target: Artifact): Boolean
+  + allowsLinkKind(kind: TraceLinkKind): Boolean
+  + allowsArtifactType(type: ArtifactType): Boolean
+}
+class RequirementArtifact {
+  + priority: String
+}
+class ModelArtifact {
+  + modelingTool: String
+}
+class CodeArtifact {
+  + language: String
+}
+class TestArtifact {
+  + testType: String
+}
+class HardwareArtifact {
+  + name: String
+  + partNumber: String
+}
+class DocumentArtifact {
+  + fileFormat: String
+}
+enum ArtifactType {
+  REQUIREMENT_SPEC
+  ARCHITECTURE_MODEL
+  SOURCE_CODE
+  TEST_CASE
+  HARDWARE_SPEC
+  SIMULATION_OUTPUT
+  DOCUMENT
+  INTERFACE_DEFINITION
+}
+enum TraceLinkKind {
+  SATISFIES
+  IMPLEMENTS
+  VERIFIES
+  DERIVES_FROM
+  REFINES
+  CONFLICTS_WITH
+  DEPENDS_ON
+}
+enum TraceStatus {
+  PROPOSED
+  VALID
+  BROKEN
+  OBSOLETE
+}
+Artifact <|-- RequirementArtifact
+Artifact <|-- ModelArtifact
+Artifact <|-- CodeArtifact
+Artifact <|-- TestArtifact
+Artifact <|-- HardwareArtifact
+Artifact <|-- DocumentArtifact
+Artifact "1" -- "*" Version : has
+Version "*" -- "1" StructuredTimestamp : createdAt
+Version "*" -- "1" Stakeholder : createdBy
+Artifact "*" -- "1" ArtifactType : isOfType
+RequirementArtifact "*" -- "*" Stakeholder : involvesStakeholder
+Artifact "*" -- "*" TraceabilityLink : source
+Artifact "*" -- "*" TraceabilityLink : target
+TraceabilityLink "1" -- "*" TraceEvidence : supports
+TraceEvidence "*" -- "1" StructuredTimestamp : recordedAt
+TraceEvidence "*" -- "1" Stakeholder : createdBy
+TraceabilityRule "*" -- "*" ArtifactType : allows
+@enduml

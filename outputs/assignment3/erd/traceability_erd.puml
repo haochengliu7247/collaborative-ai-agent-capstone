@@ -1,0 +1,122 @@
+@startuml
+hide circle
+skinparam linetype ortho
+entity artifact_type {
+  * artifact_type_id : INT PK
+  * type_name : VARCHAR(50)
+}
+entity trace_link_kind {
+  * link_kind_id : INT PK
+  * kind_name : VARCHAR(30)
+}
+entity trace_status {
+  * trace_status_id : INT PK
+  * status_name : VARCHAR(20)
+}
+entity stakeholder {
+  * stakeholder_id : VARCHAR(64) PK
+  * name : VARCHAR(100)
+  * title : VARCHAR(100)
+  * role : VARCHAR(80)
+  * affiliation : VARCHAR(120)
+  * contact_id : VARCHAR(100)
+}
+entity structured_timestamp {
+  * ts_id : INT PK
+  * Year : INT
+  * Month : INT
+  * Day : INT
+  * Hour : INT
+  * Minute : INT
+}
+entity artifact {
+  * artifact_id : VARCHAR(64) PK
+  * Name : VARCHAR(120)
+  * location_uri : VARCHAR(255)
+  * description : TEXT
+  * artifact_type_id : INT FK
+}
+entity artifact_requirement {
+  * artifact_id : VARCHAR(64) PK/FK
+  * priority : VARCHAR(20)
+}
+entity artifact_model {
+  * artifact_id : VARCHAR(64) PK/FK
+  * modeling_tool : VARCHAR(80)
+}
+entity artifact_code {
+  * artifact_id : VARCHAR(64) PK/FK
+  * language : VARCHAR(50)
+}
+entity artifact_test {
+  * artifact_id : VARCHAR(64) PK/FK
+  * test_type : VARCHAR(50)
+}
+entity artifact_hardware {
+  * artifact_id : VARCHAR(64) PK/FK
+  * name : VARCHAR(120)
+  * part_number : VARCHAR(80)
+}
+entity artifact_document {
+  * artifact_id : VARCHAR(64) PK/FK
+  * file_format : VARCHAR(30)
+}
+entity artifact_version {
+  * version_id : VARCHAR(64) PK
+  * artifact_id : VARCHAR(64) FK
+  * change_comment : TEXT
+  * ts_created_at : INT FK
+  * created_by_stakeholder_id : VARCHAR(64) FK
+}
+entity traceability_link {
+  * link_id : VARCHAR(64) PK
+  * source_artifact_id : VARCHAR(64) FK
+  * target_artifact_id : VARCHAR(64) FK
+  * link_kind_id : INT FK
+  * trace_status_id : INT FK
+}
+entity trace_evidence {
+  * evidence_id : VARCHAR(64) PK
+  * trace_link_id : VARCHAR(64) FK
+  * rationale : TEXT
+  * notes : TEXT
+  * ts_recorded_at : INT FK
+  * created_by_stakeholder_id : VARCHAR(64) FK
+}
+entity traceability_rule {
+  * rule_id : VARCHAR(64) PK
+  * rule_description : TEXT
+}
+entity rule_allowed_link_kind_junction {
+  * rule_id : VARCHAR(64) PK/FK
+  * link_kind_id : INT PK/FK
+}
+entity trace_rule_artifacttype_junction {
+  * rule_id : VARCHAR(64) PK/FK
+  * artifact_type_id : INT PK/FK
+}
+entity req_stakeholder_junction {
+  * req_artifact_id : VARCHAR(64) PK/FK
+  * stakeholder_id : VARCHAR(64) PK/FK
+}
+artifact_type ||--o{ artifact
+artifact ||--o{ artifact_requirement
+artifact ||--o{ artifact_model
+artifact ||--o{ artifact_code
+artifact ||--o{ artifact_test
+artifact ||--o{ artifact_hardware
+artifact ||--o{ artifact_document
+artifact ||--o{ artifact_version
+artifact ||--o{ traceability_link
+traceability_link ||--o{ trace_evidence
+structured_timestamp ||--o{ artifact_version
+structured_timestamp ||--o{ trace_evidence
+stakeholder ||--o{ artifact_version
+stakeholder ||--o{ trace_evidence
+traceability_rule ||--o{ rule_allowed_link_kind_junction
+traceability_rule ||--o{ trace_rule_artifacttype_junction
+trace_link_kind ||--o{ rule_allowed_link_kind_junction
+artifact_type ||--o{ trace_rule_artifacttype_junction
+artifact_requirement ||--o{ req_stakeholder_junction
+stakeholder ||--o{ req_stakeholder_junction
+@enduml

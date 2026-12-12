@@ -1,0 +1,45 @@
+@startuml
+left to right direction
+actor "Systems Engineer" as SE
+actor "Requirements Engineer (proposed)" as RE
+actor "Developer (proposed)" as DEV
+actor "Tester (proposed)" as TEST
+actor "Project Manager (proposed)" as PM
+actor "Quality Auditor (proposed)" as AUD
+rectangle "Traceability Management System" {
+  usecase "Manage artifacts" as MA
+  usecase "Manage stakeholders" as MS
+  usecase "Record artifact version" as RV
+  usecase "Check timestamp" as CT
+  usecase "Create trace link" as CL
+  usecase "Validate trace link" as VL
+  usecase "Maintain traceability rules" as MR
+  usecase "Check rule eligibility" as CR
+  usecase "Record trace evidence" as RECD
+  usecase "Review trace history" as RH
+  usecase "View graphical trace" as VG
+  usecase "Retrieve trace data" as RD
+  usecase "Generate traceability report" as GR
+}
+SE -- MA
+SE -- CL
+SE -- MR
+RE -- MA
+RE -- MS
+RE -- VG
+DEV -- RV
+DEV -- CL
+DEV -- RECD
+TEST -- VL
+TEST -- RECD
+TEST -- RH
+PM -- GR
+PM -- VG
+AUD -- RH
+AUD -- GR
+RV ..> CT : <<include>>
+CL ..> VL : <<include>>
+VL ..> CR : <<include>>
+VG ..> RD : <<include>>
+GR ..> RD : <<include>>
+@enduml

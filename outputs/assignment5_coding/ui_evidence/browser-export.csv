@@ -1,0 +1,8 @@
+link_id,source_id,source_name,target_id,target_name,kind_name,status_name,evidence_id,rationale,notes,created_by_stakeholder_id
+UI-DEMO-L1,UI-DEMO-CODE,Traceability implementation,UI-DEMO-REQ,Safety requirement,IMPLEMENTS,VALID,UI-DEMO-E1,Demonstration: implementation-to-requirement trace validated with the modeled rule.,"Browser acceptance sample, not a historical LLM-generated result.",UI-DEMO-ENG
+UI-DEMO-L2,UI-DEMO-MODEL,Traceability architecture,UI-DEMO-REQ,Safety requirement,REFINES,VALID,,,,
+UI-DEMO-L3,UI-DEMO-CODE,Traceability implementation,UI-DEMO-MODEL,Traceability architecture,IMPLEMENTS,VALID,,,,
+UI-DEMO-L4,UI-DEMO-TEST,Validation test specification,UI-DEMO-CODE,Traceability implementation,VERIFIES,VALID,,,,
+UI-DEMO-L5,UI-DEMO-TEST,Validation test specification,UI-DEMO-REQ,Safety requirement,VERIFIES,VALID,,,,
+UI-DEMO-L6,UI-DEMO-HW,Workstation hardware specification,UI-DEMO-REQ,Safety requirement,SATISFIES,VALID,,,,
+UI-DEMO-L7,UI-DEMO-DOC,Engineering review report,UI-DEMO-MODEL,Traceability architecture,REFINES,VALID,,,,
